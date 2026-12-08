@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Owner setup · Arturo’s Performance Garage</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111110;--panel:#1a1917;--line:#46423b;--paper:#f2eadf;--muted:#bdb5aa;--orange:#ff792e}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--paper);font:1rem/1.5 Arial,Helvetica,sans-serif}
+    a{color:var(--orange);text-underline-offset:.2em}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+    [hidden]{display:none!important}
+    main{width:min(calc(100% - 2rem),60rem);margin:auto;padding-bottom:4rem}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.15rem 0;border-bottom:1px solid var(--line)}
+    nav a{text-decoration:none;font-weight:700}
+    nav a:last-child{font-weight:400;color:var(--paper)}
+    h1,h2{font:400 clamp(2rem,5vw,3rem)/1.13 Georgia,serif;margin:0 0 .75rem}
+    h1{font-size:clamp(2.8rem,8vw,4.9rem);margin:clamp(2.25rem,5vw,4.5rem) 0 1.7rem}
+    h3{margin:1.65rem 0 .45rem;font-size:1.03rem}
+    p{margin:.4rem 0 .8rem;max-width:66ch}
+    section.panel{padding:clamp(1.2rem,3.4vw,2rem);margin:1.2rem 0;border:1px solid var(--line);border-radius:.5rem;background:var(--panel)}
+    .hint,.small,.staff-state{color:var(--muted)}
+    .small,.staff-state{font-size:.89rem}
+    details{margin:1.3rem 0}
+    summary{cursor:pointer;color:var(--orange);width:fit-content}
+    summary:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+    .actions,.state{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+    .actions{margin:.85rem 0}
+    label{display:block;font-weight:600;margin:.95rem 0 .3rem}
+    input,select{color:var(--paper);background:#10100f;border:1px solid #656055;border-radius:.22rem;padding:.7rem .8rem;font:inherit}
+    input{width:100%;max-width:38rem}
+    button,.button{display:inline-block;border:1px solid #686157;border-radius:.25rem;background:transparent;color:var(--paper);padding:.63rem .95rem;font:600 .96rem/1.35 Arial,sans-serif;cursor:pointer;text-decoration:none}
+    .primary{background:var(--orange);border-color:var(--orange);color:#17120c}
+    button:disabled{cursor:default;opacity:.55}
+    .receipt{margin:1rem 0;padding:.35rem 0 .4rem 1rem;border-left:3px solid var(--orange)}
+    .receipt input{font-family:ui-monospace,monospace}
+    .staff-list{list-style:none;padding:0;margin:0}
+    .staff-list li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;border-top:1px solid var(--line);padding:.75rem 0}
+    .staff-list .actions{margin:0}
+    .staff-list li div{min-width:0;overflow-wrap:anywhere}
+    .staff-state{display:block}
+    .message{min-height:1.5em;color:var(--muted)}
+    dialog{color:var(--paper);background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:1.3rem;max-width:min(28rem,calc(100% - 2rem))}
+    dialog::backdrop{background:#000a}
+    dialog h2{font-size:1.7rem}
+    @media(max-width:34rem){.actions button{min-height:44px}.staff-list li{align-items:flex-start}.button{font-size:.9rem}}
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="Shop navigation"><a href="/">Arturo’s Performance Garage</a><a href="/manage">Staff tools</a></nav>
+  <h1>Owner setup</h1>
+  <div id="gate" class="panel">
+    <p id="gate-message" role="status">Checking owner access…</p>
+    <div id="account-links" hidden>
+      <p><a class="button primary" href="/account?next=/machine">Sign in to APG</a></p>
+      <p class="small">Already had owner access through the previous sign-in? <a href="/staff-transfer">Link your previous staff account</a>.</p>
+    </div>
+    <button type="button" id="retry" hidden>Check again</button>
+  </div>
+  <noscript>Turn on JavaScript to manage staff access and device pairing.</noscript>
+  <div id="owner-tools" hidden>
+    <section class="panel" aria-labelledby="staff-heading">
+      <h2 id="staff-heading">Staff access</h2>
+      <p id="scope-help"><strong>Front desk only</strong> can look up clients and record intake. <strong>Shop service</strong> also opens client files, service maps, vehicle paperwork and invoices for every shop client.</p>
+      <h3>Issue an in-person pass</h3>
+      <p class="hint">Give each Arturo their own single-use link in person. They enter their own email when they claim it.</p>
+      <form id="pass-form">
+        <label for="pass-label">Name or label for this pass</label>
+        <input id="pass-label" type="text" name="label" placeholder="Arturo at front desk" required autocomplete="off" maxlength="80">
+        <label for="pass-scope">Access for this pass</label>
+        <select id="pass-scope" aria-describedby="scope-help"><option value="desk" selected>Front desk only</option><option value="service">Shop service</option></select>
+        <div class="actions"><button type="submit" class="primary">Issue pass</button></div>
+      </form>
+      <details>
+        <summary>Invite by email address</summary>
+        <form id="invite-form">
+          <label for="invite-email">Staff email</label>
+          <input id="invite-email" type="email" name="email" placeholder="name@example.com" required autocomplete="off" maxlength="254">
+          <label for="invite-scope">Access for this invitation</label>
+          <select id="invite-scope" aria-describedby="scope-help"><option value="desk" selected>Front desk only</option><option value="service">Shop service</option></select>
+          <div class="actions">
+            <button type="submit">Create email-specific link</button>
+            <button type="button" id="revoke-email">Revoke by email</button>
+          </div>
+        </form>
+      </details>
+      <div id="invite-receipt" class="receipt" hidden>
+        <label for="invite-link">Individual setup link</label>
+        <input id="invite-link" type="text" readonly spellcheck="false" autocomplete="off">
+        <div class="actions"><button type="button" id="copy-invite">Copy setup link</button></div>
+        <p id="invite-recipient"></p>
+        <p class="small">Hand the link privately to the intended staff member. If they already have an APG account, they should use their existing password.</p>
+        <p class="small" id="invite-expiry"></p>
+      </div>
+      <h3>Staff and passes</h3>
+      <p class="small" id="empty-staff"></p>
+      <ul class="staff-list" id="staff-list" aria-label="Staff and passes"></ul>
+      <button type="button" id="refresh-staff">Refresh staff</button>
+      <p id="staff-message" class="message" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="machine-heading">
+      <h2 id="machine-heading">ThugMachine</h2>
+      <p>The desktop keeps walk-ins and the client directory on the shop PC. When it reconnects, it sends queued intakes to APG. Its offline blueprint library downloads public vehicle drawings separately.</p>
+      <p class="state"><strong id="machine-state">Checking pairing…</strong><span id="last-sync" class="small"></span></p>
+      <div class="actions">
+        <button type="button" id="pair" class="primary" disabled>Create pairing code</button>
+        <button type="button" id="unpair" hidden>Revoke pairing</button>
+        <button type="button" id="refresh-machine">Refresh status</button>
+      </div>
+      <div id="pair-receipt" class="receipt" hidden>
+        <label for="pair-code">Desktop pairing code</label>
+        <input id="pair-code" type="text" readonly spellcheck="false" autocomplete="off">
+        <div class="actions"><button type="button" id="copy-pair">Copy pairing code</button></div>
+        <p class="small" id="pair-expiry"></p>
+      </div>
+      <h3>Windows setup</h3>
+      <div class="actions"><a class="button" href="/machine/APG_ThugMachine_Setup.zip" download="APG_ThugMachine_Setup.zip">Download Windows setup ZIP</a></div>
+      <ol>
+        <li>On the shop PC, extract the ZIP and double-click <strong>Setup APG Front Desk.cmd</strong>. Use the Windows account that will run the desk.</li>
+        <li>Enter the owner pairing code at the prompt, or press Enter to start offline. Setup uses an existing Python 3.10+ or downloads a private copy from python.org.</li>
+        <li>Open <strong>APG Front Desk</strong> and enter the one-time desk unlock code shown on the PC. The desk can now take walk-ins.</li>
+      </ol>
+      <details><summary>Check the connection or repair the desk</summary>
+        <p>Open <strong>APG Connection Status</strong> in the Windows Start menu to check the service, live pairing, last sync and queued intake count. <strong>Pair APG Front Desk</strong> accepts a new code when needed.</p>
+        <p>Opening the desk restarts its service if it stopped. Rerun the installer under the same Windows account to repair it and keep its queue. The included Quick Start covers setup without internet.</p>
+      </details>
+      <p id="machine-message" class="message" role="status"></p>
+    </section>
+  </div>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+    <h2 id="confirm-title">Confirm revocation</h2>
+    <p id="confirm-detail"></p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>Cancel</button><button value="revoke">Revoke</button>
+    </form>
+  </dialog>
+</main>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const staffPath = '/api/owner/desk-invites';
+  const machinePath = '/api/owner/machine';
+  const scopeLabels = {desk:'Front desk only',service:'Shop service'};
+  let issuedKey = '';
+  let authorized = false;
+  let machineRefresh = 0;
+  const locks = new Set();
+
+  function clearInvite() {
+    issuedKey = '';
+    byId('invite-link').value = '';
+    byId('invite-recipient').textContent = '';
+    byId('invite-expiry').textContent = '';
+    byId('invite-receipt').hidden = true;
+  }
+
+  function clearPairCode() {
+    byId('pair-code').value = '';
+    byId('pair-expiry').textContent = '';
+    byId('pair-receipt').hidden = true;
+  }
+
+  function gate(message, allowSignIn) {
+    authorized = false;
+    clearInvite();
+    clearPairCode();
+    byId('staff-list').replaceChildren();
+    byId('owner-tools').hidden = true;
+    byId('gate').hidden = false;
+    byId('gate-message').textContent = message;
+    byId('account-links').hidden = !allowSignIn;
+    byId('retry').hidden = allowSignIn;
+  }
+
+  async function request(path, method = 'GET', payload) {
+    const options = {method, credentials:'same-origin', cache:'no-store', headers:{Accept:'application/json'}};
+    if (payload !== undefined) {
+      options.headers['Content-Type'] = 'application/json';
+      options.body = JSON.stringify(payload);
+    }
+    const response = await fetch(path, options);
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+      const error = new Error(data?.error || 'APG could not complete the request. Try again.');
+      error.status = response.status;
+      throw error;
+    }
+    if (response.status === 204 && method !== 'GET') return {};
+    if (!data || typeof data !== 'object') throw new Error('APG returned an unreadable response. Try again.');
+    return data;
+  }
+
+  function handleError(error, section) {
+    if (error.status === 401 || error.status === 403) {
+      gate(error.status === 401 ? 'Sign in with your APG owner account.' : 'Owner access is required for this page.', true);
+      return;
+    }
+    byId(section + '-message').textContent = error.message || 'The request failed. Try again.';
+  }
+
+  function asDate(value) {
+    if (!value) return null;
+    const numeric = typeof value === 'number' || /^\d+$/.test(value);
+    const stamp = numeric ? Number(value) * (Number(value) < 1e11 ? 1000 : 1) : value;
+    const date = new Date(stamp);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
+  function dateLabel(value) {
+    return asDate(value)?.toLocaleString(undefined, {dateStyle:'medium',timeStyle:'short'}) || '';
+  }
+
+  function showExpiry(id, expires) {
+    const label = dateLabel(expires);
+    byId(id).textContent = label ? 'Expires ' + label + '.' : '';
+  }
+
+  function showStaff(data) {
+    if (!Array.isArray(data.staff)) throw new Error('The staff list is unavailable.');
+    const list = byId('staff-list');
+    list.replaceChildren();
+    byId('empty-staff').textContent = data.staff.length ? '' : 'No passes or staff listed.';
+    for (const person of data.staff) {
+      const label = person.label || person.email || 'Staff pass';
+      const pass = Boolean(person.id && (person.label || !person.email));
+      const item = document.createElement('li');
+      const details = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = label;
+      const state = document.createElement('span');
+      state.className = 'staff-state';
+      const expires = asDate(person.expires);
+      const expired = !person.active && expires && expires.getTime() <= Date.now();
+      const status = person.revoked ? 'Revoked' : person.active ? 'Active' : expired ? 'Expired' : 'Awaiting activation';
+      const scope = person.scope === 'service' ? 'service' : 'desk';
+      const stateText = [status,scopeLabels[scope]];
+      if (pass && person.email) stateText.push(person.email);
+      if (!person.revoked && !person.active && !expired && expires) stateText.push('Expires ' + dateLabel(person.expires));
+      state.textContent = stateText.join(' · ');
+      details.append(name, state);
+      item.append(details);
+      if (!person.revoked && !expired && (pass || person.email)) {
+        const identifier = pass ? {id:person.id} : {email:person.email};
+        const actions = document.createElement('div');
+        actions.className = 'actions';
+        const select = document.createElement('select');
+        select.setAttribute('aria-label','Access for ' + label);
+        select.setAttribute('aria-describedby','scope-help');
+        for (const [value, text] of Object.entries(scopeLabels)) {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = text;
+          select.append(option);
+        }
+        select.value = scope;
+        const save = document.createElement('button');
+        save.type = 'button';
+        save.textContent = 'Save access';
+        save.setAttribute('aria-label','Save access for ' + label);
+        save.disabled = true;
+        select.addEventListener('change', () => { save.disabled = select.value === scope; });
+        save.addEventListener('click', () => updateScope(identifier,label,select.value));
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Revoke';
+        button.setAttribute('aria-label','Revoke staff access for ' + label);
+        button.addEventListener('click', () => revokeStaff(identifier,label));
+        actions.append(select,save,button);
+        item.append(actions);
+      }
+      list.append(item);
+    }
+  }
+
+  function showMachine(data) {
+    if (typeof data.paired !== 'boolean') throw new Error('Pairing status is unavailable.');
+    const waiting = Boolean(data.awaitingPair);
+    const last = asDate(data.lastSync);
+    const recent = last && Date.now() - last.getTime() <= 3 * 60 * 1000;
+    const pairing = last ? recent ? 'Desktop paired · syncing' : 'Desktop paired · last check-in is older than 3 minutes' : 'Desktop paired · awaiting first sync';
+    byId('machine-state').textContent = data.paired ? pairing : waiting ? 'Waiting for ThugMachine to pair' : 'No desktop paired';
+    const sync = dateLabel(data.lastSync);
+    byId('last-sync').textContent = sync ? 'Last sync ' + sync : 'No sync recorded';
+    byId('pair').hidden = data.paired;
+    byId('pair').disabled = false;
+    byId('pair').textContent = waiting ? 'Replace pairing code' : 'Create pairing code';
+    byId('unpair').hidden = !data.paired && !waiting;
+    byId('unpair').textContent = data.paired ? 'Revoke pairing' : 'Cancel pending pairing';
+    if (data.paired || !waiting) clearPairCode();
+  }
+
+  async function refresh(section) {
+    const revision = section === 'machine' ? ++machineRefresh : 0;
+    const data = await request(section === 'staff' ? staffPath : machinePath);
+    if (!authorized || (section === 'machine' && revision !== machineRefresh)) return;
+    if (section === 'staff') showStaff(data);
+    else showMachine(data);
+  }
+
+  async function open() {
+    const results = await Promise.allSettled([request(staffPath),request(machinePath)]);
+    const denied = results.find(r => r.status === 'rejected' && [401,403].includes(r.reason.status));
+    if (denied) { handleError(denied.reason,'staff'); return; }
+    if (results.every(r => r.status === 'rejected')) {
+      gate('Owner setup could not be loaded. Check the connection and try again.', false);
+      return;
+    }
+    authorized = true;
+    byId('owner-tools').hidden = false;
+    byId('gate').hidden = true;
+    for (const [index, result] of results.entries()) {
+      const section = index === 0 ? 'staff' : 'machine';
+      if (result.status === 'rejected') { handleError(result.reason,section); continue; }
+      try {
+        if (index === 0) showStaff(result.value);
+        else showMachine(result.value);
+      } catch (error) { handleError(error,section); }
+    }
+  }
+
+  async function run(section, task) {
+    if (!authorized || locks.has(section)) return;
+    if (section === 'machine') machineRefresh++;
+    locks.add(section);
+    const panel = byId(section + '-message').closest('section');
+    panel.setAttribute('aria-busy','true');
+    byId(section + '-message').textContent = '';
+    try { await task(); }
+    catch (error) { handleError(error,section); }
+    finally {
+      locks.delete(section);
+      panel.removeAttribute('aria-busy');
+    }
+  }
+
+  function confirmRevocation(detail) {
+    const dialog = byId('confirm-dialog');
+    byId('confirm-detail').textContent = detail;
+    if (typeof dialog.showModal !== 'function') return Promise.resolve(window.confirm(detail));
+    dialog.returnValue = '';
+    return new Promise(resolve => {
+      dialog.addEventListener('close',() => resolve(dialog.returnValue === 'revoke'),{once:true});
+      dialog.showModal();
+    });
+  }
+
+  function staffKey(identifier) {
+    return identifier.id ? 'id/' + identifier.id : 'email/' + identifier.email.toLowerCase();
+  }
+
+  function revokeStaff(identifier, label) {
+    return run('staff',async () => {
+      if (!await confirmRevocation('Revoke staff access and any pending pass for ' + label + '?')) return;
+      await request(staffPath,'DELETE',identifier);
+      if (issuedKey === staffKey(identifier)) clearInvite();
+      byId('staff-message').textContent = 'Staff access revoked for ' + label + '.';
+      await refresh('staff');
+    });
+  }
+
+  function updateScope(identifier, label, scope) {
+    return run('staff',async () => {
+      const result = await request(staffPath,'PATCH',{...identifier,scope});
+      if (result.scope !== scope) throw new Error('APG could not confirm the access level. Refresh staff and check the current role.');
+      if (issuedKey === staffKey(identifier)) {
+        byId('invite-recipient').textContent = 'For ' + label + ' · ' + scopeLabels[scope];
+      }
+      byId('staff-message').textContent = label + ' now has ' + scopeLabels[scope] + ' access.';
+      await refresh('staff');
+    });
+  }
+
+  async function copyField(inputId, section, success) {
+    const input = byId(inputId);
+    if (!input.value) return;
+    try {
+      await navigator.clipboard.writeText(input.value);
+      byId(section + '-message').textContent = success;
+    } catch {
+      input.focus();
+      input.select();
+      byId(section + '-message').textContent = 'The text is selected. Use Copy on your device.';
+    }
+  }
+
+  function issueInvitation(payload, recipient, scopeInput) {
+    return run('staff',async () => {
+      if (!recipient) throw new Error('Enter a name or label for this pass.');
+      const result = await request(staffPath,'POST',payload);
+      if (typeof result.code !== 'string' || !result.code) throw new Error('APG did not return a setup link.');
+      issuedKey = result.id || payload.email ? staffKey({id:result.id,email:payload.email}) : '';
+      const link = new URL('/account',location.origin);
+      link.hash = 'claim=' + encodeURIComponent(result.code) + '&next=/front-desk';
+      byId('invite-link').value = link.href;
+      byId('invite-recipient').textContent = 'For ' + recipient + ' · ' + scopeLabels[payload.scope];
+      scopeInput.value = 'desk';
+      showExpiry('invite-expiry',result.expires);
+      byId('invite-receipt').hidden = false;
+      byId('staff-message').textContent = 'Single-use setup link created.';
+      await refresh('staff');
+    });
+  }
+  byId('pass-form').addEventListener('submit',event => {
+    event.preventDefault();
+    const label = byId('pass-label').value.trim();
+    const scope = byId('pass-scope');
+    issueInvitation({label,scope:scope.value},label,scope);
+  });
+  byId('invite-form').addEventListener('submit',event => {
+    event.preventDefault();
+    const email = byId('invite-email').value.trim();
+    const scope = byId('invite-scope');
+    issueInvitation({email,scope:scope.value},email,scope);
+  });
+  byId('revoke-email').addEventListener('click',() => {
+    const input = byId('invite-email');
+    const email = input.value.trim();
+    if (input.reportValidity()) revokeStaff({email},email);
+  });
+  byId('pair').addEventListener('click',() => run('machine',async () => {
+    const result = await request(machinePath,'POST',{action:'pair'});
+    if (typeof result.code !== 'string' || !result.code) throw new Error('APG did not return a pairing code.');
+    byId('pair-code').value = result.code;
+    showExpiry('pair-expiry',result.expires);
+    byId('pair-receipt').hidden = false;
+    byId('machine-message').textContent = 'Pairing code created.';
+    await refresh('machine');
+  }));
+  byId('unpair').addEventListener('click',() => run('machine',async () => {
+    if (!await confirmRevocation('Revoke this desktop connection and cancel any pending pairing code? Sync will resume after you pair a desktop again.')) return;
+    await request(machinePath,'POST',{action:'revoke'});
+    clearPairCode();
+    byId('machine-message').textContent = 'Desktop pairing revoked.';
+    await refresh('machine');
+  }));
+  byId('copy-invite').addEventListener('click',() => copyField('invite-link','staff','Setup link copied.'));
+  byId('copy-pair').addEventListener('click',() => copyField('pair-code','machine','Pairing code copied.'));
+  byId('refresh-staff').addEventListener('click',() => run('staff',() => refresh('staff')));
+  byId('refresh-machine').addEventListener('click',() => run('machine',() => refresh('machine')));
+  byId('retry').addEventListener('click',open);
+  setInterval(() => {
+    if (authorized && !document.hidden && !locks.has('machine')) refresh('machine').catch(error => handleError(error,'machine'));
+  }, 30000);
+  open();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+Mitsubishi Lancer Evolution IX
+Author: VeTi (wklimas.weebly.com)
+License: CC-BY-SA
+https://www.blendswap.com/3D-models/vehicles/mitsubshi-lancer-evo-9/
+
+Retopology, import, settings & textures by: scrawl
+Low poly version
+https://www.blendswap.com/blends/view/24668
+
+Source geometry: https://github.com/stuntrally/stuntrally/tree/9a7efa5aea7f792f88220d75a6e0d9e22c8ea6e6/data/cars/ES
+Textures and attribution: https://github.com/stuntrally/stuntrally3/blob/38181edc04b5939ad1f3559565d370cee34a8023/data/cars/ES/about.txt
+Adapters: APG conversion of game meshes, wheel assembly, material and image processing, GLB packaging.
+License: CC BY-SA (version unspecified upstream)
+https://blendswap.com/blend/4272
+
+Model identification: https://blendswap.com/blend/4272
+Sedan with the Evolution IX body; represented in the game with a rear wing.
+Converted game geometry and textures, corrected wheel orientation and optimized mesh density for web use.

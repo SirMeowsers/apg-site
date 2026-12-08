@@ -1,0 +1,578 @@
+[
+  {
+    "key": "r129",
+    "title": "1992 Mercedes-Benz SL-class R129 500SL 4V AMG Coupe",
+    "provider": "Outlines / getoutlines.com",
+    "source": "https://getoutlines.com/blueprints/7860/1992-mercedes-benz-sl-class-r129-500sl-4v-amg-coup-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/mercedes-benz/mercedes-benz-amg-500sl-60-4v-1992.gif",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Source pages identify Creative Commons and link to CC BY 4.0; no individual creator is named. Outlines copyright notice retained here: \u00a9 2006\u20132026 Outlines. No endorsement implied.",
+    "variant": "1992 AMG variant, not an exact stock 1996 SL500",
+    "changes": "APG cropped the side, front, rear and top views. The top view rotates 90 degrees clockwise to place the front at the top. The crops preserve the original pixels, with no redrawing. The site inverts the display colors for its dark interface.",
+    "crop": [
+      0,
+      0,
+      847,
+      253
+    ],
+    "originalSha256": "2fb6f6ea8ac1c9387e6aa6a658c3b652cb723abbe5eab9cf659464c653e68962",
+    "outputSha256": "006449448410c6df7e908a814d12e9cc3a617b8759a1c091f80ae22596f84b06",
+    "angles": {
+      "front": {
+        "file": "r129-front.png",
+        "crop": [
+          11,
+          250,
+          396,
+          505
+        ],
+        "sha256": "c439c7943210ced2863b90e50ba0b8c08c95739c90ed06329e72d3dcd08138d7",
+        "width": 385,
+        "height": 255
+      },
+      "rear": {
+        "file": "r129-rear.png",
+        "crop": [
+          455,
+          250,
+          841,
+          505
+        ],
+        "sha256": "758d733c27a7f7d38c5e8f589d96ce14e06fd1ce144f7ffa324ce64a825be2d0",
+        "width": 386,
+        "height": 255
+      },
+      "top": {
+        "file": "r129-top.png",
+        "crop": [
+          0,
+          505,
+          838,
+          889
+        ],
+        "sha256": "5dfdda14654b807603f152ed18b5e3a8b5a1fdabc0dc51c6461a31613df3cd15",
+        "width": 384,
+        "height": 838,
+        "sourceFrontDirection": "left",
+        "rotationClockwise": 90,
+        "frontDirection": "up"
+      }
+    },
+    "width": 847,
+    "height": 253
+  },
+  {
+    "key": "w140",
+    "title": "1994 Mercedes-Benz W140 Sedan",
+    "provider": "Outlines / getoutlines.com",
+    "source": "https://getoutlines.com/blueprints/3439/1994-mercedes-benz-w140-sedan-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/mercedes-benz/mercedes-benz-s-class-w140-1994.gif",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Source pages identify Creative Commons and link to CC BY 4.0; no individual creator is named. Outlines copyright notice retained here: \u00a9 2006\u20132026 Outlines. No endorsement implied.",
+    "variant": "1994 W140 sedan reference; year, trim and wheelbase may differ",
+    "changes": "APG cropped the side, front, rear and top views. The top view rotates 90 degrees clockwise to place the front at the top. The crops preserve the original pixels, with no redrawing. The site inverts the display colors for its dark interface.",
+    "crop": [
+      0,
+      0,
+      1015,
+      314
+    ],
+    "originalSha256": "d6b591159343413c0b6d5e564910756df2ffff70b30ea348a03ba6ec33f616ef",
+    "outputSha256": "f7b64b0607c43ad5834ba6c43cd8027494733d04e304f5cce911064c58331d67",
+    "angles": {
+      "front": {
+        "file": "w140-front.png",
+        "crop": [
+          1030,
+          7,
+          1471,
+          317
+        ],
+        "sha256": "e8c6ad70f334993a9b4c292ba1c613aa0a8b64b7aa211f07d3eea70c618579b1",
+        "width": 441,
+        "height": 310
+      },
+      "rear": {
+        "file": "w140-rear.png",
+        "crop": [
+          1030,
+          369,
+          1471,
+          679
+        ],
+        "sha256": "69a19836e7566053cd9815f740dbf0ad9c3da024d2570cec448d88b3be422fbf",
+        "width": 441,
+        "height": 310
+      },
+      "top": {
+        "file": "w140-top.png",
+        "crop": [
+          0,
+          313,
+          1011,
+          742
+        ],
+        "sha256": "2f8dd887e32e87b4486fae7a69ef959bd5fceb09b5b709f5617d43043bebe2e4",
+        "width": 429,
+        "height": 1011,
+        "sourceFrontDirection": "left",
+        "rotationClockwise": 90,
+        "frontDirection": "up"
+      }
+    },
+    "width": 1015,
+    "height": 314
+  },
+  {
+    "key": "w202-c280-dimensions",
+    "title": "Mercedes-Benz C-Class (W202) \u00b7 C280 sedan",
+    "provider": "Image supplied by the site owner",
+    "source": "Image supplied by the site owner",
+    "download": "",
+    "originalFile": "w202-c280-dimensions-original.png",
+    "originalSha256": "971d6f6cae89709f11e3a2a461e9e420432da9ad7e52cd6747ab870b4cff8783",
+    "license": "Original license not independently verified",
+    "licenseUrl": null,
+    "notice": "Dimensions and model designations are reproduced from the supplied sheet.",
+    "variant": "W202 sedan dimension drawing covering the C180, C200, C220, C280 and listed diesel variants.",
+    "changes": "Four views cropped from the supplied dimension sheet with no redrawing. The overhead view is rotated with the front facing up.",
+    "angles": {
+      "front": {
+        "crop": [
+          32,
+          74,
+          140,
+          157
+        ],
+        "width": 108,
+        "height": 83,
+        "file": "w202-c280-dimensions-front.png",
+        "sha256": "6ea57bbc062db96e6ee24a0ce064334f49ea8c33544716d5cee1f4eb20952101"
+      },
+      "rear": {
+        "crop": [
+          32,
+          185,
+          141,
+          269
+        ],
+        "width": 109,
+        "height": 84,
+        "file": "w202-c280-dimensions-rear.png",
+        "sha256": "9513fc81a09e3e6f908c0bb4bcc90f48c0e183b48916001c02f974e662396348"
+      },
+      "top": {
+        "crop": [
+          192,
+          185,
+          434,
+          296
+        ],
+        "width": 111,
+        "height": 242,
+        "file": "w202-c280-dimensions-top.png",
+        "sha256": "5673477569d2596ecd8442cb5f3014a59dc7a787ebbc7ceb0275811b6c6115ac",
+        "sourceFrontDirection": "left",
+        "rotationClockwise": 90,
+        "frontDirection": "up"
+      }
+    },
+    "sideMirror": false,
+    "crop": [
+      190,
+      73,
+      435,
+      157
+    ],
+    "width": 245,
+    "height": 84,
+    "outputSha256": "9609d140bbc0c04c9b009bbbd4c61a55050e43765608a23e6218cd6bbcafc82f"
+  },
+  {
+    "key": "w202",
+    "title": "Mercedes-Benz C-Class W202",
+    "provider": "Outlines / getoutlines.com",
+    "source": "https://getoutlines.com/blueprints/27099/mercedes-benz-c-class-w202-tag-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/mercedes-benz/mercedes-benz-c-class-w202.png",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Source pages identify Creative Commons and link to CC BY 4.0; no individual creator is named. Outlines copyright notice retained here: \u00a9 2006\u20132026 Outlines. No endorsement implied.",
+    "variant": "W202 sedan reference; exact year and trim not specified by source",
+    "changes": "Side-profile crop and lossless PNG conversion only; no redrawing, tracing, generative fill, or generated artwork. Display colors inverted with CSS for the dark interface. The displayed W202 profile is mirrored horizontally with CSS to match the other vehicles.",
+    "crop": [
+      0,
+      0,
+      760,
+      247
+    ],
+    "originalSha256": "1566a99261ecfb36a4e74cdb953de4ae160d6fe4193e942f1c33aa9e425af5ee",
+    "outputSha256": "0178eb8b84e7d27f99a37d36be126cda806c894d4935bcca3a984fc96a37d2a2",
+    "angles": {},
+    "sideMirror": true,
+    "width": 760,
+    "height": 247
+  },
+  {
+    "key": "w210",
+    "title": "Mercedes-Benz E-Class W210 sedan",
+    "provider": "User-supplied reference",
+    "source": "Image supplied by the site owner",
+    "originalFile": "w210.png",
+    "license": "Original license not independently verified",
+    "licenseUrl": null,
+    "notice": "Included at the site owner\u2019s request. No claim of a Creative Commons license or authorship is made.",
+    "variant": "W210 sedan reference; exact year, trim and facelift may differ",
+    "changes": "APG cropped the side, front, rear and top views. The crops preserve the original pixels, with no redrawing. The site inverts the display colors for its dark interface.",
+    "crop": [
+      0,
+      24,
+      394,
+      158
+    ],
+    "originalSha256": "3c3836d39587f7726bdbc534a574d8e598c9326e439da9347505b72653ea2c8f",
+    "outputSha256": "1f66a2f4055d65a8994ce71d37a082473e7cfd8997081b8daa5b3eb1e9430ccb",
+    "modelReference": "https://www.mercedes-benz.com/en/innovation/milestones/model-ranges/e-class-series-w-210/",
+    "angles": {
+      "front": {
+        "file": "w210-front.png",
+        "crop": [
+          63,
+          190,
+          239,
+          326
+        ],
+        "sha256": "5d632e9ccdb1285e922caafb104bf669fabad1b4b559a98fcd7233eb147c91e8",
+        "width": 176,
+        "height": 136
+      },
+      "rear": {
+        "file": "w210-rear.png",
+        "crop": [
+          247,
+          191,
+          423,
+          324
+        ],
+        "sha256": "9867a60501ddc57f71ba61eba6bc7ef136d7d171407dd9b9312ec4a71ed4245b",
+        "width": 176,
+        "height": 133
+      },
+      "top": {
+        "file": "w210-top.png",
+        "crop": [
+          425,
+          0,
+          572,
+          321
+        ],
+        "sha256": "ef095da7245746ce8ddeca4c50dd56253e841de188af493919fd507cee8d7dc2",
+        "width": 147,
+        "height": 321,
+        "sourceFrontDirection": "up",
+        "rotationClockwise": 0,
+        "frontDirection": "up"
+      }
+    },
+    "width": 394,
+    "height": 134
+  },
+  {
+    "key": "w203",
+    "title": "2004 Mercedes-Benz C-class W203 C220 K Sedan",
+    "provider": "Outlines / getoutlines.com",
+    "source": "https://getoutlines.com/blueprints/7865/2004-mercedes-benz-c-class-w203-c220-k-sedan-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/mercedes-benz/mercedes-benz-c220k-2004.gif",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Source pages identify Creative Commons and link to CC BY 4.0; no individual creator is named. Outlines copyright notice retained here: \u00a9 2006\u20132026 Outlines. No endorsement implied.",
+    "variant": "2004 W203 sedan reference; exact year, trim and facelift may differ",
+    "changes": "Lossless PNG conversion only; no redrawing, tracing, generative fill, or generated artwork. Display colors inverted with CSS for the dark interface. The displayed W203 profile is mirrored horizontally with CSS to match the other vehicles.",
+    "originalSha256": "4042617beea5e606ae9c8b27a88eaa78784ae8c5ead2cb0629f9c3ecebfbf0ea",
+    "outputSha256": "de67f15657ec5c1e9e40d22642e7964a544cbeb0685156ac1b9e3cfe479c0f81",
+    "angles": {},
+    "sideMirror": true,
+    "width": 998,
+    "height": 318
+  },
+  {
+    "key": "r170",
+    "title": "1996 Mercedes-Benz SLK 230 Kompressor",
+    "source": "https://getoutlines.com/blueprints/3491/1996-mercedes-benz-slk-230-kompressor-coupe-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/mercedes-benz/mercedes-slk-230-kompressor.gif",
+    "variant": "1996 R170 SLK230 reference; exact year, trim and facelift may differ",
+    "changes": "APG cropped the side, front, rear and top views. The top view rotates 90 degrees clockwise to place the front at the top. The crops preserve the original pixels, with no redrawing. The site inverts the display colors for its dark interface.",
+    "crop": [
+      0,
+      0,
+      372,
+      134
+    ],
+    "provider": "Outlines / getoutlines.com",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Source pages identify Creative Commons and link to CC BY 4.0; no individual creator is named. Outlines copyright notice retained here: \u00a9 2006\u20132026 Outlines. No endorsement implied.",
+    "originalSha256": "0eb54b8666a3265e65143ba2789e7e0df58468b88675479b71274acd001f75d0",
+    "outputSha256": "4c2fb3dde475764a8c0ad456143a18e0892b51d855e9680188a722688e557913",
+    "angles": {
+      "front": {
+        "file": "r170-front.png",
+        "crop": [
+          525,
+          1,
+          729,
+          128
+        ],
+        "sha256": "2924dc7358cdc951896c88abc4eeff952570c91ade7a6c91f531bf6cfcd8752e",
+        "width": 204,
+        "height": 127
+      },
+      "rear": {
+        "file": "r170-rear.png",
+        "crop": [
+          525,
+          188,
+          729,
+          317
+        ],
+        "sha256": "7d9ccdcafcf1d149f491500da6b929c688633642cf31f26a1da8305ee8566acc",
+        "width": 204,
+        "height": 129
+      },
+      "top": {
+        "file": "r170-top.png",
+        "crop": [
+          6,
+          137,
+          385,
+          334
+        ],
+        "sha256": "eaca96fc1d1ae9b2a41d509975decd2bd63ef4e1f82bb45d9b61e998e06de0e7",
+        "width": 197,
+        "height": 379,
+        "sourceFrontDirection": "left",
+        "rotationClockwise": 90,
+        "frontDirection": "up"
+      }
+    },
+    "width": 372,
+    "height": 134
+  },
+  {
+    "key": "econoline",
+    "title": "1997 Ford Econoline Van",
+    "source": "https://getoutlines.com/blueprints/5925/1997-ford-econoline-van-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/ford/ford-econoline-1997.gif",
+    "variant": "1997 Econoline passenger-van reference; exact year, trim, wheelbase and body length may differ",
+    "changes": "Lossless PNG conversion only; no redrawing, tracing, generative fill, or generated artwork. Display colors inverted with CSS for the dark interface. The displayed Econoline profile is mirrored horizontally with CSS to match the other vehicles.",
+    "provider": "Outlines / getoutlines.com",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Source pages identify Creative Commons and link to CC BY 4.0; no individual creator is named. Outlines copyright notice retained here: \u00a9 2006\u20132026 Outlines. No endorsement implied.",
+    "originalSha256": "cb0153882d5546752dc78dde26b6cb9b1219f0abe591b53a00e2511bebc399ee",
+    "outputSha256": "22cdd88de1c1734128e471be3c91036ce3d0c10f4cbc4589c32f555b07ab6e6d",
+    "angles": {},
+    "sideMirror": true,
+    "width": 791,
+    "height": 338
+  },
+  {
+    "key": "s12-hatch",
+    "title": "1984 Nissan Silvia S12 RS-X hatchback",
+    "provider": "Outlines / getoutlines.com",
+    "source": "https://getoutlines.com/blueprints/17650/1984-nissan-silvia-s12-rs-x-hatchback-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/nissan/nissan_silvia_s12_rs_x-44727.jpg",
+    "originalFile": "s12-hatch.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "The raster listing links to CC BY 4.0 and gives no individual artist credit. \u00a9 2006\u20132026 Outlines.",
+    "variant": "1984 Silvia RS-X hatchback body reference for the S12 200SX hatchback. Model year, market, trim and fascia can differ.",
+    "modelReference": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/silvia_coupe_twincam.html",
+    "changes": "APG cropped four exterior views from the original JPEG and saved the decoded pixels as PNGs, with no redrawing. The top view rotates 90 degrees clockwise to place the front at the top. The site inverts the display colors for its dark interface.",
+    "originalSha256": "5ad2e2989544be45e8edc14040c417be1df0665ae8198507a978c254858d945a",
+    "angles": {
+      "front": {
+        "file": "s12-hatch-front.png",
+        "crop": [
+          4,
+          355,
+          212,
+          499
+        ],
+        "sha256": "50f8d00838826af6374b69a237b83eec39f186e5cc7b36d4870397086d0ca7db",
+        "width": 208,
+        "height": 144
+      },
+      "rear": {
+        "file": "s12-hatch-rear.png",
+        "crop": [
+          255,
+          355,
+          461,
+          499
+        ],
+        "sha256": "4840760c757dd29ceb998e05e0296522e33d0e2a65ee96d2df2ea8cb1ab71b1f",
+        "width": 206,
+        "height": 144
+      },
+      "top": {
+        "file": "s12-hatch-top.png",
+        "crop": [
+          6,
+          144,
+          462,
+          355
+        ],
+        "sha256": "4fb245d469592eb3ddbd0bdc3d087a9f821146e214588633717ed7c379cdf0ce",
+        "width": 211,
+        "height": 456,
+        "sourceFrontDirection": "left",
+        "rotationClockwise": 90,
+        "frontDirection": "up"
+      }
+    },
+    "crop": [
+      5,
+      0,
+      462,
+      144
+    ],
+    "outputSha256": "a53370c6a78e867f61b6ce741f28359596d8880451e759473d31f23406b37ad1",
+    "width": 457,
+    "height": 144
+  },
+  {
+    "key": "w202-user-four-view",
+    "title": "User-supplied Mercedes-Benz W202 sedan four-view reference",
+    "provider": "Image supplied by the site owner",
+    "source": "Image supplied by the site owner",
+    "download": "",
+    "originalFile": "w202-user-four-view-original.png",
+    "originalSha256": "d4deec264aeda7ecb18c011874860b93d67d56a5fe64fa90872a0db30d37891c",
+    "license": "Original license not independently verified",
+    "licenseUrl": null,
+    "notice": "Owner requested use of this supplied image. No Creative Commons license or manufacturer authorship is claimed.",
+    "variant": "W202 sedan family reference, used conservatively for confirmed 1993\u20131996 sedans; drawing year, market and trim are unverified. Not an exact 1996 C280 illustration.",
+    "changes": "Four views cropped from the original user-supplied sheet; top rotated 90 degrees clockwise with front up. no redrawing or generated artwork.",
+    "crop": [
+      0,
+      205,
+      492,
+      368
+    ],
+    "width": 492,
+    "height": 163,
+    "outputSha256": "347417255cb50802210779a91e8298dc3ab247e45eacde4f37e1a4a173c9e5cc",
+    "angles": {
+      "rear": {
+        "file": "w202-user-four-view-rear.png",
+        "crop": [
+          0,
+          20,
+          230,
+          192
+        ],
+        "width": 230,
+        "height": 172,
+        "sha256": "52fdada4d32b09885c75f44c55ce55758f60419c924cabb4807c226c120d5691"
+      },
+      "front": {
+        "file": "w202-user-four-view-front.png",
+        "crop": [
+          235,
+          20,
+          465,
+          192
+        ],
+        "width": 230,
+        "height": 172,
+        "sha256": "4b1e58a57d0ca085ee8df04c23aeb243e10bbfc71fb524b883326727096906d5"
+      },
+      "top": {
+        "file": "w202-user-four-view-top.png",
+        "crop": [
+          0,
+          369,
+          492,
+          585
+        ],
+        "width": 216,
+        "height": 492,
+        "sha256": "55bbbff69aaddb737b43a6abbd02d76f63ab1cd8a165ad6f290d4284eb2b7b23",
+        "sourceFrontDirection": "left",
+        "rotationClockwise": 90,
+        "frontDirection": "up"
+      }
+    },
+    "sideMirror": false
+  },
+  {
+    "key": "w124",
+    "title": "1989 Mercedes-Benz E-Class W124 Sedan",
+    "provider": "Outlines / getoutlines.com",
+    "source": "https://getoutlines.com/blueprints/3472/1989-mercedes-benz-e-class-w124-sedan-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/mercedes-benz/mercedes-e-class-old.gif",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "Source item License link explicitly resolves to CC BY 4.0. No individual creator named. \u00a9 2006\u20132026 Outlines. No endorsement implied.",
+    "variant": "Early W124 sedan reference; source catalog dates the sheet to 1989. Exact trim and market may differ.",
+    "sourceYear": 1989,
+    "body": "sedan",
+    "market": "unspecified",
+    "originalFile": "w124-original.gif",
+    "originalSha256": "0425f49ec858317b91c0fc557db69b42de9828a696a61ec1542573333bb4ffed",
+    "changes": "Cropped original pixels into four views, lossless PNG; top rotated 90 degrees clockwise to face up. No redrawing or generative artwork.",
+    "angles": {
+      "front": {
+        "file": "w124-front.png",
+        "crop": [
+          701,
+          0,
+          988,
+          228
+        ],
+        "sha256": "56f5a58ceb5ab1a12c7a80204719ed4d36320a2136003c05470f9e07dc38ce23",
+        "width": 287,
+        "height": 228
+      },
+      "rear": {
+        "file": "w124-rear.png",
+        "crop": [
+          704,
+          270,
+          990,
+          490
+        ],
+        "sha256": "ab994fbe3b5802039ac30a73cb0762310a86b7a9f667c599351d2a691e228aac",
+        "width": 286,
+        "height": 220
+      },
+      "top": {
+        "file": "w124-top.png",
+        "crop": [
+          0,
+          230,
+          689,
+          526
+        ],
+        "sha256": "34f169305e5446483f6267e356f6781963549406649868a71849f662f8e6055d",
+        "width": 296,
+        "height": 689,
+        "sourceFrontDirection": "left",
+        "rotationClockwise": 90,
+        "frontDirection": "up"
+      }
+    },
+    "crop": [
+      0,
+      0,
+      686,
+      230
+    ],
+    "width": 686,
+    "height": 230,
+    "outputSha256": "f0021a1bcc7ee3a92731bd8e9282f12a8c0987ab330e94878312080497cfb0a4",
+    "sideMirror": false
+  }
+]

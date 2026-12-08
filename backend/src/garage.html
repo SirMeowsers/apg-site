@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Garage · APG</title><style>
+:root{color-scheme:dark;--bg:#11110f;--panel:#191917;--line:#3c3a35;--ink:#eee8dd;--muted:#aaa69d;--orange:#ff6a1a}[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,sans-serif}main{max-width:1240px;margin:auto;padding:30px 32px 54px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:4px}.topbar,.heading-row,.toolbar,.rail-controls,.form-actions{display:flex;align-items:center;gap:16px}.topbar{justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:13px}.back-link{letter-spacing:.03em}.session-links{display:flex;align-items:center;gap:20px}.owner-nav{display:flex;flex-wrap:wrap;gap:18px;margin:20px 0 0;color:var(--muted);font-size:13px}.owner-nav a:hover{color:var(--ink)}.heading-row{justify-content:space-between;margin:34px 0 24px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:var(--orange);margin:0 0 6px}h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(44px,6vw,68px);line-height:1;margin:0}h2{font-size:28px;line-height:1.2;margin:0 0 12px}h3{font-size:22px;line-height:1.3;margin:0 0 8px}.primary,.secondary,.arrow{border:1px solid var(--line);border-radius:0;padding:11px 17px;color:var(--ink);background:transparent}.primary{background:var(--orange);border-color:var(--orange);color:#15110e;font-weight:600}.primary:hover{background:#ff8545}.secondary:hover,.arrow:hover:not(:disabled){background:#292722}.status{font-size:13px;color:var(--muted);margin:0 0 20px;min-height:20px}.garage-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.8fr);gap:30px;align-items:start}.vehicle-area{min-width:0}.toolbar{justify-content:space-between;min-height:34px;margin:0 0 12px}.toolbar h2{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--muted)}.rail-controls{gap:8px}.arrow{padding:6px 13px;font-size:20px;line-height:1.1}.position{font-size:12px;color:var(--muted);min-width:42px;text-align:center}.vehicle-rail{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#61594d transparent;gap:16px;padding-bottom:10px;overscroll-behavior-x:contain}.vehicle-rail.single{overflow:visible;display:block;padding-bottom:0}.vehicle-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;min-height:390px;width:100%;padding:26px 28px;color:var(--ink);border:1px solid var(--line);background:radial-gradient(ellipse at 50% 32%,#30271f 0,#1e1c18 38%,var(--panel) 75%);scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}.vehicle-card[aria-pressed=true]{border-color:#a66640}.vehicle-card:hover{border-color:var(--orange)}.vehicle-art{filter:invert(1);mix-blend-mode:screen;display:block;width:100%;height:210px;object-fit:contain;margin:auto 0 14px;pointer-events:none}.vehicle-art.mirrored{transform:scaleX(-1)}.vehicle-card .car-name{font:clamp(28px,3.1vw,39px)/1.12 Georgia,serif;display:block;max-width:96%;overflow-wrap:anywhere}.car-specs{display:block;color:var(--muted);font-size:13px;margin:12px 0 0}.card-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #494036;margin-top:22px;padding-top:14px;font-size:12px;color:var(--muted)}.card-footer .open-record{color:var(--orange);white-space:nowrap}.empty-garage{border:1px dashed var(--line);padding:26px;text-align:center;min-height:360px;display:flex;flex-direction:column;justify-content:center}.vehicle-art-placeholder{height:210px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.04em;margin:auto 0 14px;border-bottom:1px solid var(--line)}.empty-garage h2{margin-top:20px}.empty-garage p{margin:0;color:var(--muted)}.history-panel{border-top:2px solid var(--orange);padding-top:18px;min-width:0}.history-panel h2{font-size:29px}.history-vehicle{color:var(--muted);font-size:13px;margin:0 0 22px}.history-empty{border:1px solid var(--line);padding:28px 22px;margin-top:22px}.history-empty p{margin:0 0 12px;color:var(--muted)}.text-link{color:var(--orange);font-size:13px}.service-record{border-left:1px solid #554332;padding:0 0 26px 21px;margin-left:5px;position:relative}.service-record:before{content:'';position:absolute;width:7px;height:7px;background:var(--orange);left:-4px;top:7px}.service-record time{font:11px Arial,sans-serif;letter-spacing:.04em;color:var(--muted)}.record-status{font-size:11px;color:var(--orange);margin-left:8px}.service-record h3{margin:10px 0 9px}.service-record p{margin:0;color:#cbc6bc;white-space:pre-wrap;font-size:14px}.vehicle-facts{border-bottom:1px solid var(--line);margin:0 0 24px;padding-bottom:14px}.vehicle-facts summary{font-size:13px;color:var(--muted)}.vehicle-facts dl{display:grid;grid-template-columns:100px minmax(0,1fr);gap:7px 14px;font-size:13px;margin:16px 0 0}.vehicle-facts dt{color:var(--muted)}.vehicle-facts dd{margin:0;overflow-wrap:anywhere}.form-panel{border:1px solid var(--line);background:var(--panel);padding:24px;margin:0 0 30px}.form-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.form-title h2{margin:0;font-size:28px}.close-form{background:none;border:0;color:var(--muted);padding:4px 0 4px 12px;font-size:13px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.form-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}label{display:block;font-size:12px;color:#c3beb3}input,select{display:block;width:100%;min-width:0;margin-top:7px;padding:11px 12px;border:1px solid #555148;background:#121210;color:var(--ink);border-radius:0}input::placeholder{color:#807c73}.optional-details{margin:18px 0}.optional-details summary,summary{cursor:pointer;color:var(--muted);font-size:13px}.optional-details .form-grid{margin-top:18px}.form-actions{margin-top:20px;flex-wrap:wrap}.form-note{font-size:12px;color:var(--muted);margin:0}.history-link{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 0}.history-link>summary{font-size:13px;color:var(--muted)}.history-link-inner{max-width:650px;padding:16px 0 0}.history-link p{font-size:13px;color:var(--muted);margin:0 0 16px}.signed-out{border:1px solid var(--line);padding:48px 28px;max-width:720px}.signed-out h2{font-size:34px}.signed-out p{color:var(--muted);max-width:360px;margin-bottom:24px}.signed-out .primary{display:inline-block}.footer-note{font-size:11px;color:#8f8b82;margin-top:30px;letter-spacing:.04em}@media(max-width:850px){main{padding:24px 20px 38px}.garage-layout{grid-template-columns:minmax(0,1fr);gap:30px}.heading-row{margin-top:30px}.vehicle-card{min-height:370px}.vehicle-art{height:200px}.history-panel{padding-top:18px}.form-grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){main{padding:20px 16px 32px}.heading-row{gap:12px}.heading-row>.primary{padding:10px 13px;font-size:13px}.topbar{font-size:12px}.back-link{max-width:220px}.owner-nav{gap:14px;font-size:12px}.vehicle-card{min-height:340px;padding:20px}.vehicle-art{height:175px;margin-bottom:15px}.vehicle-card .car-name{font-size:30px}.card-footer{font-size:10px}.form-panel{padding:18px}.form-grid,.form-grid.three{grid-template-columns:minmax(0,1fr)}.history-panel h2{font-size:27px}.form-note{max-width:235px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.service-map {
+  margin: 0 0 24px;
+  padding: 0 0 17px;
+  border-bottom: 1px solid var(--line, #3c3a35);
+}
+.service-map-figure { margin: 0 0 13px; }
+.service-map-drawing {
+  position: relative;
+  isolation: isolate;
+  margin: 14px 12px 8px;
+}
+.service-map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: .75;
+}
+.service-map-mirror { transform: scaleX(-1); }
+.service-map-figure figcaption,
+.service-map-summary {
+  margin: 0;
+  color: var(--muted, #aaa69d);
+  font-size: 12px;
+}
+.service-map-picker {
+  display: block;
+  color: var(--ink, #eee8dd);
+  font-size: 13px;
+}
+.service-map-picker select { min-height: 44px; }
+.service-map-summary { margin-top: 7px; }
+.add-work-link { display: inline-flex; align-items: center; margin: 0 0 18px; }
+.edit-work-link { display: inline-flex; align-items: center; min-height: 44px; }
+.service-map-pin {
+  position: absolute;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border: 2px solid #ff975b;
+  border-radius: 50%;
+  background: #181510;
+  color: #fff3dc;
+  font: bold 12px/1 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px #181510;
+}
+.service-map-pin[data-in-progress=true] { background: #ff8b43; color: #17130f; }
+.service-map-pin[aria-pressed=true],
+.service-map-pin:focus-visible {
+  outline: 2px solid var(--ink, #eee8dd);
+  outline-offset: 3px;
+  z-index: 2;
+}
+.service-map-pin.zone-engine { left: 25%; top: 42%; }
+.service-map-pin.zone-cooling { left: 6%; top: 56%; }
+.service-map-pin.zone-front_suspension { left: 19%; top: 79%; }
+.service-map-pin.zone-rear_suspension { left: 77%; top: 78%; }
+.service-map-pin.zone-transmission { left: 43%; top: 71%; }
+.service-map-van .zone-engine { left: 21%; }
+.service-map-van .zone-front_suspension { left: 15%; }
+.service-map-van .zone-rear_suspension { left: 79%; }
+@media (forced-colors: active) {
+  .service-map-pin[aria-pressed=true] { outline-color: Highlight; }
+}
+@media(max-width:600px){#account-name input{font-size:16px;min-height:46px}#account-name summary{min-height:44px}}
+</style></head><body><main>
+<nav class="topbar" aria-label="Garage navigation"><a class="back-link" href="/"><span class="ui-icon ui-icon-arrow ui-icon-left" aria-hidden="true"></span> Arturo’s Performance Garage</a><div class="session-links"><a href="/work.html">Our Work</a> <a id="desk-link" href="/front-desk" hidden>Front desk</a><a id="sign-out" hidden href="/account?mode=logout&amp;next=%2F" target="_top">Sign out</a></div></nav>
+<nav id="owner-links" class="owner-nav" aria-label="APG administration" hidden><a id="account-admin-link" href="/accounts">Accounts</a><a href="/staff">Customer records</a><a href="/blueprints">Blueprint library</a><a href="/invoices">Invoices</a><a href="/paperwork">Repair paperwork</a><a href="/manage">Shop editor</a></nav>
+<header class="heading-row"><div><h1>Garage</h1></div><button id="add-car-toggle" class="primary" type="button" aria-controls="add-car" aria-expanded="false" hidden><span class="ui-icon ui-icon-plus" aria-hidden="true"></span> Add vehicle</button></header>
+<p id="status" class="status" role="status">Checking sign-in…</p>
+<section id="signed-out" class="signed-out" hidden><h2>A place for your cars.</h2><p>Keep your vehicles and APG service history together.</p><div class="garage-entry-actions"><a id="sign-in" class="primary" href="/account?next=%2Fgarage.html" target="_top" hidden>Sign in to your Garage</a> <a class="secondary" href="/account?mode=register">Create an account</a><a class="secondary" href="/account?mode=claim">Use a shop code</a></div></section>
+<details id="account-name" class="history-link" hidden><summary>Profile name</summary><div class="history-link-inner"><p>APG uses your first name and last initial to find your shop records.</p><form id="account-name-form"><div class="form-grid"><label>First name<input id="profile-first-name" name="firstName" maxlength="60" autocomplete="given-name" autocapitalize="words" required></label><label>Last initial<input id="profile-last-initial" name="lastInitial" maxlength="4" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" required></label></div><div class="form-actions"><button id="profile-save" class="secondary" type="submit">Save name</button><p id="profile-status" class="form-note" role="status"></p></div></form></div></details>
+<section id="add-car" class="form-panel" aria-labelledby="add-title" hidden><div class="form-title"><h2 id="add-title">Add a vehicle</h2><button id="add-car-cancel" class="close-form" type="button">Cancel</button></div><form id="add-car-form"><label>Vehicle name<input id="car-label" maxlength="160" placeholder="1996 Mercedes-Benz SL500" required></label><details id="car-details" class="optional-details"><summary>Vehicle details <span aria-hidden="true">·</span> optional</summary><div class="form-grid three"><label>Year<input id="car-year" type="number" min="1886" max="2100" inputmode="numeric" placeholder="I don’t know"></label><label>Make<input id="car-make" maxlength="100" placeholder="Mercedes-Benz"></label><label>Model<input id="car-model" maxlength="100" placeholder="SL500"></label><label>Trim<input id="car-trim" maxlength="120" placeholder="Optional"></label><label>Engine<input id="car-engine" maxlength="120" placeholder="5.0L V8, or leave blank"></label><label>Transmission<select id="car-transmission"><option value="unknown">I don’t know</option><option value="manual">Manual</option><option value="automatic">Automatic</option><option value="dct">DCT</option></select></label><label>Body style<select id="car-body-style"><option value="unknown">I don’t know</option><option value="roadster">Roadster / convertible</option><option value="coupe">Coupe</option><option value="sedan">Sedan</option><option value="wagon">Wagon</option><option value="hatchback">Hatchback</option><option value="suv">SUV</option><option value="truck">Truck</option></select></label></div></details><div class="form-actions"><button id="add-car-submit" class="primary" type="submit">Add vehicle</button><p class="form-note">Private to you and authorized APG staff.</p></div></form></section>
+<div id="garage-content" class="garage-layout" hidden><section class="vehicle-area" aria-labelledby="vehicles-heading"><div class="toolbar"><h2 id="vehicles-heading">Your vehicles</h2><div id="carousel-controls" class="rail-controls" hidden><button id="vehicle-prev" class="arrow" type="button" aria-label="Previous vehicle"><span class="ui-icon ui-icon-arrow ui-icon-left" aria-hidden="true"></span></button><span id="vehicle-position" class="position" aria-live="polite"></span><button id="vehicle-next" class="arrow" type="button" aria-label="Next vehicle"><span class="ui-icon ui-icon-arrow" aria-hidden="true"></span></button></div></div><div id="vehicles" class="vehicle-rail" aria-label="Your vehicles"></div><div id="empty-garage" class="empty-garage" hidden><h2>No vehicles yet.</h2><p>Add your first vehicle above.</p></div></section><section id="history" class="history-panel" aria-label="Selected vehicle service history" aria-live="polite"></section></div>
+<details id="history-link" class="history-link" hidden><summary>Link existing APG records</summary><div class="history-link-inner"><p id="setup-status" role="status"></p><section id="setup" hidden><form id="setup-form"><div class="form-grid"><label>Your name<input id="setup-name" maxlength="120" autocomplete="name" required></label><label>Vehicle<input id="setup-car" maxlength="160" placeholder="1996 SL500" required></label></div><div class="form-actions"><button id="setup-submit" class="secondary" type="submit">Request history</button><p class="form-note">APG verifies ownership before sharing records.</p></div></form></section></div></details>
+<p class="footer-note"><a href="/artwork">Vehicle blueprints, 3D models &amp; source credits</a> · Private Garage. Separate from APG’s public showcase.</p>
+</main><script>
+/* APG work map */
+const $=id=>document.getElementById(id),signIn=$('sign-in'),signOut=$('sign-out'),status=$('status'),list=$('vehicles'),history=$('history');
+let profileBusy=false,setupBusy=false,carBusy=false,historyRevision=0,cars=[],selectedId=null,scrollTimer=null,programmaticScroll=false;
+const transmissionNames={manual:'Manual',automatic:'Automatic',dct:'DCT',unknown:'I don’t know'};
+async function get(p,method='GET',data){const r=await fetch(p,{method,cache:'no-store',headers:method==='GET'?{}:{'Content-Type':'application/json'},body:data===undefined?undefined:JSON.stringify(data)});const d=await r.json();if(!r.ok){const error=new Error(d.error||'Garage unavailable.');error.status=r.status;throw error;}return d;}
+function uiIcon(direction){const icon=element('span','ui-icon ui-icon-arrow'+(direction?' ui-icon-'+direction:''));icon.setAttribute('aria-hidden','true');return icon;}
+function element(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
+function setAddOpen(open,focus=false){$('add-car').hidden=!open;$('add-car-toggle').setAttribute('aria-expanded',String(open));if(open&&focus)$('car-label').focus();}
+function facts(v){return [['Year',v.year],['Make',v.make],['Model',v.model],['Trim',v.trim],['Engine',v.engine],['Transmission',v.transmission&&v.transmission!=='unknown'?transmissionNames[v.transmission]:null],['Body style',v.body_style&&v.body_style!=='unknown'?v.body_style.replace(/^./,c=>c.toUpperCase()):null]].filter(x=>x[1]);}
+function historyHeading(v){history.append(element('h2','', 'Service history'));if(v)history.append(element('p','history-vehicle',v.label));}
+function updateControls(){const index=cars.findIndex(v=>v.id===selectedId);$('carousel-controls').hidden=cars.length<2;$('vehicle-position').textContent=cars.length>1?(Math.max(index,0)+1)+' / '+cars.length:'';$('vehicle-prev').disabled=index<=0;$('vehicle-next').disabled=index<0||index>=cars.length-1;Array.from(list.children).forEach((card,i)=>card.setAttribute('aria-pressed',String(cars[i]?.id===selectedId)));}
+const serviceAreaNames = Object.freeze({
+  engine: 'Engine',
+  cooling: 'Cooling',
+  front_suspension: 'Front suspension',
+  rear_suspension: 'Rear suspension',
+  brakes: 'Brakes',
+  transmission: 'Transmission',
+  electrical: 'Electrical',
+  body: 'Body',
+  general: 'General service'
+});
+
+function serviceAreaOf(record) {
+  return Object.hasOwn(serviceAreaNames, record.service_area) ? record.service_area : 'general';
+}
+
+function recordAreas(record) {
+  const keys = new Set();
+  for (const point of record.map_points || []) {
+    const part = workMapParts[point.part];
+    if (!part) continue;
+    let area=part.area;
+    if(area==='suspension'){
+      const rear=point.view==='rear' || (point.view==='top' ? point.y>=50 : (!point.view||point.view==='side') && point.x>=50);
+      area=rear?'rear_suspension':'front_suspension';
+    }
+    keys.add(area);
+  }
+  const primary = serviceAreaOf(record);
+  if (primary !== 'general' || !keys.size) keys.add(primary);
+  return keys;
+}
+
+function serviceMap(vehicle, art, records, onFilter, onEditPoint) {
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const areas = new Map(Object.keys(serviceAreaNames).map(key => [key, {total: 0, active: 0}]));
+  const all = {total: records.length, active: 0};
+  for (const record of records) {
+    for (const key of recordAreas(record)) {
+      const counts = areas.get(key);
+      counts.total++;
+      if (record.status === 'in_progress') counts.active++;
+    }
+    if (record.status === 'in_progress') all.active++;
+  }
+  function countText(counts) {
+    const result = counts.total + (counts.total === 1 ? ' record' : ' records');
+    return counts.active ? result + ', ' + counts.active + ' in progress' : result;
+  }
+
+  const section = make('section', 'service-map');
+  section.setAttribute('aria-label', 'Service areas for ' + vehicle.label);
+  const selector = make('select');
+  const summary = make('p', 'service-map-summary', countText(all));
+  summary.setAttribute('role', 'status');
+  summary.setAttribute('aria-atomic', 'true');
+  const markers = new Map();
+  let heatMap;
+  function choose(key) {
+    heatMap?.reset();
+    selector.value = key;
+    for (const [area, marker] of markers) marker.setAttribute('aria-pressed', String(area === key));
+    summary.textContent = key ? serviceAreaNames[key] + ' · ' + countText(areas.get(key)) : countText(all);
+    onFilter(key);
+  }
+
+  function approximateMarkers(layer, choice) {
+    markers.clear();
+    if(choice.view!=='side' || !choice.src || !records.length) return false;
+    layer.className='wm-pin-layer'+(art?.van?' service-map-van':'');
+    for (const key of ['engine','cooling','front_suspension','rear_suspension','transmission']) {
+      const counts=areas.get(key);
+      if(!counts.total) continue;
+      const name=serviceAreaNames[key]+' · '+countText(counts);
+      const marker=make('button','service-map-pin zone-'+key,String(counts.total));
+      marker.type='button'; marker.title=name;
+      marker.setAttribute('aria-label',name);
+      marker.setAttribute('aria-pressed','false');
+      marker.setAttribute('data-in-progress',String(counts.active>0));
+      marker.onclick=()=>choose(selector.value===key?'':key);
+      layer.append(marker); markers.set(key,marker);
+    }
+    return markers.size>0;
+  }
+  if(art || records.some(r=>r.map_points?.length)) {
+    heatMap=APGWorkMap.viewer(vehicle,records,visits=>{
+      selector.value='';
+      const count=visits?.length ?? records.length;
+      summary.textContent=count+(count===1?' service record':' service records');
+      onFilter('',visits);
+    },approximateMarkers,onEditPoint);
+    section.append(heatMap.section);
+  }
+  const identification=blueprintDetailsCard(vehicle,async data=>{
+    await get('/api/garage/vehicles/'+encodeURIComponent(vehicle.id)+'/blueprint-details','PATCH',data);
+    if(selectedId===vehicle.id) {
+      await loadVehicles(vehicle.id);
+      status.textContent='Vehicle details saved.';
+    }
+  });
+  if(identification)section.append(identification);
+  if(!records.length) return section;
+  const label = make('label', 'service-map-picker', 'Service area');
+  for (const [key, name] of [['', 'All areas'], ...Object.entries(serviceAreaNames)]) {
+    const counts = key ? areas.get(key) : all;
+    if (key && !counts.total) continue;
+    const option = make('option', '', name + ' (' + counts.total + ')');
+    option.value = key;
+    selector.append(option);
+  }
+  selector.value = '';
+  selector.onchange = () => choose(selector.value);
+  label.append(selector);
+  section.append(label, summary);
+  return section;
+}
+
+function workHistoryHref(vehicleId,recordId,pointId){
+  const vehicle='/staff?vehicle='+encodeURIComponent(vehicleId);
+  if(!recordId) return vehicle;
+  const visit=vehicle+'&record='+encodeURIComponent(recordId);
+  return pointId ? visit+'&point='+encodeURIComponent(pointId) : visit;
+}
+
+function customerRecord(record,editableVehicleId){
+  const card=element('article','record'),date=element('time','',record.service_date);
+  date.dateTime=record.service_date;
+  card.append(date,element('span','record-status','Visit · '+(APGWorkMap.statusLabels[record.status] || record.status)),element('h3','',record.title));
+  const summary=record.customer_summary || [...new Set((record.map_points || []).map(p=>workMapParts[p.part].label))].join(' · ');
+  if(summary)card.append(element('p','',summary));
+  if(record.mileage!=null)card.append(element('p','',Number(record.mileage).toLocaleString()+' miles'));
+  if(record.invoice){
+    const data=record.invoice,items=element('details','shared-invoice');
+    const money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+    items.append(element('summary','',(data.status==='issued'?'View issued invoice ':data.status==='draft'?'View draft invoice ':'View invoice ')+data.ref+' · '+money(data.totalCents)),element('p','',data.date));
+    for(const item of data.items)items.append(element('p','',item.description+' · '+item.quantity+' · '+money(item.totalCents)));
+    items.append(element('p','','Subtotal '+money(data.subtotalCents)+' · Tax '+money(data.taxCents)),element('strong','','Total '+money(data.totalCents)));
+    card.append(items);
+  }
+  if(editableVehicleId){
+    const edit=element('a','text-link edit-work-link','Edit work');
+    edit.href=workHistoryHref(editableVehicleId,record.id);
+    edit.setAttribute('aria-label','Edit work for '+record.title);
+    card.append(edit);
+  }
+  return card;
+}
+let currentExterior=null;
+async function show(id) {
+  const current=++historyRevision;
+  currentExterior?.disposeExterior();
+  currentExterior=null;
+  selectedId=id; updateControls(); history.replaceChildren();
+  const index=cars.findIndex(v=>v.id===id),cached=cars[index];
+  historyHeading(cached); history.append(element('p','history-vehicle','Loading records…'));
+  try {
+    const d=await get('/api/garage/vehicles/'+encodeURIComponent(id));
+    if(current!==historyRevision)return;
+    const vehicle=d.vehicle;
+    if(cached) {cars[index]=vehicle;updateVehicleCard(list.children[index],vehicle);}
+    const editableVehicleId=d.canEditWork===true ? vehicle.id : null;
+    history.replaceChildren(); historyHeading(vehicle);
+    const kind=vehicleExteriorKind(vehicle);
+    if(kind){
+      currentExterior=vehicleExterior(vehicle,get,kind);
+      history.append(currentExterior);
+    }
+    const pairs=facts(vehicle);
+    if(pairs.length) {
+      const details=element('details','vehicle-facts'),dl=element('dl');
+      for(const [name,value] of pairs)dl.append(element('dt','',name),element('dd','',String(value)));
+      details.append(element('summary','','Vehicle details'),dl); history.append(details);
+    }
+    const recordsBox=element('div','service-records');
+    function filter(area,visits) {
+      const matching=d.records.filter(r=>(!visits || visits.includes(r.id)) && (!area || recordAreas(r).has(area)));
+      recordsBox.replaceChildren(...matching.map(record=>customerRecord(record,editableVehicleId)));
+    }
+    if(editableVehicleId){
+      const add=element('a','primary add-work-link','Add work to the diagram');
+      add.href=workHistoryHref(editableVehicleId);
+      history.append(add);
+    }
+    const editPoint=editableVehicleId ? (recordId,pointId)=>{
+      window.location.assign(workHistoryHref(editableVehicleId,recordId,pointId));
+    } : undefined;
+    history.append(serviceMap(vehicle,blueprintFor(vehicle),d.records,filter,editPoint));
+    if(!d.records.length) {
+      const empty=element('div','history-empty'),link=element('a','text-link','Link past APG work ');
+      link.append(uiIcon('')); link.href='#history-link'; link.onclick=()=>{$('history-link').open=true;};
+      empty.append(element('p','','No service records yet.'),link); history.append(empty);
+    }
+    history.append(recordsBox); filter('');
+  } catch(e) {
+    if(current===historyRevision){history.replaceChildren();historyHeading(cached);history.append(element('p','history-vehicle',e.message));}
+  }
+}
+function moveTo(index){if(index<0||index>=cars.length)return;const card=list.children[index];programmaticScroll=true;const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;list.scrollTo({left:card.offsetLeft-list.children[0].offsetLeft,behavior:reduced?'auto':'smooth'});show(cars[index].id);clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{programmaticScroll=false;},450);}
+function historyLabel(art){const count=art?Object.values(art.views).filter(view=>view?.src).length:0;const label=element('span','open-record',count>1?'View '+count+' angles & history ':'View history ');label.append(uiIcon('ne'));return label;}
+function updateVehicleCard(button,vehicle) {
+  const art=blueprintFor(vehicle),cover=thumbnailBlueprint(art);
+  const image=cover?element('img','vehicle-art'):element('span','vehicle-art-placeholder','No blueprint available');
+  if(cover){
+    if(cover.mirror)image.className+=' mirrored';
+    image.src=cover.src; image.alt=cover.alt; image.width=cover.width||1015; image.height=cover.height||314; image.loading='lazy';
+  }
+  const specs=[vehicle.engine,vehicle.transmission&&vehicle.transmission!=='unknown'?transmissionNames[vehicle.transmission]:null].filter(Boolean).join(' · ');
+  const footer=element('span','card-footer');
+  footer.append(element('span','',art?art.caption:'Blueprint not available'),historyLabel(art));
+  button.setAttribute('aria-label',vehicle.label+' — view blueprints and service history');
+  button.replaceChildren(image,element('span','car-name',vehicle.label));
+  if(specs)button.append(element('span','car-specs',specs));
+  button.append(footer);
+}
+async function loadVehicles(preferredId){const d=await get('/api/garage');cars=d.vehicles;list.replaceChildren();list.className='vehicle-rail'+(cars.length===1?' single':'');$('empty-garage').hidden=!!cars.length;$('vehicles-heading').textContent=cars.length?'Your vehicles':'Your Garage';for(const v of cars){const b=element('button','vehicle-card');b.type='button';b.setAttribute('aria-pressed','false');updateVehicleCard(b,v);b.onclick=async()=>{if(selectedId!==v.id || !history.querySelector?.('.service-map'))await show(v.id);if(selectedId===v.id && typeof matchMedia==='function' && matchMedia('(max-width:850px)').matches)history.scrollIntoView?.({block:'start'});};list.append(b);}if(cars.length){const target=cars.find(v=>v.id===(preferredId||selectedId))||cars[0];await show(target.id);const index=cars.findIndex(v=>v.id===target.id);if(list.scrollTo)list.scrollTo({left:list.children[index].offsetLeft-list.children[0].offsetLeft,behavior:'auto'});}else{selectedId=null;historyRevision++;currentExterior?.disposeExterior();currentExterior=null;history.replaceChildren();historyHeading();history.append(element('p','history-vehicle','Service history appears here.'));}updateControls();return cars;}
+list.onscroll=()=>{if(programmaticScroll||cars.length<2)return;clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{const first=list.children[0];let nearest=0,distance=Infinity;Array.from(list.children).forEach((card,index)=>{const delta=Math.abs(card.offsetLeft-first.offsetLeft-list.scrollLeft);if(delta<distance){distance=delta;nearest=index;}});if(cars[nearest]?.id!==selectedId)show(cars[nearest].id);},140);};
+$('vehicle-prev').onclick=()=>moveTo(cars.findIndex(v=>v.id===selectedId)-1);$('vehicle-next').onclick=()=>moveTo(cars.findIndex(v=>v.id===selectedId)+1);
+list.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=cars.findIndex(v=>v.id===selectedId)+(e.key==='ArrowRight'?1:-1);if(next>=0&&next<cars.length){moveTo(next);list.children[next].focus();}}};
+$('add-car-toggle').onclick=()=>setAddOpen($('add-car').hidden,true);$('add-car-cancel').onclick=()=>{if(carBusy)return;setAddOpen(false);$('add-car-toggle').focus();};
+function fillProfile(d){$('profile-first-name').value=d.firstName||'';$('profile-last-initial').value=d.lastInitial||'';}
+async function loadProfile(){try{const d=await get('/api/garage/profile');fillProfile(d);if(d.needsName)$('account-name').open=true;$('profile-status').textContent=d.needsName?'Enter your first name and last initial to complete your profile.':'';}catch(e){$('profile-status').textContent='Name could not load. You can still use your Garage.';}}
+$('account-name-form').onsubmit=async e=>{e.preventDefault();if(profileBusy)return;profileBusy=true;$('profile-save').disabled=true;$('profile-status').textContent='Saving…';try{const d=await get('/api/garage/profile','POST',{firstName:$('profile-first-name').value.trim(),lastInitial:$('profile-last-initial').value.trim()});fillProfile(d);$('profile-status').textContent='Name saved.';}catch(e){$('profile-status').textContent=e.message;}finally{profileBusy=false;$('profile-save').disabled=false;}};
+function setupMessage(d){$('setup').hidden=d.status!=='not_requested';const messages={not_requested:'For work already completed by APG.',pending:'Request sent. Awaiting APG verification.',linked:'Your existing APG records are linked.',declined:'Contact APG to verify your details and request another review.',unlinked:'Contact APG to restore access to past records.'};$('setup-status').textContent=(messages[d.status]||'History linking is unavailable. Please refresh.')+(d.requestReference?' Your request reference: '+d.requestReference+'. Give this to APG when verifying your records.':'');}
+$('setup-form').onsubmit=async e=>{e.preventDefault();if(setupBusy)return;setupBusy=true;$('setup-submit').disabled=true;try{setupMessage(await get('/api/garage/setup','POST',{displayName:$('setup-name').value,vehicleLabel:$('setup-car').value}));}catch(e){$('setup-status').textContent=e.message;}finally{setupBusy=false;$('setup-submit').disabled=false;}};
+$('add-car-form').onsubmit=async e=>{e.preventDefault();if(carBusy)return;carBusy=true;$('add-car-submit').disabled=true;$('add-car-cancel').disabled=true;let saved=false;try{const car=await get('/api/garage/vehicles','POST',{label:$('car-label').value,year:$('car-year').value?Number($('car-year').value):null,make:$('car-make').value,model:$('car-model').value,trim:$('car-trim').value,engine:$('car-engine').value,transmission:$('car-transmission').value||'unknown',bodyStyle:$('car-body-style').value||'unknown'});saved=true;for(const id of ['car-label','car-year','car-make','car-model','car-trim','car-engine'])$(id).value='';$('car-transmission').value='unknown';$('car-body-style').value='unknown';$('car-details').open=false;if(!$('setup-car').value)$('setup-car').value=car.label;await loadVehicles(car.id);setAddOpen(false);status.textContent='Vehicle added.';}catch(e){status.textContent=saved?'Vehicle saved. Refresh before adding it again.':e.message;}finally{carBusy=false;$('add-car-submit').disabled=false;$('add-car-cancel').disabled=false;}};
+(async()=>{let authenticated=false;try{const me=await get('/api/me');authenticated=me.signedIn===true;if($('desk-link'))$('desk-link').hidden=!me.desk;signIn.hidden=authenticated;signOut.hidden=!authenticated;$('signed-out').hidden=authenticated;$('owner-links').hidden=!authenticated||!(me.owner||me.shopWork);if($('account-admin-link'))$('account-admin-link').hidden=!me.owner;if(!authenticated){status.textContent='';return;}$('account-name').hidden=false;loadProfile();$('add-car-toggle').hidden=false;$('garage-content').hidden=false;status.textContent='Loading your Garage…';const vehicles=await loadVehicles();status.textContent='';setAddOpen(!vehicles.length);try{setupMessage(await get('/api/garage/setup'));$('history-link').hidden=false;}catch(e){$('setup-status').textContent='History linking is temporarily unavailable.';$('history-link').hidden=false;}}catch(e){$('setup').hidden=true;status.textContent=authenticated?'Your Garage could not load. Please refresh.':'Couldn’t check your sign-in. Please refresh.';}})();
+</script></body></html>

@@ -1,0 +1,23 @@
+.car-model-browser { min-width:0; margin:1.25rem 0; }
+.car-model-browser h2 { margin:0; font-size:1.35rem; }
+.car-model-context { margin:.2rem 0 .8rem; color:#c8c2b7; }
+.car-model-tools { display:flex; align-items:end; flex-wrap:wrap; gap:.75rem 1rem; }
+.car-model-tools label { display:grid; gap:.3rem; min-width:0; flex:1 1 13rem; font-size:.9rem; }
+.car-model-tools :is(input,select) { width:100%; min-width:0; margin:0; min-height:2.75rem; padding:.5rem .75rem; border:1px solid #676358; border-radius:4px; background:#1c1d1a; color:#eee8dd; font:inherit; color-scheme:dark; }
+.car-model-browser button { background:#282924; border:1px solid #766e60; border-radius:4px; min-height:2.75rem; color:#eee8dd; padding:.5rem .9rem; font:inherit; cursor:pointer; }
+.car-model-browser button:focus-visible,.car-model-browser a:focus-visible { outline:2px solid #ff9b60; outline-offset:3px; }
+.car-model-browser button[hidden] { display:none; }
+.car-model-card { border:1px solid #514c43; background:#191a17; color:#eee8dd; border-radius:5px; padding:1rem; overflow:hidden; }
+.car-model-tools:not(:empty) + div:not(:empty) { margin-top:1rem; }
+.car-model-card h3 { font-size:1.15rem; line-height:1.35; margin:0 0 .8rem; overflow-wrap:anywhere; }
+.car-model-card model-viewer { display:block; width:100%; min-height:15rem; height:clamp(16rem,38vw,29rem); background:#303032; touch-action:pan-y; }
+.car-model-credit { margin:.9rem 0 0; display:flex; flex-wrap:wrap; gap:.35rem 1rem; font-size:.9rem; }
+.car-model-credit a { color:#ffae7c; text-decoration:underline; }
+.car-model-status { margin:.35rem 0; font-size:.875rem; color:#c8c2b7; }
+.car-model-status:empty { display:none; }
+.car-model-provenance { margin-top:.75rem; color:#c8c2b7; font-size:.85rem; overflow-wrap:anywhere; }
+.car-model-provenance p { margin:.25rem 0; }
+.car-model-provenance a { color:#ffae7c; text-decoration:underline; }
+.car-model-card canvas { display:block; width:100%; height:auto; max-height:32rem; object-fit:contain; background:#303032; border-radius:3px; touch-action:none; cursor:grab; }
+.car-model-card canvas:active { cursor:grabbing; }
+.car-model-card canvas:focus-visible { outline:2px solid #ff9b60; outline-offset:2px; }

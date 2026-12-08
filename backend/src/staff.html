@@ -1,0 +1,387 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Customer records · APG staff</title><style>body{background:#111;color:#eee;font:16px/1.6 Arial}main{max-width:1180px;margin:auto;padding:30px 24px}a{color:#ff6a1a}input,textarea,select{display:block;width:100%;box-sizing:border-box;padding:12px;background:#222;color:#eee;border:1px solid #555;font:inherit}label{display:block;margin:18px 0}button{padding:12px;background:#ff6a1a;border:0;margin:12px 8px 12px 0;cursor:pointer}fieldset{border:1px solid #444;margin:0;padding:22px;min-width:0}h1,h2{font-family:Georgia;font-weight:400}h1{font-size:clamp(36px,5vw,52px);margin:18px 0}h2{font-size:26px;margin:0 0 16px}#message{border-left:3px solid #ff6a1a;padding-left:15px}[hidden]{display:none!important}*{box-sizing:border-box}#staff{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);gap:24px;align-items:start;margin-top:24px}.customer-panel{border:1px solid #444;padding:22px;min-width:0}.customer-panel label:first-of-type{margin-top:0}#recordForm{min-width:0}#recordForm label:first-of-type{margin-top:0}#records{display:grid;gap:8px}#records button{margin:0;text-align:left;width:100%;background:#27221f;color:#eee;border:1px solid #555;overflow-wrap:anywhere}.record-heading{margin:26px 0 12px;font-size:22px}.form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.form-row label{margin:0 0 18px}.privacy-note{grid-column:1/-1;color:#aaa;margin:0}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{margin:0}textarea{min-height:125px;resize:vertical}input,textarea,select{min-width:0}@media(min-width:901px){.customer-panel{position:sticky;top:24px}}@media(max-width:900px){#staff{grid-template-columns:minmax(0,1fr)}.privacy-note{grid-column:auto}.customer-panel{position:static}main{padding:24px 18px}fieldset,.customer-panel{padding:18px}}@media(max-width:480px){.form-row{grid-template-columns:minmax(0,1fr);gap:0}}
+#vehicle-work{min-width:0}
+.work-view-controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.work-view-controls button{min-height:44px;margin:0;padding:9px 13px;border:1px solid #605246;background:#23211e;color:#eee8de}
+.work-view-controls button[aria-pressed=true]{border-color:#ff924d;background:#402a1c;color:#ffe3cc}
+.present-panel{min-width:0;padding:22px;border:1px solid #444;border-radius:8px;background:#1b1a17}
+.present-panel h2{margin-bottom:12px;overflow-wrap:anywhere}
+.present-totals{display:flex;flex-wrap:wrap;gap:10px 18px;margin:0 0 12px}
+.present-totals div{display:flex;gap:6px;align-items:baseline}
+.present-totals dt{font-size:.875rem;color:#ccc3b6}
+.present-totals dd{order:-1;margin:0;font-weight:700}
+.present-note,.record-filter{margin:0 0 14px;color:#cbc2b5;font-size:.875rem}
+#present-map .wm{margin-bottom:0}
+#record-message:empty{display:none}
+@media(max-width:900px){.present-panel{padding:18px}}
+</style></head><body><main><nav aria-label="Staff navigation" style="display:flex;gap:22px;flex-wrap:wrap"><a href="/front-desk">Front desk</a><a href="/manage">Shop editor</a><a href="/invoices">Invoices</a><a href="/paperwork">Repair paperwork</a><a href="/blueprints">Blueprint library</a></nav><h1>Customer records</h1><p id="message" role="status">Checking staff access…</p><a id="staff-sign-in" href="/account?next=%2Fstaff" target="_top">Sign in</a><section id="staff" hidden><aside class="customer-panel"><h2>Customer &amp; vehicle</h2><label>Find customer<input id="customerSearch" placeholder="First name + last initial" autocomplete="off"></label><label>Assigned customer<select id="customer"><option value="">Choose a customer</option></select></label><label>Vehicle<select id="vehicle"><option value="">Choose a vehicle</option></select></label><div id="vehicle-identification"></div><label>Add a vehicle label<input id="vehicleLabel" maxlength="160" placeholder="1996 SL500"></label><button id="addVehicle">Add vehicle to this customer</button><h2 class="record-heading">Service records</h2><p class="record-filter" id="record-filter" hidden>Visits for the selected area</p><div id="records"></div></aside>
+<div id="vehicle-work" hidden>
+  <div class="work-view-controls" role="group" aria-label="Vehicle work views">
+    <button id="present-tab" type="button" aria-controls="present-view" aria-pressed="true">Present view</button>
+    <button id="visit-tab" type="button" aria-controls="recordForm" aria-pressed="false">New service record</button>
+  </div>
+  <section id="present-view" class="present-panel" aria-labelledby="present-vehicle">
+    <h2 id="present-vehicle"></h2>
+    <p id="visit-total-label" class="present-note" hidden>Visits by overall status</p>
+    <dl id="present-totals" class="present-totals" aria-label="Visit status totals" hidden></dl>
+    <p id="present-note" class="present-note" role="status"></p>
+    <div id="present-exterior"></div>
+    <div id="present-map"></div>
+  </section>
+  <form id="recordForm" hidden><fieldset id="visit-fields" disabled><legend id="legend">Add a service record</legend><label>Work title<input id="title" maxlength="120" required></label><section class="wm wm-editor" id="component-map" hidden></section><label>Visit summary for the customer<textarea id="summary" maxlength="5000" placeholder="Optional when the map includes component descriptions"></textarea></label><label>Staff-only notes<textarea id="notes" maxlength="5000"></textarea></label><div class="form-row"><label>Service date<input id="date" type="date" required></label><label>Overall visit status<select id="workStatus"><option value="planned">Planned</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></label></div><div class="form-row"><label>Service area<select id="area"><option value="general">General</option><option value="engine">Engine</option><option value="cooling">Cooling</option><option value="front_suspension">Front suspension</option><option value="rear_suspension">Rear suspension</option><option value="brakes">Brakes</option><option value="transmission">Transmission</option><option value="electrical">Electrical</option><option value="body">Body</option></select></label><label>Mileage (optional)<input id="mileage" type="number" step="1" min="0" max="9999999"></label></div><label>Invoice visible to the customer<select id="sharedInvoice"><option value="keep">Keep current selection</option><option value="">No shared invoice</option></select></label><p id="record-message" role="status"></p><div class="actions"><button type="submit">Save service record</button><button type="button" id="clear">New record</button></div></fieldset></form></div><p class="privacy-note">The customer sees work descriptions in their Garage. Staff-only notes stay in Customer records.</p></section></main><script>
+/* APG work map */
+const $ = id => document.getElementById(id);
+const linkedVisit = new URLSearchParams(window.location.search);
+const linkedCustomer = linkedVisit.get('customer');
+const linkedVehicle = linkedVisit.get('vehicle');
+const linkedRecord = linkedVisit.get('record');
+const linkedPoint = linkedVisit.get('point');
+if(linkedVehicle || linkedCustomer) {
+  const destination=new URLSearchParams();
+  if(linkedVehicle) {
+    destination.set('vehicle',linkedVehicle);
+    if(linkedRecord) destination.set('record',linkedRecord);
+    if(linkedRecord && linkedPoint) destination.set('point',linkedPoint);
+  } else {
+    destination.set('customer',linkedCustomer);
+  }
+  $('staff-sign-in').href='/account?next='+encodeURIComponent('/staff?'+destination);
+}
+let recordId = null, revision = null, requestId, customerRows = [], vehicleRows = [], mapEditor = null;
+let saving = false, choiceVersion = 0, savedRecords = [];
+async function call(path, method='GET', data) {
+  const response = await fetch(path,{method,cache:'no-store', headers: method==='GET'?{}:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});
+  const result = await response.json();
+  if (!response.ok) throw Object.assign(new Error(result.error || 'Request failed.'),{status:response.status});
+  return result;
+}
+const say = message => $('message').textContent=message;
+const sayVisit = message => $('record-message').textContent=message;
+const chooseCustomer = 'Choose a customer and vehicle to see its saved work or log a service record.';
+const chooseVehicle = 'Choose a vehicle to view this customer’s service history.';
+async function act(fn) { try { await fn(); } catch(error) { say(error.message); } }
+function staffChoiceLabel(row) {
+  return row.label || row.display_name+(row.vehicle_labels?.length?' · '+row.vehicle_labels.join(', '):'');
+}
+function selectRows(select,rows) {
+  select.replaceChildren(new Option('Choose one',''));
+  for (const row of rows) select.add(new Option(staffChoiceLabel(row),row.id));
+}
+const selectedVehicle = () => vehicleRows.find(v=>v.id===$('vehicle').value);
+const visitStatuses={completed:'Completed',in_progress:'In progress',planned:'Planned'};
+function showWorkPanel(editing) {
+  $('present-view').hidden=editing;
+  $('recordForm').hidden=!editing;
+  $('present-tab').setAttribute('aria-pressed',String(!editing));
+  $('visit-tab').setAttribute('aria-pressed',String(editing));
+}
+let presentExterior=null, exteriorVehicleKey=null;
+function updatePresentExterior(vehicle,loading) {
+  const kind=vehicleExteriorKind(vehicle);
+  const target=kind && JSON.stringify([vehicle.id,kind,vehicle.year,vehicle.make,vehicle.model,vehicle.label,vehicle.body_style]);
+  if(target===exteriorVehicleKey)return;
+  presentExterior?.disposeExterior();
+  presentExterior=null;
+  exteriorVehicleKey=null;
+  const host=$('present-exterior');
+  host.replaceChildren();
+  if(!target || loading)return;
+  presentExterior=vehicleExterior(vehicle,call,kind);
+  host.append(presentExterior);
+  exteriorVehicleKey=target;
+}
+function renderPresent(loading=false) {
+  const vehicle=selectedVehicle(), totals=$('present-totals'), map=$('present-map'), note=$('present-note');
+  $('vehicle-work').hidden=!vehicle;
+  updatePresentExterior(vehicle,loading);
+  totals.replaceChildren(); map.replaceChildren();
+  totals.hidden=loading || !savedRecords.length;
+  $('visit-total-label').hidden=totals.hidden;
+  if(!vehicle) return;
+  $('present-vehicle').textContent=vehicle.label;
+  if(loading) {
+    note.textContent='Loading saved work…';
+    return;
+  }
+  const {el,viewer}=APGWorkMap;
+  const counts={completed:0,in_progress:0,planned:0};
+  let mapped=0;
+  for(const record of savedRecords) {
+    if(Object.hasOwn(counts,record.status)) counts[record.status]++;
+    if(record.map_points?.length) mapped++;
+  }
+  if(savedRecords.length) {
+    for(const [status,label] of Object.entries(visitStatuses)) {
+      const item=el('div');
+      item.append(el('dt','',label),el('dd','',String(counts[status])));
+      totals.append(item);
+    }
+  }
+  note.textContent=mapped
+    ? 'Mapped work from '+mapped+' of '+savedRecords.length+' saved '+(savedRecords.length===1?'visit.':'visits.')
+    : savedRecords.length?'Open a saved visit and place a symbol to show where the work was done.':'No service records yet.';
+  map.append(viewer(vehicle,savedRecords,renderRecordList,undefined,(id,pointId)=>{
+    if(saving) return;
+    const record=savedRecords.find(row=>row.id===id);
+    if(!record?.map_points.some(point=>point.id===pointId)) return;
+    openVisit(record,pointId); showWorkPanel(true);
+    rememberVisit(); mapEditor.focusJob();
+  }).section);
+}
+function rememberVisit() {
+  const destination=new URLSearchParams();
+  const vehicle=selectedVehicle();
+  if(vehicle) destination.set('vehicle',vehicle.id);
+  else if($('customer').value) destination.set('customer',$('customer').value);
+  if(recordId) destination.set('record',recordId);
+  const point=mapEditor?.selectedPointId;
+  if(recordId && point) destination.set('point',point);
+  window.history?.replaceState(null,'',destination.size?'/staff?'+destination:'/staff');
+}
+function openVisit(record = null, pointId = null) {
+  $('recordForm').reset();
+  sayVisit('');
+  recordId=record?.id || null; revision=record?.revision ?? null;
+  requestId=recordId || crypto.randomUUID();
+  $('legend').textContent=record?'Edit service record':'Add a service record';
+  $('visit-tab').textContent=record?'Edit service record':'New service record';
+  $('title').value=record?.title || ''; $('summary').value=record?.customer_summary || '';
+  $('notes').value=record?.staff_notes || ''; $('date').value=record?.service_date || '';
+  $('workStatus').value=record?.status || 'planned'; $('area').value=record?.service_area || 'general';
+  $('mileage').value=record?.mileage ?? ''; $('sharedInvoice').value='keep';
+  mapEditor=createWorkMapEditor($('component-map'),selectedVehicle(),record?.map_points || [],{pointId,visitStatus:$('workStatus').value});
+  $('visit-fields').disabled=!selectedVehicle() || saving;
+}
+function replaceVehicle(vehicle) {
+  const index=vehicleRows.findIndex(row=>row.id===vehicle.id);
+  if(index>=0) vehicleRows[index]=vehicle;
+}
+function checkDraftFrames(vehicle,data) {
+  if(!mapEditor)return;
+  let target;
+  if(Object.hasOwn(data,'blueprintKey')){
+    target=data.blueprintKey || vehicle.automatic_blueprint?.key || 'schematic';
+  } else if(vehicle.blueprint_key){
+    target=vehicle.blueprint_key;
+  } else {
+    // An edited identity may also match a staff-approved sheet when the server resolves it.
+    target=builtinBlueprintFor({...vehicle,...data,body_style:data.bodyStyle})?.key;
+  }
+  let points;
+  try {points=mapEditor.read();}
+  catch(error){throw new Error(error.message+' Finish the visit map before changing its blueprint.');}
+  const saved=savedRecords.find(item=>item.id===recordId)?.map_points || [];
+  const legacy=legacyBlueprintKey(vehicle);
+  const atRisk=points.some(point=>{
+    const drawing=point.drawing || legacy;
+    if(drawing==='schematic' || drawing===target)return false;
+    const previous=saved.find(item=>item.id===point.id);
+    return !previous || (previous.drawing || legacy)!==drawing || (previous.view || 'side')!==(point.view || 'side');
+  });
+  if(atRisk)throw new Error('Save this service record first. A draft symbol uses the current drawing.');
+}
+async function saveVehicleBlueprint(vehicle,data) {
+  if(saving)throw new Error('Wait for the current save to finish.');
+  checkDraftFrames(vehicle,data);
+  lockSave(true);
+  try {
+    const result=await call('/api/staff/vehicles/'+encodeURIComponent(vehicle.id)+'/blueprint-details','PATCH',data);
+    replaceVehicle(result.vehicle);
+    if(selectedVehicle()?.id!==vehicle.id)return;
+    if(result.vehicle.label!==vehicle.label) {
+      const selectedCustomer=customerRows.find(row=>row.id===$('customer').value);
+      if(selectedCustomer)selectedCustomer.vehicle_labels=vehicleRows.map(row=>row.label);
+      for(const [control,row] of [[$('vehicle'),result.vehicle],[$('customer'),selectedCustomer]]) {
+        if(!row)continue;
+        const option=Array.from(control.options || control.children).find(item=>item.value===row.id);
+        if(option)option.text=staffChoiceLabel(row);
+      }
+    }
+    for(const frozen of result.updatedRecords || []) {
+      const saved=savedRecords.find(item=>item.id===frozen.id);
+      if(!saved || saved.revision!==frozen.beforeRevision)continue;
+      for(const point of saved.map_points)if(!point.drawing){point.drawing=frozen.drawing;point.view=point.view || 'side';}
+      saved.revision=frozen.revision;
+      if(recordId===saved.id && revision===frozen.beforeRevision)revision=frozen.revision;
+    }
+    mapEditor?.updateVehicle(result.vehicle,{showCurrent:Object.hasOwn(data,'blueprintKey')});
+    showIdentification(); renderRecordList(); renderPresent();
+    say(Object.hasOwn(data,'blueprintKey')?'Blueprint saved to this vehicle.':'Vehicle details saved.');
+    const focus=$('vehicle-identification').querySelector?.(Object.hasOwn(data,'blueprintKey')?'.bp-open':'summary');
+    focus?.focus({preventScroll:true});
+  } finally {lockSave(false);}
+}
+function showIdentification() {
+  const host=$('vehicle-identification'), vehicle=selectedVehicle();
+  host.replaceChildren();
+  if(!vehicle)return;
+  const save=data=>saveVehicleBlueprint(vehicle,data);
+  host.append(staffBlueprintPicker(vehicle,offset=>call('/api/blueprints/library?offset='+offset),save));
+  const identification=blueprintDetailsCard(vehicle,save,{staff:true});
+  host.append(identification);
+  const lookup=vehicle.blueprint_lookup;
+  if(lookup?.requestId && !lookup.needsBodyStyle){
+    const link=document.createElement('a');
+    link.href='/blueprints?request='+encodeURIComponent(lookup.requestId);
+    link.textContent='Open this blueprint request';
+    host.append(link);
+  }
+}
+function clearList() { savedRecords=[]; renderRecordList(); }
+async function vehicles(preferredVehicle, preferredRecord, linkedData, pointId) {
+  const version=++choiceVersion, customer=$('customer').value;
+  vehicleRows=[]; selectRows($('vehicle'),[]); clearList(); openVisit(); showIdentification(); renderPresent();
+  if (!customer) { say(chooseCustomer); return; }
+  const result=await call('/api/staff/customers/'+customer+'/vehicles');
+  if (version!==choiceVersion) return;
+  vehicleRows=result.vehicles; selectRows($('vehicle'),vehicleRows);
+  if(preferredVehicle) {
+    $('vehicle').value=preferredVehicle;
+    if(!selectedVehicle()) throw new Error('This vehicle is no longer available in Customer records.');
+    await records(preferredRecord,linkedData,pointId);
+  } else {
+    say(vehicleRows.length?chooseVehicle:'No vehicles are filed for this customer yet.');
+  }
+}
+function renderRecordList(visitIds=null) {
+  $('record-filter').hidden=!visitIds;
+  $('records').replaceChildren();
+  for (const record of savedRecords) {
+    if(visitIds && !visitIds.includes(record.id)) continue;
+    const entry=document.createElement('button'); entry.type='button';
+    entry.textContent=record.service_date+' · '+record.title+' · '+(visitStatuses[record.status] || record.status);
+    entry.onclick=()=>{
+      if(saving) return;
+      openVisit(record); showWorkPanel(true); rememberVisit();
+      $('recordForm').scrollIntoView({block:'start'});
+    };
+    $('records').append(entry);
+  }
+}
+async function records(reopen, linkedData, pointId) {
+  const version=++choiceVersion, vehicle=$('vehicle').value;
+  const option=$('sharedInvoice');
+  option.replaceChildren(new Option('Keep current selection','keep'),new Option('No shared invoice',''));
+  clearList(); openVisit(); $('vehicle-identification').replaceChildren();
+  showWorkPanel(!!reopen); renderPresent(true);
+  if (!vehicle) { say($('customer').value?chooseVehicle:chooseCustomer); return; }
+  say('View saved work or log a service record for this vehicle.');
+  const invoices=call('/api/staff/vehicles/'+vehicle+'/invoices').catch(()=>({invoices:[]}));
+  let result;
+  try { result=linkedData ?? await call('/api/staff/vehicles/'+vehicle+'/records'); }
+  catch(error) {
+    if(version!==choiceVersion) return;
+    $('present-note').textContent='Saved work could not load.';
+    throw error;
+  }
+  if(version!==choiceVersion)return;
+  if(result.vehicle) {
+    replaceVehicle(result.vehicle);
+    mapEditor?.updateVehicle(result.vehicle);
+  }
+  showIdentification();
+  savedRecords=result.records; renderRecordList(); renderPresent();
+  if(reopen) {
+    const record=savedRecords.find(r=>r.id===reopen);
+    if(record && (!pointId || record.map_points.some(point=>point.id===pointId))) {
+      openVisit(record,pointId);
+    } else {
+      showWorkPanel(false);
+      say(pointId?'That job is no longer in the selected visit. Choose a job from the map.':'That service record could not be found for this vehicle.');
+    }
+  }
+  const billing=await invoices;
+  if(version!==choiceVersion)return;
+  for(const invoice of billing.invoices) option.add(new Option(invoice.invoice_date+' · '+invoice.id.slice(-8).toUpperCase()+' · '+(invoice.status==='issued'?'Issued':'Draft')+' · Share a copy',invoice.id));
+}
+$('customerSearch').oninput=()=>{
+  const previous=$('customer').value, query=$('customerSearch').value.toLocaleLowerCase().trim();
+  const filtered=customerRows.filter(row=>(row.display_name+' '+(row.vehicle_labels || []).join(' ')).toLocaleLowerCase().includes(query));
+  selectRows($('customer'),filtered);
+  if(filtered.some(row=>row.id===previous))$('customer').value=previous; else act(vehicles);
+};
+$('customer').onchange=()=>act(async()=>{await vehicles(); rememberVisit();});
+$('vehicle').onchange=()=>act(async()=>{await records(); rememberVisit();});
+$('workStatus').onchange=()=>mapEditor?.updateVisitStatus($('workStatus').value);
+$('present-tab').onclick=()=>showWorkPanel(false);
+$('visit-tab').onclick=()=>showWorkPanel(true);
+$('clear').onclick=()=>{openVisit(); rememberVisit();};
+$('addVehicle').onclick=()=>act(async()=>{
+  const customer=$('customer').value,version=choiceVersion;
+  if(!customer)throw new Error('Choose a customer.');
+  const result=await call('/api/staff/customers/'+customer+'/vehicles','POST',{label:$('vehicleLabel').value});
+  if(choiceVersion!==version || $('customer').value!==customer)return;
+  $('vehicleLabel').value='';
+  await vehicles(result.id);
+  if($('customer').value!==customer || selectedVehicle()?.id!==result.id)return;
+  rememberVisit();
+  say('Vehicle added to this customer.');
+});
+function lockSave(locked) {
+  saving=locked;
+  $('visit-fields').disabled=locked || !selectedVehicle();
+  for(const field of ['customerSearch','customer','vehicle','vehicleLabel','addVehicle','present-tab','visit-tab'])$(field).disabled=locked;
+}
+$('recordForm').onsubmit=async event=>{
+  event.preventDefault();
+  if(saving)return;
+  let saved=false;
+  try {
+    const vehicle=$('vehicle').value;
+    if(!vehicle) throw new Error('Choose a vehicle.');
+    const points=mapEditor.read();
+    const summary=$('summary').value.trim();
+    if(!summary && !points.length){$('summary').focus();throw new Error('Write a visit summary or add a component with a work description.');}
+    const data={title:$('title').value,customer_summary:summary,staff_notes:$('notes').value,service_date:$('date').value,status:$('workStatus').value,
+      service_area:$('area').value,mileage:$('mileage').value===''?null:Number($('mileage').value),map_points:points,
+      ...(recordId?{expected_revision:revision}:{request_id:requestId}),...($('sharedInvoice').value==='keep'?{}:{share_invoice_id:$('sharedInvoice').value})};
+    lockSave(true);
+    sayVisit('Saving service record…');
+    const result=await call(recordId?'/api/staff/records/'+recordId:'/api/staff/vehicles/'+vehicle+'/records',recordId?'PATCH':'POST',data);
+    saved=true;
+    await records(result.id,undefined,mapEditor.selectedPointId);
+    rememberVisit();
+    sayVisit('Service record and symbols saved to this Garage.');
+    const overview=document.createElement('button'); overview.type='button'; overview.textContent='See present view';
+    overview.onclick=()=>{showWorkPanel(false); $('present-tab').focus();};
+    $('record-message').append(overview);
+  } catch(error) {
+    sayVisit(saved?'Visit saved. Reopen the vehicle to load it again.':error.message);
+    if(error.status===409 && !saved){
+      const latest=document.createElement('button'); latest.type='button'; latest.textContent='Load saved visit';
+      const id=recordId || requestId; latest.onclick=()=>act(()=>records(id,undefined,mapEditor.selectedPointId));
+      $('record-message').append(document.createTextNode(' '),latest);
+    }
+  } finally {lockSave(false);}
+};
+act(async()=>{
+  let result;
+  try { result=await call('/api/staff/customers'); }
+  catch(error) {
+    if(error.status!==403) throw error;
+    $('staff-sign-in').hidden=true; say('This account needs Customer records access to edit a vehicle heat map.'); return;
+  }
+  customerRows=result.customers; selectRows($('customer'),customerRows);
+  $('staff').hidden=false; $('staff-sign-in').hidden=true;
+  say(chooseCustomer);
+  if(!linkedVehicle) {
+    if(!linkedCustomer) return;
+    if(!customerRows.some(row=>row.id===linkedCustomer)) {
+      say('This customer’s service history is unavailable to this account.');
+      return;
+    }
+    $('customer').value=linkedCustomer;
+    await vehicles();
+    return;
+  }
+  const version=++choiceVersion;
+  const linked=await call('/api/staff/vehicles/'+encodeURIComponent(linkedVehicle)+'/records');
+  if(version!==choiceVersion) return;
+  $('customer').value=linked.customerId;
+  if(!$('customer').value) throw new Error('This customer is no longer available in Customer records.');
+  await vehicles(linkedVehicle,linkedRecord,linked,linkedPoint);
+  if($('customer').value===linked.customerId && $('vehicle').value===linkedVehicle) {
+    if(linkedPoint && !$('recordForm').hidden) mapEditor.focusJob();
+    else if(!$('recordForm').hidden) $('recordForm').scrollIntoView({block:'start'});
+  }
+});
+</script></body></html>

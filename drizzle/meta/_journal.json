@@ -1,0 +1,146 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794621635001,
+      "tag": "0000_ordinary_sue_storm",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1794802975485,
+      "tag": "0001_garage_account_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1794803734479,
+      "tag": "0002_optional_vehicle_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1794849428664,
+      "tag": "0003_invoice_drafts",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1794881358614,
+      "tag": "0004_inquiry_inbox",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1794989746492,
+      "tag": "0005_apg_accounts_and_shop",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1794989894710,
+      "tag": "0006_intake_receipts",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1794989989337,
+      "tag": "0007_staff_passes",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1794990882876,
+      "tag": "0008_returning_walkins",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1794994139886,
+      "tag": "0009_service_heat_map",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1795017634107,
+      "tag": "0010_blueprint_finder",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1795018197122,
+      "tag": "0011_invoice_issuance_rates",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1795018242064,
+      "tag": "0012_vehicle_paperwork",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1795018340035,
+      "tag": "0013_owner_pass_shop_setup",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1795019156769,
+      "tag": "0014_staff_pass_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1795037666743,
+      "tag": "0015_blueprint_watchdog",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "6",
+      "when": 1795038461308,
+      "tag": "0016_vehicle_blueprint_selection",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1795040000000,
+      "tag": "0017_job_photo_slides",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1795050000000,
+      "tag": "0018_website_sections",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1795200000000,
+      "tag": "0019_vehicle_exteriors",
+      "breakpoints": true
+    }
+  ]
+}

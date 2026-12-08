@@ -1,0 +1,52 @@
+APG ThugMachine | Windows 10 and 11
+
+1. Right-click APG_ThugMachine_Setup.zip and choose Extract All. Sign in to
+   the Windows account the shop will use, open the extracted folder, and
+   double-click Setup APG Front Desk.cmd.
+
+2. Setup uses an existing Python 3.10+ or downloads a private runtime from
+   python.org. It installs in your Windows profile. When prompted, paste a
+   one-time code from the /machine page on the isolated APG test origin. Set APG_CLOUD_ORIGIN to that origin before pairing.
+   Only the APG owner can issue this code. It stays hidden as you type.
+   Press Enter with the field empty to start local-only and pair later.
+
+3. Setup opens the local desk at http://127.0.0.1:8879. Enter the desk
+   unlock code shown in the console. This code expires after 15 minutes.
+   Open APG Front Desk on the desktop or in Start to get a new unlock code.
+   The service also starts when this Windows user signs in.
+
+Check the connection
+
+Open APG Connection Status from Start. It reports whether the local service
+is running, whether APG currently accepts this PC's pairing, the last
+completed sync, and how many intakes are waiting or need correction. The
+owner can also use Refresh status on the online setup page. Saving an
+intake offline keeps it on this PC. The service retries with its original
+receipt ID when APG becomes reachable. The first directory download needs
+a successful pairing and connection.
+
+Offline blueprint library
+
+Open Offline blueprint library from the unlocked local desk to see the
+vehicle drawings already saved on this PC. The first download needs a
+connection. Public drawings refresh separately from client intake, even
+before pairing. Open a vehicle to see each available view and its source.
+The local copy holds up to 128 vehicles or 64 MiB of drawings. A failed
+refresh keeps the previous catalog. Refresh drawings requests another try.
+
+Repair or pair later
+
+Open Pair APG Front Desk from Start to enter a new owner-issued code. If
+the local service stops, open APG Front Desk to start it again. Rerun Setup
+from an extracted ZIP to repair the service and shortcuts under the same
+Windows account. The database, pending intakes and existing pairing are
+kept in %LOCALAPPDATA%\Echeneis\APGFrontDeskDev. For an earlier service that
+is already running, sign out of Windows and sign back in to load the update.
+
+First install without internet
+
+Existing Python 3.10+ can run setup offline. If Windows has no Python,
+bring the appropriate official Python 3.14.10 embeddable ZIP from
+https://www.python.org/downloads/release/python-31410/ and place it next
+to install.ps1. Keep its original filename. Setup checks its SHA-256 before
+use. From the extracted folder, run "Setup APG Front Desk.cmd" -Offline.

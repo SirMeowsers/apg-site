@@ -1,0 +1,16 @@
+Hyundai i20 rally
+Author: ANDREO12
+License: CC-BY 4.0
+https://sketchfab.com/3d-models/hyundai-i20-c1f8bb74d4ef4ec9aa56a6ad159476c3
+
+Import, fixes and settings by CryHam
+
+Source geometry: https://github.com/stuntrally/stuntrally/tree/9a7efa5aea7f792f88220d75a6e0d9e22c8ea6e6/data/cars/HI
+Textures and attribution: https://github.com/stuntrally/stuntrally3/blob/38181edc04b5939ad1f3559565d370cee34a8023/data/cars/HI/about.txt
+Adapters: APG conversion of game meshes, wheel assembly, material and image processing, GLB packaging.
+License: CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Model identification: https://sketchfab.com/3d-models/hyundai-i20-c1f8bb74d4ef4ec9aa56a6ad159476c3
+Rally bodywork with scoop and rear wing. Original artist identifies the i20; exact model year is unverified.
+Converted game geometry and textures, corrected wheel orientation and optimized mesh density for web use.

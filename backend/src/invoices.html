@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Invoices · APG staff</title><style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#11110f;color:#eee8dd;font:16px/1.55 Arial,sans-serif}main{max-width:1220px;padding:30px 28px 56px;margin:auto}a{color:#ff6a1a;text-underline-offset:4px}nav{display:flex;gap:22px;flex-wrap:wrap;font-size:14px}h1,h2,h3{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(42px,6vw,64px);line-height:1.1;margin:30px 0 16px}h2{font-size:27px;margin:0 0 16px}h3{font-size:22px}.intro{margin:0 0 24px;color:#aaa69d;max-width:650px}#message{min-height:24px;color:#c9c3b9}.workspace{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.8fr);gap:32px;align-items:start}aside{min-width:0}label{display:block;font-size:13px;margin:14px 0;color:#cec7bc}input,select,textarea{display:block;width:100%;padding:12px;margin-top:6px;background:#23211e;color:#eee8dd;border:1px solid #716c65;font:16px Arial,sans-serif}textarea{min-height:100px;resize:vertical}button{padding:12px 18px;background:#ff6a1a;color:#111;border:1px solid transparent;cursor:pointer;font:600 14px Arial,sans-serif}button:disabled{opacity:.45;cursor:default}button.secondary{background:#23211e;color:#eee8dd;border:1px solid #716c65}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:20px 0}.note{font-size:13px;color:#aaa69d;line-height:1.6}.notice{border-left:2px solid #ff6a1a;padding-left:16px}.saved{display:grid;gap:8px;margin:14px 0}#saved button{text-align:left;font-weight:400;width:100%}.saved-heading{margin:30px 0 8px;font:600 14px Arial}.empty{font-size:13px;color:#aaa69d}#form{min-width:0}#rows{display:grid;gap:14px}#rows fieldset{margin:0;padding:18px;min-width:0;border:1px solid #35322e;border-radius:10px;background:#1b1a18}#rows legend{padding-inline:5px;color:#aaa69d;font-size:13px}.item-fields{display:grid;grid-template-columns:minmax(100px,.75fr) minmax(0,2fr);gap:12px}.item-numbers{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}#rows label{margin:0}.item-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px}.check{display:flex!important;align-items:center;gap:10px;margin:0!important}.check input{display:inline-block;width:20px;height:20px;margin:0;accent-color:#ff6a1a}.remove{font-weight:400!important;min-height:44px;padding:10px 12px!important}.form-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px}.draft-state{font-size:13px;color:#aaa69d;min-height:20px;margin:8px 0 18px}.preview-section{margin-top:38px}.preview-heading{display:flex;align-items:center;gap:18px;justify-content:space-between;margin:0 0 18px}.preview-heading h2{margin:0}#printout{background:#fff;color:#161616;padding:32px;border-radius:4px;overflow-wrap:anywhere}#printout h2{font-size:30px;color:#111}#printout h3{font:600 18px Arial,sans-serif;margin:22px 0}#printout p{white-space:pre-wrap;font-size:14px}#printout table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}#printout th,#printout td{border-bottom:1px solid #ccc;padding:10px 6px;text-align:left;vertical-align:top}#printout th:first-child{width:52%}#printout th:not(:first-child),#printout td:not(:first-child){text-align:right}#printout .totals{text-align:right;margin:8px 0}#printout .invoice-total{font-weight:bold;font-size:18px;margin-top:16px}.print-note{border-top:1px solid #ccc;margin-top:24px;padding-top:14px}.preview-empty{padding:20px 0;color:#aaa69d}.invoice-shell{max-width:700px;padding:12px 0 24px}.invoice-shell .actions a{display:inline-block}.sr-status{font-size:13px;color:#aaa69d}@media(min-width:900px){aside{position:sticky;top:24px}}@media(max-width:760px){main{padding:24px 18px 40px}.workspace{grid-template-columns:minmax(0,1fr);gap:24px}.form-meta,.item-fields{grid-template-columns:minmax(0,1fr);gap:12px}.preview-heading{align-items:start;flex-direction:column}.item-fields>div{min-width:0}#printout{padding:20px 14px}#printout th:first-child{width:44%}#printout table{font-size:12px}}@media print{@page{size:letter;margin:16mm}body{background:#fff!important;color:#111!important;min-height:0}main{max-width:none;padding:0!important}.screen-only,#access,#message,#editor>.workspace,.preview-heading,.preview-empty{display:none!important}#editor,#preview-section{display:block!important;margin:0}#printout{margin:0;padding:0;border:0;border-radius:0;box-shadow:none}#printout[hidden]{display:none!important}#printout table{font-size:10pt}#printout tr{break-inside:avoid}#printout thead{display:table-header-group}#printout h2{font-size:24pt}#printout p{font-size:10pt}.totals{break-inside:avoid}a{color:#111}}
+.shop-settings{border-top:1px solid #464139;margin-top:26px;padding-top:14px}.shop-settings summary{cursor:pointer;font-weight:600}.shop-settings p{margin:10px 0}.shop-settings form+form{border-top:1px solid #464139;margin-top:20px;padding-top:8px}.shop-settings h3{font-size:19px;margin:15px 0 6px}.shop-settings button{min-height:44px}.line-value{margin:0;font-weight:600;color:#eee8dd}.line-adjust{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.live-totals{margin:20px 0;padding:16px 18px;background:#1b1a18;border:1px solid #494239;border-radius:6px}.live-totals dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:0}.live-totals dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.live-totals .grand{font-weight:bold;border-top:1px solid #494239;margin-top:6px;padding-top:8px}.live-totals p{margin:9px 0 0}.actions.compact{margin:8px 0}.preview-heading .actions{margin:0}.invoice-meta{white-space:pre-wrap}.shop-stamp{white-space:pre-wrap}@media(max-width:760px){.preview-heading .actions{width:100%}}
+</style></head><body><main>
+<nav class="screen-only" aria-label="Staff navigation"><a href="/manage">Shop editor</a><a href="/staff">Customer records</a><a href="/invoices" aria-current="page">Invoices</a></nav>
+<header class="screen-only"><h1>Invoices</h1><p class="intro">Price the work, review the saved draft and issue a printable copy for the customer.</p></header>
+<p id="message" role="status" aria-live="polite">Checking staff access…</p>
+<section id="access" class="invoice-shell" hidden><p id="access-note"></p><div class="actions"><a id="sign-in" href="/account?next=%2Finvoices" target="_top" hidden>Sign in to APG</a><a id="switch-account" href="/account?mode=logout&amp;next=%2Finvoices" target="_top" hidden>Switch account</a><a id="setup-link" href="/accounts" hidden>Open account setup</a></div></section>
+<section id="editor" hidden><div class="workspace"><aside><h2>Customer &amp; vehicle</h2>
+<label>Customer<select id="customer"><option value="">Choose a customer</option></select></label>
+<label>Vehicle<select id="vehicle"><option value="">Choose a vehicle</option></select></label>
+<p class="saved-heading">Saved invoices</p><div id="saved" class="saved"></div><button id="more-saved" type="button" class="secondary" hidden>Show older invoices</button><p id="saved-empty" class="empty">Choose a vehicle to see its invoices.</p>
+<button id="new" class="secondary" type="button" disabled>New invoice draft</button>
+<details class="shop-settings" id="settings"><summary>Shop billing settings</summary>
+<h3>Hourly labor rate</h3><p id="rate-status" class="note"></p>
+<form id="rate-form" hidden><label>Shop rate (USD per hour)<input id="rate" inputmode="decimal" maxlength="12" required></label><button id="rate-save" type="submit">Adopt hourly rate</button></form>
+<h3>Registered shop details</h3><p id="issuer-status" class="note"></p>
+<form id="issuer-form" hidden><label>Registered business name<input id="registered-name" maxlength="180" autocomplete="organization" required></label>
+<label>Registered business address<textarea id="registered-address" maxlength="400" autocomplete="street-address" required></textarea></label>
+<label>Automotive repair dealer (ARD) registration number<input id="registration-number" maxlength="40" required></label><button type="submit">Save shop registration</button></form>
+<button id="reload-settings" class="secondary" type="button" style="margin-top:16px">Reload billing settings</button>
+</details></aside>
+<div><form id="form"><h2 id="form-title">New invoice draft</h2><p id="draft-state" class="draft-state">Choose a customer and vehicle to begin.</p>
+<fieldset id="invoice-fields" style="border:0;padding:0;background:transparent" disabled>
+<div class="form-meta"><label>Invoice date<input id="date" type="date" required></label><label>Sales tax rate (%)<input id="tax" inputmode="decimal" maxlength="7" placeholder="Enter the applicable rate, including 0" required></label></div>
+<label id="service-field" hidden>Related service visit<select id="service"><option value="">No linked visit</option></select></label>
+<p class="note">Mark each taxable item. Labor uses hours × hourly rate. Parts use quantity × unit price.</p>
+<p id="proposal-note" class="note notice" hidden></p>
+<div id="rows"></div><div class="actions"><button id="add" class="secondary" type="button">Add labor</button><button id="add-part" class="secondary" type="button">Add part</button></div>
+<section class="live-totals" aria-label="Current invoice totals"><dl><dt>Parts</dt><dd id="live-parts">—</dd><dt>Labor</dt><dd id="live-labor">—</dd><dt>Subtotal</dt><dd id="live-subtotal">—</dd><dt>Sales tax</dt><dd id="live-tax">—</dd><dt class="grand">Total (USD)</dt><dd class="grand" id="live-total">—</dd></dl><p class="note" id="math-note"></p></section>
+<label>Additional authorization or repair reference<textarea id="authorization" maxlength="3000" placeholder="When applicable, record who approved added work, when and how they were reached, the work and costs approved, and the revised total."></textarea></label>
+<label>Invoice notes<textarea id="notes" maxlength="3000" placeholder="Optional details to print on this invoice"></textarea></label>
+<div class="actions"><button id="save" type="submit">Save draft</button></div></fieldset></form></div></div>
+<section id="preview-section" class="preview-section"><div class="preview-heading"><h2 id="preview-title">Saved invoice preview</h2><div class="actions"><button id="print" class="secondary" type="button" disabled>Print / save PDF</button><button id="issue" type="button" disabled>Issue saved invoice</button></div></div>
+<p id="issue-note" class="screen-only note"></p><p id="preview-empty" class="preview-empty">Save a draft to preview it here.</p><section id="printout" hidden aria-label="Saved invoice"></section></section></section></main><script>
+/* APG invoice calculation */
+const $=id=>document.getElementById(id);
+const money=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
+const dollars=c=>(c/100).toFixed(2);
+const labelStatus=value=>value==='issued'?'Issued':'Draft';
+const localStamp=stamp=>new Date(stamp).toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'});
+let current=null,revision=null,documentStatus='draft',dirty=false,busy=false,selectedCustomer='',selectedVehicle='',services=[],canAttach=false,savedIssuerRevision=null;
+let rateSettings=null,shopIssuer=null,mayEditIssuer=false;
+const say=s=>$('message').textContent=s;
+async function call(p,m='GET',d){const r=await fetch(p,{method:m,cache:'no-store',headers:m==='GET'?{}:{'Content-Type':'application/json'},body:d===undefined?undefined:JSON.stringify(d)});const j=await r.json();if(!r.ok){const e=new Error(j.error||'Request failed.');e.status=r.status;throw e;}return j;}
+async function act(f){if(busy)return;busy=true;$('editor').inert=true;try{await f()}catch(e){say(e.message);if(e.status===401||e.status===403){$('editor').hidden=true;stale();$('access').hidden=false;$('access-note').textContent=e.status===401?'Your session has ended. Sign in with your approved APG invoice account.':'You are signed in, but this account does not have invoice access. Ask the APG owner to enable it, or switch accounts.';$('sign-in').hidden=e.status!==401;$('switch-account').hidden=e.status!==403;}}finally{busy=false;$('editor').inert=false;}}
+function stale(){dirty=true;$('print').disabled=true;$('printout').hidden=true;$('preview-empty').hidden=false;$('preview-empty').textContent='Save your changes to update the printable copy.';$('draft-state').textContent='Unsaved changes';issueState();showTotals();}
+function choices(el,rows,label){el.replaceChildren(new Option(label,''));for(const r of rows)el.add(new Option(r.label||r.display_name,r.id));}
+function field(label,el){const l=document.createElement('label'),s=document.createElement('span');s.textContent=label;l.append(s,el);return l;}
+function input(value,placeholder){const i=document.createElement('input');i.value=value;i.placeholder=placeholder;i.required=true;return i;}
+function text(parent,tag,value){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e;}
+function currentRate(){return rateSettings?.labor_rate_cents==null?'':dollars(rateSettings.labor_rate_cents);}
+function issueState(){
+ const issued=documentStatus==='issued';$('issue').hidden=issued;
+ $('issue').disabled=issued||dirty||!current||!savedIssuerRevision;
+ $('issue-note').textContent=issued?'Print or save this issued copy for the customer.':!savedIssuerRevision&&!shopIssuer?'Enter the registered shop details in Shop billing settings before issuing.':current&&!dirty?'Issuing locks the saved prices, shop details and totals.':'';
+}
+function renumber(){[...$('rows').children].forEach((row,i)=>row.querySelector('legend').textContent='Item '+(i+1));$('add').disabled=$('add-part').disabled=$('rows').children.length>=50;}
+function add(item,changed=true,newKind='labor'){
+ if($('rows').children.length>=50)return;
+ const entry=item||{kind:newKind,description:'',quantity:'1',unit_price:newKind==='labor'?currentRate():'',taxable:false};
+ const row=document.createElement('fieldset'),legend=document.createElement('legend'),fields=document.createElement('div'),numbers=document.createElement('div'),partDetails=document.createElement('div'),footer=document.createElement('div'),kind=document.createElement('select');
+ fields.className='item-fields';numbers.className=partDetails.className='item-numbers';footer.className='item-footer';
+ for(const [k,label] of [['labor','Labor'],['parts','Parts']])kind.add(new Option(label,k));
+ kind.value=entry.kind;
+ const desc=input(entry.description,'Describe the part or work'),q=input(entry.quantity,'1'),price=input(entry.unit_price,'0.00'),tax=document.createElement('input');
+ desc.maxLength=500;q.inputMode=price.inputMode='decimal';q.maxLength=10;price.maxLength=12;tax.type='checkbox';tax.checked=entry.taxable;
+ const quantityField=field('',q),priceField=field('',price),condition=document.createElement('select'),origin=document.createElement('select');
+ condition.add(new Option('Choose condition',''));for(const v of ['new','used','reconditioned','rebuilt','remanufactured'])condition.add(new Option(v[0].toUpperCase()+v.slice(1),v));
+ origin.add(new Option('Does not apply',''));origin.add(new Option('OEM','OEM'));origin.add(new Option('Non-OEM aftermarket','non-OEM aftermarket'));
+ condition.value=entry.part_condition||'';origin.value=entry.crash_part_origin||'';
+ partDetails.append(field('Part condition',condition),field('Crash part origin, if applicable',origin));
+ const applyRate=document.createElement('button'),remove=document.createElement('button'),lineValue=document.createElement('p'),adjust=document.createElement('div');
+ applyRate.type=remove.type='button';applyRate.className='secondary';remove.className='secondary remove';remove.textContent='Remove item';lineValue.className='line-value';adjust.className='line-adjust';
+ function showKind(){
+  const labor=kind.value==='labor';quantityField.firstChild.textContent=labor?'Hours':'Quantity';priceField.firstChild.textContent=labor?'Hourly rate (USD)':'Unit price (USD)';
+  partDetails.hidden=labor;applyRate.hidden=!labor||currentRate()==='';applyRate.textContent=currentRate()===''?'Use shop rate':'Use '+money(rateSettings.labor_rate_cents)+'/hr';
+ }
+ row.refreshRate=showKind;
+ let previousKind=entry.kind;const prices={[previousKind]:entry.unit_price};
+ kind.onchange=()=>{prices[previousKind]=price.value;previousKind=kind.value;price.value=prices[previousKind]??(previousKind==='labor'?currentRate():'');showKind();};
+ applyRate.onclick=()=>{price.value=currentRate();stale();};
+ remove.onclick=()=>{row.remove();renumber();stale();};
+ fields.append(field('Type',kind),field('Description',desc));numbers.append(quantityField,priceField);fields.append(numbers,partDetails);
+ const check=field('Taxable',tax);check.className='check';adjust.append(lineValue,applyRate);footer.append(check,remove);row.append(legend,fields,adjust,footer);
+ row.read=()=>({kind:kind.value,description:desc.value,quantity:q.value,unit_price:price.value,taxable:tax.checked,...(kind.value==='parts'?{part_condition:condition.value,crash_part_origin:origin.value}:{})});
+ row.showAmount=c=>lineValue.textContent='Line amount '+(c===null?'—':money(c));
+ $('rows').append(row);showKind();renumber();if(changed)stale();
+}
+function showTotals(){
+ const items=[...$('rows').children].map(row=>{
+  const item=row.read(),line={...item,description:item.description.trim()||'Invoice item'};
+  try{row.showAmount(calculateInvoice({currency:'USD',items:[line],tax_rate:'0'}).total_cents);}catch{row.showAmount(null);}
+  return line;
+ });
+ const tax=$('tax').value;
+ let totals;
+ try{totals=calculateInvoice({currency:'USD',items,tax_rate:tax||'0'});}catch{}
+ for(const [target,key,needsTax] of [['parts','parts_cents'],['labor','labor_cents'],['subtotal','subtotal_cents'],['tax','tax_cents',true],['total','total_cents',true]]){
+  $('live-'+target).textContent=totals&&(!needsTax||tax!=='')?money(totals[key]):'—';
+ }
+ $('math-note').textContent=!tax?'Enter the applicable sales tax rate, including 0.':'Each line rounds to the nearest cent. Sales tax rounds once on the taxable subtotal.';
+}
+async function refreshSettings(){
+ const [rate,registration]=await Promise.all([call('/api/staff/invoices/labor-rate'),call('/api/staff/invoices/registration')]);
+ rateSettings=rate;shopIssuer=registration.issuer;mayEditIssuer=registration.can_edit;
+ const adopted=rate.labor_rate_cents!==null;
+ $('rate-status').textContent=adopted?'Current shop rate '+money(rate.labor_rate_cents)+'/hr. New labor lines use this rate.':'Proposed local rate '+money(rate.proposed_rate_cents)+'/hr. The shop can adopt or edit it. Until then, enter a price per labor line.';
+ $('proposal-note').hidden=adopted;$('proposal-note').textContent='Proposed hourly rate '+money(rate.proposed_rate_cents)+'. Enter the agreed rate on each labor line or adopt a default in Shop billing settings.';
+ $('rate').value=dollars(adopted?rate.labor_rate_cents:rate.proposed_rate_cents);$('rate-form').hidden=!rate.can_edit;$('rate-save').textContent=adopted?'Update hourly rate':'Adopt hourly rate';
+ $('issuer-status').textContent=shopIssuer?[shopIssuer.registered_name,shopIssuer.address,'Registration '+shopIssuer.ard_number].join(' · '):'The shop owner or invoice administrator can enter the business details from the BAR registration.';
+ $('issuer-form').hidden=!mayEditIssuer;$('registered-name').value=shopIssuer?.registered_name||'';$('registered-address').value=shopIssuer?.address||'';$('registration-number').value=shopIssuer?.ard_number||'';
+ for(const row of $('rows').children)row.refreshRate();issueState();
+}
+$('rate-form').onsubmit=e=>{e.preventDefault();act(async()=>{
+ const amount=$('rate').value.trim();
+ if(!window.confirm('Use $'+amount+' per hour as the shop rate for new labor lines?'))return;
+ await call('/api/staff/invoices/labor-rate','PUT',{labor_rate:amount,revision:rateSettings.revision,confirmed:true});
+ await refreshSettings();say('Hourly rate adopted for new labor lines.');
+});};
+$('issuer-form').onsubmit=e=>{e.preventDefault();act(async()=>{
+ await call('/api/staff/invoices/registration','PUT',{registered_name:$('registered-name').value,address:$('registered-address').value,ard_number:$('registration-number').value,revision:shopIssuer?.revision||0,confirmed:true});
+ await refreshSettings();if(current&&!dirty)await load(current);say('Registered shop details saved.');
+});};
+$('reload-settings').onclick=()=>act(async()=>{await refreshSettings();if(current&&!dirty)await load(current);say('Billing settings reloaded.');});
+function reset(){
+ current=revision=savedIssuerRevision=null;documentStatus='draft';$('form').reset();
+ const today=new Date();$('date').value=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+ $('rows').replaceChildren();add(undefined,false);dirty=false;$('print').disabled=true;$('printout').hidden=true;$('printout').replaceChildren();
+ $('preview-empty').hidden=false;$('preview-empty').textContent='Save a draft to preview it here.';$('preview-title').textContent='Saved invoice preview';
+ $('form-title').textContent='New invoice draft';$('draft-state').textContent=selectedVehicle?'Not saved yet':'Choose a customer and vehicle to begin.';
+ $('invoice-fields').disabled=!selectedVehicle;$('invoice-fields').hidden=false;$('new').disabled=!selectedVehicle;issueState();showTotals();
+}
+function mayDiscard(){return !dirty||window.confirm('Discard unsaved invoice changes?');}
+function serviceChoices(id='',frozen=''){
+ const list=services.map(s=>({id:s.id,label:s.service_date+' · '+s.title}));
+ if(id&&!list.some(s=>s.id===id))list.push({id,label:frozen||'Linked service visit'});
+ choices($('service'),list,'No linked visit');$('service').value=id||'';$('service').disabled=!canAttach;$('service-field').hidden=!canAttach&&!id;
+}
+async function refreshSaved(offset=0){
+ if(!offset){$('saved').replaceChildren();$('more-saved').hidden=true;$('saved-empty').hidden=false;}
+ if(!selectedVehicle){services=[];canAttach=false;serviceChoices();$('saved-empty').textContent='Choose a vehicle to see its invoices.';return;}
+ const d=await call('/api/staff/vehicles/'+encodeURIComponent(selectedVehicle)+'/invoices'+(offset?'?offset='+offset:''));
+ if(!offset){services=d.services||[];canAttach=d.can_attach_service;serviceChoices($('service').value);}
+ const shown=new Set([...$('saved').children].map(b=>b.dataset.id));
+ for(const invoice of d.invoices){
+  if(shown.has(invoice.id))continue;
+  const b=document.createElement('button');b.type='button';b.dataset.id=invoice.id;b.className='secondary';b.textContent=labelStatus(invoice.status)+' · '+invoice.invoice_date+' · '+invoice.id.slice(0,8);
+  b.onclick=()=>{if(mayDiscard())act(()=>load(invoice.id));};$('saved').append(b);
+ }
+ $('more-saved').hidden=d.next_offset==null;$('more-saved').onclick=()=>act(()=>refreshSaved(d.next_offset));
+ $('saved-empty').hidden=$('saved').children.length>0;$('saved-empty').textContent='No saved invoices for this vehicle.';
+}
+function render(d){
+ const p=$('printout'),issued=d.status==='issued',c=d.calculation;p.replaceChildren();
+ text(p,'h2',d.issuer?.registered_name||'Arturo’s Performance Garage');text(p,'p',d.issuer?.address||'5176 Valley Blvd');
+ if(d.issuer)text(p,'p','Automotive repair dealer registration '+d.issuer.ard_number);
+ text(p,'h3',issued?'ISSUED INVOICE':'DRAFT INVOICE · Not issued');
+ text(p,'p','Invoice '+d.id+'\nInvoice date '+d.invoice_date+(issued?'\nIssued '+localStamp(d.issued_at):'')+'\nCustomer '+d.customer_name+'\nVehicle '+d.vehicle_label+(d.service_label?'\nRelated visit '+d.service_label:''));
+ const table=document.createElement('table'),head=document.createElement('thead'),tr=document.createElement('tr'),body=document.createElement('tbody');
+ for(const name of ['Item','Qty / hours','Unit price','Amount'])text(tr,'th',name);head.append(tr);
+ for(const i of c.items){
+  const row=document.createElement('tr'),labor=i.kind==='labor',detail=[labor?'Labor':'Parts',i.description,i.part_condition,i.crash_part_origin,i.taxable?'taxable':''].filter(Boolean).join(' · ');
+  for(const val of [detail,i.quantity+(labor?' h':''),money(i.unit_price_cents)+(labor?'/hr':''),money(i.line_total_cents)])text(row,'td',val);
+  body.append(row);
+ }
+ table.append(head,body);p.append(table);
+ const parts=c.parts_cents??c.items.filter(i=>i.kind==='parts').reduce((sum,i)=>sum+i.line_total_cents,0),labor=c.labor_cents??c.subtotal_cents-parts;
+ for(const [label,val] of [['Parts',parts],['Labor',labor],['Subtotal',c.subtotal_cents],['Taxable subtotal',c.taxable_subtotal_cents],['Sales tax ('+c.tax_rate+'%)',c.tax_cents]])text(p,'p',label+'  '+money(val)).className='totals';
+ text(p,'p',(issued?'Invoice total':'Draft total')+' (USD)  '+money(c.total_cents)).className='totals invoice-total';
+ if(d.authorization_reference){text(p,'h4','Additional authorization or repair reference');text(p,'p',d.authorization_reference);}
+ if(d.notes){text(p,'h4','Invoice notes');text(p,'p',d.notes);}
+ if(!issued)text(p,'p','Draft for review only. This draft is not a repair authorization.').className='print-note';
+ p.hidden=false;$('preview-empty').hidden=true;
+}
+async function load(id,existing){
+ const d=existing||await call('/api/staff/invoices/'+encodeURIComponent(id));
+ if(d.vehicle_id!==selectedVehicle)throw Error('This invoice belongs to another vehicle. Choose that vehicle first.');
+ current=d.id;revision=d.revision;documentStatus=d.status;savedIssuerRevision=d.issuer?.revision??null;
+ $('date').value=d.invoice_date;$('tax').value=d.calculation.tax_rate;$('notes').value=d.notes;$('authorization').value=d.authorization_reference||'';
+ serviceChoices(d.service_record_id,d.service_label);$('rows').replaceChildren();d.calculation.items.forEach(item=>add(item,false));render(d);dirty=false;
+ const issued=d.status==='issued';$('invoice-fields').disabled=issued;$('invoice-fields').hidden=issued;$('print').disabled=false;
+ $('form-title').textContent=(issued?'Issued invoice ':'Invoice draft ')+d.id.slice(0,8);$('draft-state').textContent=issued?'Issued '+localStamp(d.issued_at):'Saved · revision '+d.revision;
+ $('preview-title').textContent=issued?'Issued invoice':'Saved draft preview';issueState();showTotals();say(issued?'Issued copy ready to print.':'Saved draft ready to review.');
+}
+async function selectCustomer(target){
+ selectedCustomer=target;selectedVehicle='';canAttach=false;services=[];reset();choices($('vehicle'),[],'Choose a vehicle');await refreshSaved();
+ if(!target)return;
+ const d=await call('/api/staff/invoice-customers/'+encodeURIComponent(target)+'/vehicles');choices($('vehicle'),d.vehicles,'Choose a vehicle');
+ say(d.vehicles.length?'Choose the customer’s vehicle.':'This customer has no vehicles yet.');
+}
+async function selectVehicle(target){
+ selectedVehicle=target;services=[];canAttach=false;reset();await refreshSaved();say(target?'Add parts and labor, then save the draft.':'Choose a vehicle.');
+}
+$('customer').onchange=()=>{if(!mayDiscard()){$('customer').value=selectedCustomer;return;}const target=$('customer').value;act(()=>selectCustomer(target));};
+$('vehicle').onchange=()=>{if(!mayDiscard()){$('vehicle').value=selectedVehicle;return;}const target=$('vehicle').value;act(()=>selectVehicle(target));};
+$('new').onclick=()=>{if(mayDiscard()){reset();serviceChoices();say('New invoice draft.');}};
+$('add').onclick=()=>add();$('add-part').onclick=()=>add(undefined,true,'parts');$('form').oninput=stale;$('form').onchange=stale;
+$('print').onclick=()=>act(async()=>{if(dirty||!current)return;await load(current);window.print();});
+$('issue').onclick=()=>act(async()=>{
+ if(dirty||documentStatus!=='draft'||!current)return;
+ if(!window.confirm('Issue this saved invoice and lock its prices, totals and shop details?'))return;
+ await call('/api/staff/invoices/'+encodeURIComponent(current)+'/issue','POST',{revision,issuer_revision:savedIssuerRevision,confirmed:true});
+ await refreshSaved();await load(current);say('Invoice issued. Print or save a PDF for the customer.');
+});
+$('form').onsubmit=e=>{e.preventDefault();act(async()=>{
+ if(!selectedVehicle||documentStatus==='issued')return;
+ const payload={currency:'USD',status:'draft',invoice_date:$('date').value,notes:$('notes').value,authorization_reference:$('authorization').value,tax_rate:$('tax').value,items:[...$('rows').children].map(r=>r.read()),revision};
+ if(canAttach)payload.service_record_id=$('service').value||null;
+ const result=await call(current?'/api/staff/invoices/'+encodeURIComponent(current):'/api/staff/vehicles/'+encodeURIComponent(selectedVehicle)+'/invoices',current?'PATCH':'POST',payload);
+ await refreshSaved();await load(result.id);say('Draft saved. Review it before issuing.');
+});};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+act(async()=>{
+ const me=await call('/api/me');
+ if(!me.signedIn){$('access').hidden=false;$('access-note').textContent='Sign in with an approved APG invoice account to create or view invoices.';$('sign-in').hidden=false;say('Staff sign-in required.');return;}
+ const d=await call('/api/staff/invoice-customers');await refreshSettings();
+ choices($('customer'),d.customers,'Choose a customer');choices($('vehicle'),[],'Choose a vehicle');$('editor').hidden=false;reset();
+ const query=new URLSearchParams(location.search),invoice=query.get('invoice'),vehicle=query.get('vehicle');
+ if(query.get('setup')==='registration')$('settings').open=true;
+ if(invoice||vehicle){
+  const saved=invoice?await call('/api/staff/invoices/'+encodeURIComponent(invoice)):null;
+  if(vehicle&&saved&&vehicle!==saved.vehicle_id)throw Error('The requested invoice belongs to a different vehicle.');
+  const car=saved?.vehicle_id||vehicle;
+  const customer=saved?.customer_id||(await call('/api/staff/vehicles/'+encodeURIComponent(car)+'/invoices')).customer_id;
+  $('customer').value=customer;await selectCustomer(customer);$('vehicle').value=car;await selectVehicle(car);
+  if(saved)await load(saved.id,saved);
+  else if(services.some(s=>s.id===query.get('service')))serviceChoices(query.get('service'));
+  return;
+ }
+ if(!d.customers.length){$('access').hidden=false;$('access-note').textContent=me.owner?'No customer accounts are available yet. Use account setup to add a customer.':'No customers are assigned to this account.';$('setup-link').hidden=!me.owner;}
+ say(d.customers.length?'Choose a customer and vehicle to begin.':'No assigned customers yet.');
+});
+</script></body></html>

@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>APG · Shop editor</title><style>body{margin:0;background:#111;color:#ece6dc;font:16px/1.5 Arial}main{max-width:850px;margin:auto;padding:32px 20px}h1,h2{font-family:Georgia;font-weight:400}a{color:#ff6a1a}label{display:block;margin:16px 0}input,textarea,select{box-sizing:border-box;display:block;width:100%;padding:12px;background:#222;color:#eee;border:1px solid #555;font:inherit}textarea{min-height:140px}button{background:#ff6a1a;color:#111;border:0;padding:12px 18px;cursor:pointer;margin:6px 8px 6px 0}button:disabled{opacity:.5;cursor:wait}fieldset{border:1px solid #444;margin:30px 0;padding:20px}#jobs button{display:block;background:#242424;color:#eee;text-align:left;width:100%}.notice{border-left:3px solid #ff6a1a;padding-left:16px}#photos img{max-width:150px;max-height:120px;margin:8px}.muted{color:#aaa}small{display:block}[hidden]{display:none!important}.tool-finder{margin:24px 0 32px}.tool-finder>label{font-size:14px;margin-bottom:8px}#tool-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}#tool-links a{display:flex;flex-direction:column;gap:8px;border:1px solid #4c4842;padding:18px;border-radius:8px;text-decoration:none;background:#1b1a18}#tool-links strong{font-size:18px;font-weight:500}#tool-links span{font-size:13px;line-height:1.5;color:#aaa69d}#tool-links a:hover{border-color:#ff6a1a}@media(max-width:600px){#tool-links{grid-template-columns:minmax(0,1fr)}}input[type=search]{max-width:100%}</style></head><body><main><a href="/"><span class="ui-icon ui-icon-arrow ui-icon-left" aria-hidden="true"></span> APG</a><h1>Shop editor</h1><section class="tool-finder" aria-label="Staff tools"><label for="tool-search">Find a staff tool</label><input id="tool-search" type="search" placeholder="Try invoice, customer or job" autocomplete="off"><nav id="tool-links" aria-label="Staff tools"><a href="/front-desk" data-keywords="front desk clients accounts contacts intake directory"><strong>Front desk</strong><span>Find client accounts and check in a car.</span></a><a href="/machine" data-keywords="owner staff passes invitations thugmachine local sync"><strong>Staff passes and local sync</strong><span>Manage access and pair the shop computer.</span></a><a href="/inquiries" data-keywords="inquiry inquiries inbox notification notifications message messages lead leads"><strong>Inquiries</strong><span>Read customer inquiries and track follow-up.</span></a><a href="/invoices" data-keywords="invoice invoices bill billing parts labor pdf print"><strong>Invoices</strong><span>Set the labor rate and prepare or issue invoices.</span></a><a href="/paperwork" data-keywords="paperwork repair file filing estimate work order authorization archive receipt"><strong>Repair paperwork</strong><span>File estimates, work orders and customer authorizations.</span></a><a href="/blueprints" data-keywords="blueprints artwork drawings vehicle angles finder review"><strong>Blueprint finder</strong><span>Review source drawings and add vehicle views.</span></a><a href="/staff" data-keywords="customer customers vehicle car history record records"><strong>Customer records</strong><span>Find a customer’s car and work history.</span></a><a href="#editor" data-keywords="job jobs work photo photos busy meter shop"><strong>Shop updates</strong><span>Post jobs and update the busy meter.</span></a></nav><p id="tool-empty" hidden>No matching tool. Try “invoice” or “customer”.</p></section><p><a href="/staff">Customer service records</a></p><p id="session">Checking sign-in…</p><p><a href="/account?next=%2Fmanage" target="_top">Sign in to your APG account</a> · <a href="/account?mode=logout&amp;next=%2F" target="_top">Sign out</a></p><p id="feedback" class="notice" role="status"></p><section id="editor" hidden><fieldset><legend>Busy meter</legend><label>Shop workload (0: Ready for work, 6: Booked up)<input id="busy" type="range" min="0" max="6" step="1" value="3"></label><p>No status is changed until you press Update. Updates expire after 24 hours.</p><button id="saveBusy">Update busy meter</button></fieldset>
+<form id="visit-form"><fieldset id="visit-settings" disabled><legend>Visiting the shop</legend>
+  <label>Shop hours<textarea id="visit-hours" maxlength="240" rows="2" placeholder="Enter confirmed hours"></textarea></label>
+  <label>Walk-in policy<select id="visit-policy">
+    <option value="unknown">Unspecified</option><option value="welcome">Walk-ins welcome</option>
+    <option value="appointment">By appointment</option><option value="call_ahead">Contact the shop before visiting</option>
+  </select></label><button type="submit" id="save-visit">Save visit details</button>
+</fieldset><button type="button" id="retry-visit" hidden>Reload visit details</button><p id="visit-feedback" role="status"></p></form>
+<h2>Our Work</h2><button id="new">New job</button><div id="jobs"></div><form id="jobForm"><fieldset><legend id="formTitle">New job</legend><label>Title<input id="title" maxlength="120" required></label><label>Car<input id="vehicle" maxlength="120"></label>
+<label>What the owner noticed<textarea id="complaint" maxlength="1500"></textarea></label>
+<label>What the Arturos found<textarea id="finding" maxlength="1500"></textarea></label>
+<label>Work performed<textarea id="work-done" maxlength="5000" required></textarea></label><button type="submit">Save draft</button><button id="publish" type="button" disabled>Publish job</button><button id="archive" type="button" disabled>Archive job</button><p class="muted">Publishing makes the job and its photos visible to website visitors. Saving an existing published job as a draft removes it from the public bulletin.</p></fieldset></form><fieldset><legend>Job photos</legend><p>Save a draft first. JPEG or PNG only, maximum 10 MB per photo and 10 photos per job. Upload only photos you have permission to share, without customer faces, number plates or personal information unless they agreed.</p><label>Photos<input id="upload" type="file" multiple accept="image/jpeg,image/png" disabled></label><button id="uploadButton" disabled>Upload to draft</button><div id="photos"></div></fieldset></section></main><script>
+document.getElementById('tool-search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let visible=0;for(const link of document.querySelectorAll('#tool-links a')){link.hidden=!!q&&!link.dataset.keywords.includes(q);if(!link.hidden)visible++;}document.getElementById('tool-empty').hidden=visible>0;});
+let current=null,jobs=[];const $=id=>document.getElementById(id);const say=t=>$('feedback').textContent=t;
+async function call(path,method='GET',data,raw=false){const res=await fetch(path,{method,headers:method==='GET'?{}:{'Content-Type':raw?data.type:'application/json'},body:method==='GET'?undefined:raw?data:JSON.stringify(data)});const d=await res.json();if(!res.ok)throw new Error(d.error||'Request failed');return d;}
+function values(status) {
+  const work = $('work-done').value;
+  return {title:$('title').value,vehicle:$('vehicle').value,complaint:$('complaint').value,
+    finding:$('finding').value,work_done:work,description:work,status};
+}
+function choose(job){current=job;$('title').value=job?.title||'';$('vehicle').value=job?.vehicle||'';$('complaint').value=job?.complaint||'';
+$('finding').value=job?.finding||'';$('work-done').value=job?.work_done||job?.description||'';$('formTitle').textContent=job?job.status+' · '+job.title:'New job';$('publish').disabled=!job||job.status==='archived';$('archive').disabled=!job||job.status==='archived';$('upload').disabled=!job||job.status!=='draft';$('uploadButton').disabled=!job||job.status!=='draft';renderPhotos(job);}
+let photoBusy=false;
+function renderPhotos(job){
+ $('photos').replaceChildren();
+ (job?.photos||[]).forEach((photo,index)=>{
+  const row=document.createElement('div');row.className='photo-editor-row';
+  const img=document.createElement('img');img.src='/api/photos/'+photo.id;img.alt='Photo '+(index+1);row.append(img);
+  for(const [label,delta] of [['Earlier',-1],['Later',1],['Remove',0]]){
+   const button=document.createElement('button');button.type='button';button.textContent=label;
+   button.setAttribute('aria-label',label+' photo '+(index+1));
+   button.disabled=photoBusy||uploading||job.status!=='draft'||(delta===-1&&index===0)||(delta===1&&index===job.photos.length-1);
+   button.onclick=()=>action(async()=>{
+    if(photoBusy||current?.id!==job.id)return;
+    photoBusy=true;renderPhotos(job);
+    try{
+     if(!delta)await call('/api/admin/jobs/'+job.id+'/photos/'+photo.id,'DELETE',{});
+     else{const ids=job.photos.map(p=>p.id);[ids[index],ids[index+delta]]=[ids[index+delta],ids[index]];await call('/api/admin/jobs/'+job.id+'/photos','PUT',{ids});}
+     const updated=await call('/api/admin/jobs');jobs=updated.jobs;
+     if(current?.id===job.id){current=jobs.find(j=>j.id===job.id);renderPhotos(current);}
+     say(delta?'Photo order saved to draft.':'Photo removed from draft.');
+    }finally{photoBusy=false;renderPhotos(current);}
+   });row.append(button);
+  }$('photos').append(row);
+ });
+}
+async function refresh(id){jobs=(await call('/api/admin/jobs')).jobs;$('jobs').replaceChildren();for(const j of jobs){const b=document.createElement('button');b.type='button';b.textContent=j.title+' · '+j.status;b.onclick=()=>choose(j);$('jobs').append(b);}choose(jobs.find(j=>j.id===id)||null);}
+async function action(fn){try{await fn()}catch(e){say(e.message)}}
+$('new').onclick=()=>choose(null);$('jobForm').onsubmit=e=>{e.preventDefault();action(async()=>{const d=values('draft');const result=await call(current?'/api/admin/jobs/'+current.id:'/api/admin/jobs',current?'PATCH':'POST',d);await refresh(result.id);say('Draft saved. Not visible on the public bulletin.');});};
+$('publish').onclick=()=>action(async()=>{if(!current)return;const id=current.id;await call('/api/admin/jobs/'+id,'PATCH',values('published'));await refresh(id);say('Published. This job and its photos are now visible.');});
+$('archive').onclick=()=>action(async()=>{if(!current)return;const id=current.id;await call('/api/admin/jobs/'+id,'PATCH',values('archived'));await refresh();say('Archived. Removed from the public bulletin; data retained.');});
+let uploading=false;
+$('uploadButton').onclick=()=>action(async()=>{
+ if(uploading||photoBusy||!current||current.status!=='draft')return;
+ const id=current.id,files=[...$('upload').files];
+ if(!files.length)throw new Error('Choose a photo.');
+ if(files.length+(current.photos?.length||0)>10)throw new Error('Maximum 10 photos per job.');
+ for(const f of files){if(!['image/jpeg','image/png'].includes(f.type))throw new Error(f.name+': use JPEG or PNG.');if(f.size>10485760)throw new Error(f.name+': larger than 10 MB.');}
+ uploading=true;$('uploadButton').disabled=true;let saved=0;
+ try{
+  for(const f of files){await call('/api/admin/jobs/'+id+'/photos','POST',f,true);saved++;}
+  say('Photos saved to draft. Not public until the job is published.');
+ }catch(error){say(saved+' photo(s) saved before upload stopped: '+error.message);}
+ finally{
+  uploading=false;$('upload').value='';
+  const result=await call('/api/admin/jobs');jobs=result.jobs;
+  if(current?.id===id){current=jobs.find(j=>j.id===id);renderPhotos(current);$('uploadButton').disabled=current?.status!=='draft';}
+ }
+});
+async function loadVisit() {
+  $('visit-settings').disabled = true;
+  $('retry-visit').hidden = true;
+  try {
+    const currentStatus = await call('/api/status');
+    $('visit-hours').value = currentStatus.hours || '';
+    $('visit-policy').value = currentStatus.walkIns || 'unknown';
+    if (Number.isInteger(currentStatus.value)) $('busy').value = String(currentStatus.value);
+    $('visit-settings').disabled = false;
+    $('visit-feedback').textContent = '';
+  } catch {
+    $('visit-feedback').textContent = 'Couldn’t load the current shop details.';
+    $('retry-visit').hidden = false;
+  }
+}
+$('retry-visit').onclick = loadVisit;
+$('visit-form').onsubmit = async (event) => {
+  event.preventDefault();
+  if ($('visit-settings').disabled) return;
+  $('visit-settings').disabled = true;
+  try {
+    await call('/api/admin/visit', 'PUT', {hours:$('visit-hours').value.trim(),walkIns:$('visit-policy').value});
+    $('visit-feedback').textContent = 'Visit details saved.';
+  } catch (error) {
+    $('visit-feedback').textContent = error.message || 'Couldn’t save the visit details.';
+  } finally {
+    $('visit-settings').disabled = false;
+  }
+};
+$('saveBusy').onclick=()=>action(async()=>{await call('/api/admin/status','PUT',{value:Number($('busy').value)});say('Busy meter updated for 24 hours.');});
+action(async()=>{const me=await call('/api/me');$('session').textContent=me.signedIn?'Signed in as '+me.account.email:'Not signed in.';if(!me.signedIn){say('Each editor uses a separate account. Sign in to check your access.');return;}if(!me.editor){say('This account has no editing access. Ask the site owner to approve account ID: '+me.account.id);return;}if(!me.ready){say('Signed in, but shop storage is not connected. Posting remains disabled.');return;}$('editor').hidden=false;await Promise.all([loadVisit(),refresh()]);say('Your account is approved to post and update the shop meter.');});
+</script></body></html>

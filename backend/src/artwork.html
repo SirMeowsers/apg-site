@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Existing vehicle drawings, not generated artwork. Explore APG’s chassis references, downloadable 3D models and original sources.">
+<title>Vehicle blueprints and 3D models · Arturo’s Performance Garage</title>
+<style>
+:root { color-scheme:dark; --bp-bg:#11110f; --bp-raised:#1b1a17; --bp-border:#403c34; --bp-text:#eee8dd; --bp-soft:#bcb6aa; --bp-accent:#ff9a60; --bp-sheet:#f0eee5; }
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+body { margin:0; background:var(--bp-bg); color:var(--bp-text); font:15px/1.5 Arial,sans-serif; }
+main { max-width:1230px; margin:0 auto; padding:24px clamp(16px,4vw,48px) 55px; }
+a { color:var(--bp-accent); text-underline-offset:.18em; }
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible { outline:2px solid #ffa972; outline-offset:4px; }
+.bp-back { display:inline-block; padding-block:8px; color:var(--bp-soft); font-size:13px; text-decoration:none; }
+.bp-back:hover { color:var(--bp-text); }
+header { padding:clamp(24px,4vw,45px) 0 26px; }
+h1,h2 { font-family:Georgia,serif; font-weight:400; }
+h1 { margin:0; font-size:clamp(38px,5.2vw,62px); line-height:1.04; letter-spacing:-.035em; }
+header p,.bp-variant { margin:8px 0 0; color:var(--bp-soft); }
+.bp-layout { display:grid; grid-template-columns:minmax(220px,.72fr) minmax(0,2fr); gap:clamp(18px,3vw,40px); align-items:start; }
+.bp-catalog,.bp-viewer { min-width:0; }
+.bp-catalog { border-top:1px solid var(--bp-border); }
+.bp-nav-heading { margin:16px 0 10px; font-size:14px; font-weight:600; }
+.bp-model-list { margin:0; padding:0; list-style:none; max-height:min(63vh,580px); overflow:auto; }
+.bp-model-list li { margin-block:2px; }
+.bp-model-list a { display:flex; gap:10px; align-items:center; justify-content:space-between; min-height:44px; padding:9px 10px; border-left:2px solid transparent; border-radius:2px; color:var(--bp-text); text-decoration:none; font-size:14px; }
+.bp-model-list a span { overflow-wrap:anywhere; }
+.bp-model-list a small { flex:none; color:var(--bp-soft); font-size:11px; }
+.bp-model-list a[aria-current=page] { border-left-color:var(--bp-accent); background:#2b231e; }
+.bp-model-list a:hover { background:#24221f; }
+.bp-mobile-label { display:none; }
+.bp-more { background:transparent; color:var(--bp-accent); border:1px solid var(--bp-border); margin-top:12px; padding:8px 12px; cursor:pointer; }
+.bp-status { margin:7px 0; font-size:13px; color:var(--bp-soft); }
+.bp-viewer { border-top:2px solid #eb8047; padding-top:14px; }
+.bp-viewer h2 { margin:0; font-size:clamp(26px,3vw,38px); line-height:1.16; letter-spacing:-.02em; overflow-wrap:anywhere; }
+.bp-variant { margin:4px 0 14px; font-size:14px; }
+.bp-preview { margin:0; border:1px solid #49453e; border-radius:7px; overflow:hidden; }
+.bp-stage,.bp-thumb { background-color:var(--bp-sheet); }
+.bp-stage { display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); place-items:center; overflow:hidden; height:clamp(260px,32vw,430px); padding:clamp(13px,2vw,24px); isolation:isolate; background-image:linear-gradient(90deg,#817b6b17 1px,transparent 1px),linear-gradient(#817b6b17 1px,transparent 1px); background-size:26px 26px; }
+.bp-stage img { display:block; width:100%; height:100%; min-height:0; max-height:100%; min-width:0; object-fit:contain; mix-blend-mode:multiply; }
+.bp-image-error { margin:0; color:#4a4036; text-align:center; font-size:14px; }
+.bp-mirror { transform:scaleX(-1); }
+.bp-preview figcaption { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 14px; background:var(--bp-raised); color:var(--bp-soft); font-size:13px; }
+.bp-views { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px; }
+.bp-views a { width:clamp(64px,18%,114px); display:flex; flex-direction:column; border:1px solid var(--bp-border); border-radius:5px; overflow:hidden; color:var(--bp-soft); text-align:center; text-decoration:none; font-size:12px; }
+.bp-views a>span:last-child { padding:4px; }
+.bp-views a[aria-current=true] { border-color:var(--bp-accent); background:#30241d; color:#ffd6bc; }
+.bp-views a:hover { border-color:#e4b595; }
+.bp-thumb { height:39px; padding:3px 5px; display:block; }
+.bp-thumb img { display:block; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
+.bp-sources { border-top:1px solid var(--bp-border); padding-top:4px; }
+.bp-sources summary { width:fit-content; cursor:pointer; padding:10px 0; font-size:14px; }
+.bp-source-copy,.bp-simple { color:var(--bp-soft); font-size:13px; max-width:76ch; overflow-wrap:anywhere; }
+.bp-source-copy p { margin:0 0 8px; }
+.bp-source-title { font-weight:600; color:var(--bp-text); }
+.bp-simple section { margin-top:24px; border-top:1px solid var(--bp-border); }
+.bp-simple-views { display:flex; gap:16px; }
+@media(max-width:760px) {
+  .bp-layout { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .bp-model-list { max-height:240px; }
+  .bp-enhanced .bp-mobile-label { display:block; padding-top:12px; font-size:13px; color:var(--bp-soft); }
+  .bp-mobile-label select { width:100%; min-height:44px; padding:8px; display:block; margin-top:4px; color:var(--bp-text); }
+  .bp-enhanced .bp-model-list,.bp-enhanced .bp-nav-heading { display:none; }
+  .bp-viewer { padding-top:12px; }
+  .bp-stage { height:clamp(210px,52vw,330px); }
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Garage navigation"><a class="bp-back" href="/garage.html">← My Garage</a></nav>
+<header><h1>Vehicle blueprints and 3D models</h1><p>Browse the drawings used in APG’s service heat maps or <a href="#car-models">explore 3D models</a>.</p></header>
+<div class="bp-layout" id="bp-gallery">
+  <nav class="bp-catalog" aria-label="Vehicle catalog">
+    <p class="bp-nav-heading">Choose a vehicle</p>
+    <ul class="bp-model-list" id="bp-models"><!-- bp-models --></ul>
+    <label class="bp-mobile-label">Vehicle<select id="bp-mobile"><!-- bp-options --></select></label>
+    <button class="bp-more" type="button" id="bp-more" hidden>Load more drawings</button>
+    <p class="bp-status" id="bp-status" role="status" hidden></p>
+  </nav>
+  <section class="bp-viewer" aria-labelledby="bp-caption">
+    <h2 id="bp-caption"><!-- bp-caption --></h2>
+    <p class="bp-variant" id="bp-variant"><!-- bp-variant --></p>
+    <figure class="bp-preview">
+      <div class="bp-stage"><!-- bp-image --><p class="bp-image-error" id="bp-image-error" hidden>This image could not load.</p></div>
+      <figcaption><span id="bp-view-name" aria-live="polite"><!-- bp-view-name --></span><a id="bp-full" href="<!-- bp-first-src -->" target="_blank" rel="noopener">Open full size</a></figcaption>
+    </figure>
+    <nav class="bp-views" id="bp-angles" aria-label="Drawing angles"><!-- bp-thumbnails --></nav>
+    <p id="bp-sheet-row" hidden><a id="bp-sheet" target="_blank" rel="noopener">Open full sheet</a></p>
+    <details class="bp-sources"><summary>Source and license</summary><div class="bp-source-copy" id="bp-credit"><!-- bp-credits --></div></details>
+  </section>
+</div>
+<noscript><div class="bp-simple"><!-- bp-simple --></div></noscript>
+<section id="car-models" aria-labelledby="car-models-heading">
+  <h2 id="car-models-heading">3D models</h2>
+  <div id="car-model-library"></div>
+</section>
+</main>
+<script type="application/json" id="bp-data"><!-- bp-json --></script>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const catalog = new Map(JSON.parse(byId('bp-data').textContent).map(record=>[record.key,record]));
+  const views = ['side','front','rear','top'];
+  const firstKey = catalog.keys().next().value;
+  const models = byId('bp-models'), mobile = byId('bp-mobile'), angles = byId('bp-angles');
+  const image = byId('bp-image'), imageError = byId('bp-image-error'), more = byId('bp-more'), status = byId('bp-status');
+  let activeKey = firstKey, activeView = Object.keys(catalog.get(firstKey).views)[0];
+  let nextOffset = 0, loading = false;
+  function element(tag,value) {
+    const node = document.createElement(tag);
+    if (value !== undefined) node.textContent=value;
+    return node;
+  }
+  const viewName = view => view.charAt(0).toUpperCase()+view.slice(1);
+  function safeExternal(value) {
+    if (typeof value!=='string' || !value) return '';
+    try {
+      const url=new URL(value);
+      return url.protocol==='https:' && !url.username && !url.password ? url.href : '';
+    } catch { return ''; }
+  }
+  function creditLink(url,text) {
+    const href=safeExternal(url);
+    if (!href) return document.createTextNode(text);
+    const anchor=element('a',text); anchor.href=href; anchor.rel='external noreferrer';
+    return anchor;
+  }
+  function showCredits(record) {
+    const copy=byId('bp-credit'); copy.replaceChildren();
+    if (record.sourceTitle) {
+      const title=element('p',record.sourceTitle); title.className='bp-source-title'; copy.append(title);
+    }
+    const refs=element('p'); refs.className='bp-credit-links';
+    for (const [url,label] of [[record.sourceUrl,record.credit],[record.licenseUrl,record.license],[record.originalUrl,record.originalUrl && 'Original sheet']]) {
+      if (!label) continue;
+      if (refs.childNodes.length) refs.append(document.createTextNode(' · '));
+      refs.append(creditLink(url,label));
+    }
+    if (refs.childNodes.length) copy.append(refs);
+    for (const line of [record.changes,record.angleChanges,record.notice]) if (line) copy.append(element('p',line));
+  }
+  function makeViews(record) {
+    angles.replaceChildren();
+    for (const [angle,view] of Object.entries(record.views)) {
+      const anchor=element('a'); anchor.dataset.view=angle; anchor.href=view.src;
+      const thumb=element('span'); thumb.className='bp-thumb';
+      const img=element('img'); img.alt=''; img.loading='lazy'; img.src=view.src;
+      if (view.mirror && angle==='side') img.className='bp-mirror';
+      thumb.append(img); anchor.append(thumb,element('span',viewName(angle))); angles.append(anchor);
+    }
+  }
+  function selectView(angle) {
+    const record=catalog.get(activeKey), view=record.views[angle];
+    if (!view) return;
+    activeView=angle;
+    if (image.getAttribute('src')!==view.src) {
+      imageError.hidden=true; image.hidden=false;
+      image.src=view.src;
+    }
+    image.classList.toggle('bp-mirror',angle==='side' && view.mirror===true);
+    image.alt=record.caption+' · '+viewName(angle)+' view';
+    byId('bp-full').href=view.src; byId('bp-view-name').textContent=viewName(angle)+' view';
+    for (const anchor of angles.querySelectorAll('[data-view]')) {
+      if (anchor.dataset.view===angle) anchor.setAttribute('aria-current','true');
+      else anchor.removeAttribute('aria-current');
+    }
+  }
+  function selectModel(key, angle) {
+    const record=catalog.get(key);
+    if (!record) return;
+    if (activeKey!==key) {
+      activeKey=key; mobile.value=key;
+      for (const anchor of models.querySelectorAll('[data-model]')) {
+        if (anchor.dataset.model===key) anchor.setAttribute('aria-current','page');
+        else anchor.removeAttribute('aria-current');
+      }
+      byId('bp-caption').textContent=record.caption;
+      byId('bp-variant').textContent=record.variant||''; byId('bp-variant').hidden=!record.variant;
+      makeViews(record); showCredits(record);
+    }
+    const sheet=byId('bp-sheet');
+    const hasSheet=['/assets/w210-full-sheet.png','/assets/w202-full-sheet.png','/assets/w202-c280-dimensions-full-sheet.png'].includes(record.fullSheet);
+    byId('bp-sheet-row').hidden=!hasSheet;
+    if (hasSheet) { sheet.href=record.fullSheet; sheet.textContent=record.sheetLabel; }
+    else sheet.removeAttribute('href');
+    selectView(Object.hasOwn(record.views,angle) ? angle : Object.keys(record.views)[0]);
+  }
+  function hashState() {
+    const parse=location.hash.match(/^#blueprint-([a-z0-9-]+)(?:\/(side|front|rear|top))?$/);
+    return parse ? {key:parse[1],angle:parse[2]} : {key:firstKey};
+  }
+  function followHash() { const state=hashState(); selectModel(state.key,state.angle); }
+  function updateUrl(key,angle,replace) {
+    const hash='#blueprint-'+key+'/'+angle;
+    if (location.hash!==hash) history[replace?'replaceState':'pushState'](null,'',hash);
+  }
+  function choose(key) {
+    selectModel(key,activeView);
+    updateUrl(activeKey,activeView,false);
+  }
+  function normalClick(event) {
+    return event.button===0 && !event.ctrlKey && !event.shiftKey && !event.metaKey && !event.altKey;
+  }
+  models.addEventListener('click',event=>{
+    const anchor=event.target.closest('[data-model]');
+    if (!anchor || !normalClick(event)) return;
+    event.preventDefault(); choose(anchor.dataset.model);
+  });
+  mobile.addEventListener('change',()=>choose(mobile.value));
+  angles.addEventListener('click',event=>{
+    const anchor=event.target.closest('[data-view]');
+    if (!anchor || !normalClick(event)) return;
+    event.preventDefault(); selectView(anchor.dataset.view); updateUrl(activeKey,activeView,true);
+  });
+  image.onerror=()=>{image.hidden=true;imageError.hidden=false;};
+  image.onload=()=>{image.hidden=false;imageError.hidden=true;};
+  window.addEventListener('popstate',followHash); window.addEventListener('hashchange',followHash);
+
+  function appendApproved(item) {
+    if (!item || typeof item.key!=='string' || !/^bp-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(item.key) ||
+        catalog.has(item.key) || typeof item.caption!=='string' || !item.caption.trim()) return;
+    const viewData={};
+    for (const angle of views) {
+      const src='/api/blueprints/assets/'+item.key.slice(3)+'/'+angle+'.png';
+      if (item.views?.[angle]?.src===src) viewData[angle]={src,mirror:angle==='side' && item.views[angle].mirror===true};
+    }
+    const count=Object.keys(viewData).length;
+    if (!count) return;
+    const record={key:item.key,caption:item.caption,sourceTitle:'',variant:'',views:viewData,
+      sourceUrl:safeExternal(item.sourceUrl),credit:item.credit || 'APG source',license:item.license||'',licenseUrl:safeExternal(item.licenseUrl),
+      changes:'APG cropped and oriented the selected views from the source sheet and saved them as PNGs.'};
+    catalog.set(record.key,record);
+    const li=element('li'),anchor=element('a'); anchor.href='#blueprint-'+record.key; anchor.dataset.model=record.key;
+    anchor.append(element('span',record.caption),element('small',count+(count===1?' view':' views')));li.append(anchor);models.append(li);
+    const option=element('option',record.caption);option.value=record.key;mobile.append(option);
+  }
+  async function loadPage() {
+    if (loading || nextOffset===null) return;
+    loading=true; more.disabled=true; status.hidden=true;
+    const offset=nextOffset;
+    try {
+      const response=await fetch('/api/blueprints/catalog?offset='+offset,{credentials:'omit'});
+      if (!response.ok) throw new Error();
+      const result=await response.json();
+      if (!Array.isArray(result.blueprints)) throw new Error();
+      for (const record of result.blueprints) appendApproved(record);
+      nextOffset=Number.isSafeInteger(result.nextOffset)&&result.nextOffset>offset?result.nextOffset:null;
+      more.textContent='Load more drawings'; more.hidden=nextOffset===null;
+      const state=hashState();
+      if (state.key!==activeKey && catalog.has(state.key)) selectModel(state.key,state.angle);
+    } catch {
+      status.textContent='Additional shop drawings could not load.'; status.hidden=false;
+      more.hidden=false; more.textContent='Retry loading drawings';
+    } finally {loading=false; more.disabled=false;}
+  }
+  more.addEventListener('click',loadPage);
+  byId('bp-gallery').classList.add('bp-enhanced');
+  followHash(); loadPage();
+})();
+</script>
+<script>
+/* APG 3D models */
+document.getElementById('car-model-library').append(carModelBrowser(CAR_MODELS,{searchable:true}));
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+[
+  {
+    "key": "s12-coupe",
+    "title": "Archived S12 hatchback drawing",
+    "provider": "Outlines / getoutlines.com",
+    "source": "https://getoutlines.com/blueprints/7259/1984-nissan-silvia-s12-2--sx-gazelle-coupe-blueprints",
+    "download": "https://getoutlines.com/blueprints/car/nissan/nissan-s12-silvia-200sx-gazelle.gif",
+    "originalFile": "s12-coupe.gif",
+    "originalSha256": "c04213bb73e0187eabd1ec9323c918ccadcd63066615732b78cd0238b71bbceb",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "notice": "The raster listing links to CC BY 4.0 and gives no individual artist credit. \u00a9 2006\u20132026 Outlines.",
+    "variant": "S12 hatchback previously listed as a coupe. Retained for historical work marks on this sheet.",
+    "changes": "Cropped four exterior views from the original GIF into PNGs with no redrawing. Top view rotated 90 degrees clockwise, front up. Display colors may be inverted by the interface.",
+    "crop": [
+      0,
+      0,
+      1561,
+      445
+    ],
+    "width": 1561,
+    "height": 445,
+    "outputSha256": "8100368ebee2727421a589cd1ccab7cac1995603e8a40ab5b42331a135e25a26",
+    "angles": {
+      "top": {
+        "file": "s12-coupe-top.png",
+        "crop": [
+          0,
+          450,
+          1561,
+          1055
+        ],
+        "width": 605,
+        "height": 1561,
+        "sha256": "553d4507025379f04f786d686870d293c9cbc19a32b02a42fffdbb14bc63a6e8",
+        "sourceFrontDirection": "left",
+        "rotationClockwise": 90,
+        "frontDirection": "up"
+      },
+      "front": {
+        "file": "s12-coupe-front.png",
+        "crop": [
+          0,
+          1070,
+          680,
+          1509
+        ],
+        "width": 680,
+        "height": 439,
+        "sha256": "09da88a40f3af9ac51f2c7c534e3c874ae443e645b24bf523611415cd896ce46"
+      },
+      "rear": {
+        "file": "s12-coupe-rear.png",
+        "crop": [
+          890,
+          1070,
+          1561,
+          1509
+        ],
+        "width": 671,
+        "height": 439,
+        "sha256": "6e48a8c03d114c1cf6f9edf1166331552549cc47caf3714735a54daec5204348"
+      }
+    }
+  }
+]

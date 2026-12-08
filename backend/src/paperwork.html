@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Repair paperwork · Arturo’s Performance Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#121210;--panel:#1d1c19;--border:#4a463f;--fg:#f3efe7;--muted:#c4bcb0;--accent:#ff9b61}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Arial,Helvetica,sans-serif}main{margin:auto;max-width:1250px;padding:26px clamp(16px,4vw,52px) 72px}nav,.actions,.moneyrow{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}nav{margin-bottom:34px}a{color:var(--accent);text-underline-offset:.2em}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 14px}h1{font-size:clamp(43px,7vw,72px)}h2{font-size:31px}h3{font-size:24px}p{margin:.55rem 0}.muted,small,time{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(235px,.85fr) minmax(0,1.65fr);gap:clamp(20px,3.5vw,48px);align-items:start}section,.panel{min-width:0}aside,.panel{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:clamp(16px,2vw,25px)}label,legend{display:block;margin:13px 0 5px;font-weight:bold}input,select,textarea{display:block;width:100%;min-width:0;background:#161614;color:inherit;border:1px solid #706b62;border-radius:5px;font:inherit;padding:8px 10px;margin-top:4px}textarea{min-height:68px;resize:vertical}button,.btn{border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:#211b15;padding:8px 13px;font:600 15px/1.35 Arial,sans-serif;cursor:pointer}button.alt{color:var(--fg);background:transparent;border-color:#746c5e}button:disabled{opacity:.55;cursor:default}.actions{margin:14px 0}.event{display:block;background:transparent;color:var(--fg);border:0;border-bottom:1px solid var(--border);border-radius:0;width:100%;text-align:left;padding:11px 0;text-decoration:none}.event span,.event time{display:block;font-size:13px}.event:hover,.event:focus{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.paper{background:#faf7f0;color:#24211d;padding:clamp(16px,3vw,35px);border-radius:3px;overflow-wrap:anywhere;white-space:normal}.paper h2,.paper h3{color:inherit}.paper small,.paper time{color:#554d41}.paper p{white-space:pre-wrap}.paper a{color:#773506}.paper table{width:100%;border-collapse:collapse;margin:10px 0}.paper td,.paper th{border-bottom:1px solid #c7bdac;padding:6px 4px;text-align:left}.paper td:last-child,.paper th:last-child{text-align:right;white-space:nowrap}.paper article+article{margin-top:20px;padding-top:18px;border-top:1px solid #b7ab97}.line{border:1px solid var(--border);padding:10px 13px;margin:9px 0;border-radius:6px}.moneyrow>*{flex:1 1 118px}.check{display:flex;gap:9px;align-items:center}.check input{width:auto;margin:0}#status{min-height:1.6em;margin:12px 0 20px}.signature{margin-top:2.5rem!important}.original{display:block;margin-top:14px}#entry{margin-bottom:20px}[hidden]{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}nav{gap:9px 15px}.event{padding:12px 0}}
+@media print{body{background:white;color:black}main{padding:0;max-width:none}main>nav,main>header,#status,#access,#sidebar,#entry,#tools,#start{display:none!important}.grid{display:block}.panel{background:white;border:0;padding:0}.paper{background:#fff;padding:0;color:#000}.original,.media-note{display:none!important}.paper th,.paper td{font-size:10pt}.paper article{break-inside:auto}.paper h2,.paper h3,.paper tr{break-inside:avoid}.paper a{color:black}.print-button{display:none!important}@page{margin:17mm}}
+</style></head><body><main>
+<nav aria-label="Staff navigation"><a href="/staff">Staff workspace</a><a href="/invoices">Invoices</a><a href="/front-desk">Front desk</a></nav>
+<header><h1>Repair paperwork</h1></header><p id="status" role="status" aria-live="polite">Opening the repair files…</p>
+<p id="access" hidden><a id="paperwork-sign-in" href="/account?next=/paperwork">Sign in to APG</a></p>
+<div id="app" class="grid" hidden><aside id="sidebar"><h2>Client file</h2>
+<label>Client<select id="customer"><option value="">Choose a client</option></select></label>
+<label>Vehicle<select id="vehicle" disabled><option value="">All vehicles</option></select></label>
+<label>Show<select id="filter"><option value="all">All transactions</option><option value="open">Open transactions</option><option value="archived">Archived transactions</option></select></label>
+<div class="actions"><button id="new" disabled>New estimate</button></div>
+<div id="events" aria-label="Filing history"></div><button id="more" class="alt" hidden>Earlier entries</button></aside>
+<section class="panel"><p class="muted" id="start">Choose a client to open their paperwork history.</p>
+<div id="tools" hidden><h2 id="title"></h2><p id="record-ref" class="muted"></p>
+<label>Document<select id="document"></select></label>
+<div class="actions"><button id="print" class="alt">Print document</button><button id="print-file" class="alt">Print transaction</button></div>
+<label>File a document<select id="kind"></select></label></div>
+<form id="entry" hidden><h2 id="form-title"></h2><div id="fields"></div><div class="actions"><button id="save" type="submit">File document</button><button id="cancel" class="alt" type="button">Cancel</button></div></form>
+<div id="preview" class="paper" hidden></div></section></div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),base='/api/staff/paperwork/';
+const names={estimate:'Estimate',authorization:'Customer decision',work_order:'Work order',supplement:'Supplemental estimate',evidence:'Supporting evidence',invoice:'Filed invoice copy',issued_invoice:'Issued invoice',archive:'Archived',reopen:'Reopened'};
+const currency=c=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(c/100);
+const date=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(t));
+const state={customer:'',vehicle:'',docs:[],selected:'',mode:'',offset:0,choices:{visits:[],invoices:[]},key:'',dirty:false,busy:false};
+const recordId=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+const incoming=new URLSearchParams(location.search);
+const selectionKeys=['customer','vehicle','transaction'];
+const linked=Object.fromEntries(selectionKeys.map(key=>[key,incoming.get(key)||'']));
+const validLink=selectionKeys.every(key=>!incoming.has(key)||incoming.getAll(key).length===1&&recordId.test(linked[key]))
+  && !(linked.customer&&linked.vehicle) && (!linked.transaction||!!linked.vehicle);
+function rememberSignIn({customer,vehicle,transaction}){
+ const params=new URLSearchParams();
+ if(recordId.test(vehicle||'')){
+   params.set('vehicle',vehicle);
+   if(recordId.test(transaction||''))params.set('transaction',transaction);
+ }else if(recordId.test(customer||''))params.set('customer',customer);
+ $('paperwork-sign-in').href='/account?next='+encodeURIComponent('/paperwork'+(params.size?'?'+params:''));
+}
+rememberSignIn(validLink?linked:{});
+function el(tag,words,parent){const n=document.createElement(tag);if(words!==undefined)n.textContent=words;if(parent)parent.append(n);return n;}
+function option(select,value,label){select.add(new Option(label,value));}
+function say(message){$('status').textContent=message;}
+async function call(path,method='GET',data){
+ const r=await fetch(base+path,{method,credentials:'same-origin',cache:'no-store',headers:data?{'content-type':'application/json'}:{},body:data?JSON.stringify(data):undefined});
+ const result=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401)$('access').hidden=false;throw Error(result.error||'Could not open this repair file.');}return result;
+}
+async function act(fn){if(state.busy)return;state.busy=true;$('app').inert=true;try{await fn();}catch(e){say(e.message);}finally{state.busy=false;$('app').inert=false;}}
+function discard(){return !state.dirty||window.confirm('Discard the unfinished document?');}
+function clearEntry(){state.mode='';state.dirty=false;$('entry').hidden=true;$('fields').replaceChildren();$('kind').value='';}
+function clearDoc(){clearEntry();state.docs=[];state.selected='';$('tools').hidden=true;$('preview').hidden=true;$('preview').replaceChildren();$('start').hidden=false;}
+function linkInvoice(id,vehicle){return '/invoices?vehicle='+encodeURIComponent(vehicle)+'&invoice='+encodeURIComponent(id);}
+function chronology(){
+ let proposal=null,response=null,work=null,archived=false;
+ for(const d of state.docs){if(['estimate','supplement'].includes(d.kind)){proposal=d;response=null;}if(d.kind==='authorization')response=d;if(d.kind==='work_order')work=d;if(['archive','reopen'].includes(d.kind))archived=d.kind==='archive';}
+ return {proposal,response,work,archived};
+}
+async function fileHistory(append=false){
+ if(!append){state.offset=0;$('events').replaceChildren();}
+ const scope=state.vehicle?'vehicles/'+state.vehicle:state.customer?'customers/'+state.customer:'';
+ if(!scope){$('more').hidden=true;return;}
+ const feed=await call(scope+'?show='+$('filter').value+'&offset='+state.offset);
+ for(const e of feed.events){
+   const b=el(e.kind==='issued_invoice'?'a':'button',undefined,$('events'));b.className='event';
+   el('strong',names[e.kind]||e.kind,b);el('span',e.vehicle_label+' · '+e.title,b);el('time',date(e.created_at)+(e.archive_state==='archive'?' · archived':''),b);
+   if(e.kind==='issued_invoice'){b.href=linkInvoice(e.invoice_id,e.vehicle_id);}
+   else b.onclick=()=>{if(discard())act(async()=>{if(e.vehicle_id!==state.vehicle){state.vehicle=e.vehicle_id;$('vehicle').value=e.vehicle_id;await selectVehicle(false);}await openTransaction(e.transaction_id,e.id);});};
+ }
+ state.offset+=feed.events.length;$('more').hidden=!feed.more;
+ if(!state.offset){
+   const empty=el('p',$('filter').value==='all'?'No repair paperwork is filed here yet. ':'No entries match this filter.',$('events'));
+   empty.className='muted';
+   if($('filter').value==='all'){
+     const work=el('a','View service records',empty);
+     work.href='/staff?customer='+encodeURIComponent(state.customer);
+   }
+ }
+}
+async function selectVehicle(reset=true){
+ if(reset)clearDoc();$('new').disabled=!state.vehicle;
+ state.choices=state.vehicle?await call('vehicles/'+state.vehicle+'/choices'):{visits:[],invoices:[]};
+ await fileHistory();$('start').textContent=state.vehicle?'Start an estimate or choose a document in the history.':'Choose a vehicle to start an estimate, or open an entry in the client file.';
+}
+async function selectCustomer(vehicle=''){
+ clearDoc();state.vehicle='';$('vehicle').replaceChildren();option($('vehicle'),'','All vehicles');$('vehicle').disabled=!state.customer;
+ if(state.customer){
+   const d=await call('customers/'+state.customer+'/vehicles');
+   for(const v of d.vehicles)option($('vehicle'),v.id,v.label);
+   if(vehicle){
+     if(!d.vehicles.some(v=>v.id===vehicle))throw Error('Vehicle not found in this client file.');
+     state.vehicle=vehicle;$('vehicle').value=vehicle;
+   }
+ }
+ await selectVehicle();
+}
+function fillKinds(){
+ const s=chronology(),k=$('kind');k.replaceChildren();option(k,'','Choose an action');
+ if(s.archived){option(k,'reopen','Reopen transaction');return;}
+ if(s.response?.data.decision!=='authorized')option(k,'authorization','Record customer decision');
+ if(s.response?.data.decision==='authorized'&&!s.work)option(k,'work_order','Open work order');
+ if(s.work&&s.response)option(k,'supplement','File supplemental estimate');
+ option(k,'evidence','Attach supporting evidence');if(state.choices.invoices.length)option(k,'invoice','File issued invoice copy');option(k,'archive','Archive transaction');
+}
+async function openTransaction(id,selected){
+ clearEntry();rememberSignIn({vehicle:state.vehicle,transaction:id});
+ const d=await call('transactions/'+id);
+ if(d.documents[0]?.vehicle_id!==state.vehicle)throw Error('Transaction not found in this vehicle file.');
+ state.docs=d.documents;state.selected=selected||state.docs.at(-1).id;
+ $('tools').hidden=false;$('start').hidden=true;$('title').textContent=state.docs[0].data.scope;$('record-ref').textContent='Repair file '+id+ (chronology().archived?' · archived':'');
+ const sel=$('document');sel.replaceChildren();for(const doc of state.docs)option(sel,doc.id,doc.sequence+' · '+names[doc.kind]);sel.value=state.selected;fillKinds();preview('selected');
+}
+function paperLine(parent,heading,value){if(value!==''&&value!==null&&value!==undefined){const p=el('p',undefined,parent);el('strong',heading+' ',p);p.append(document.createTextNode(String(value)));}}
+function pageDoc(parent,doc,printAll){
+ const a=el('article',undefined,parent),x=doc.data;
+ el('h3',doc.sequence+' · '+names[doc.kind],a);el('small',date(doc.created_at)+' · '+doc.id,a);
+ if(['estimate','supplement'].includes(doc.kind)){
+   el('p',x.scope,a);const table=el('table',undefined,a),head=el('tr',undefined,el('thead',undefined,table));for(const h of ['Charge','Description','Amount'])el('th',h,head);
+   const tb=el('tbody',undefined,table);for(const line of x.lines){const row=el('tr',undefined,tb);el('td',line.kind, row);el('td',line.description+(line.condition?' · '+line.condition:''),row);el('td',currency(line.amount_cents),row);}
+   if(doc.kind==='supplement'){paperLine(a,'Previously authorized',currency(x.previous_total_cents));paperLine(a,'Change in estimated charges',currency(x.subtotal_cents));}
+   paperLine(a,doc.kind==='estimate'?'Estimated total before sales tax':'Revised total before sales tax',currency(x.total_cents));paperLine(a,'EPA identification number',x.epa_id);
+   const decision=state.docs.filter(d=>d.kind==='authorization'&&d.data.target_id===doc.id).at(-1);
+   paperLine(a,'Customer decision',decision?decision.data.decision+' · '+date(decision.data.occurred_at):'Awaiting authorization');
+   if(!decision)el('p','Customer signature ________________________   Date ______________',a).className='signature';
+ }else if(doc.kind==='authorization'){
+   paperLine(a,'Decision',x.decision==='authorized'?'Authorized':'Declined');paperLine(a,'Applies to',x.target_id);paperLine(a,'Amount presented',currency(x.price_cents));paperLine(a,'Customer or authorized person',x.person);paperLine(a,'Method',x.method);paperLine(a,'Decision received',date(x.occurred_at));paperLine(a,'Contact used',x.contact);paperLine(a,'Customer statement',x.statement);if(x.return_parts)paperLine(a,'Request','Customer asked for replaced parts.');
+ }else if(doc.kind==='work_order'){
+   paperLine(a,'Customer request',x.requested_work);paperLine(a,'Odometer',x.odometer.toLocaleString()+' '+x.unit);paperLine(a,'Authorized estimate',x.target_id);paperLine(a,'Authorization record',x.authorization_id);
+ }else if(doc.kind==='evidence'){paperLine(a,'Document',x.description);paperLine(a,'Applies to',x.target_id);}
+ else if(doc.kind==='invoice'){paperLine(a,'Invoice reference',x.invoice_id);paperLine(a,'Invoice date',x.invoice_date);paperLine(a,'Issued total',currency(x.total_cents));const link=el('a','Open issued invoice copy',a);link.href=linkInvoice(x.invoice_id,doc.vehicle_id);}
+ // Retained-original locations and operator filing reasons stay on the staff screen.
+ if(!printAll&&x.reference){const n=el('div',undefined,a);n.className='media-note';paperLine(n,'Original retained at',x.reference);}
+ if(!printAll&&x.reason){const n=el('p','Filing note · '+x.reason,a);n.className='media-note';}
+ if(!printAll&&x.evidence){const link=el('a','Download original · '+x.evidence.name,a);link.className='original';link.href=base+'evidence/'+doc.id;}
+}
+function preview(mode){
+ const root=state.docs[0];if(!root)return;const p=$('preview');p.replaceChildren();p.hidden=false;
+ const chosen=state.docs.find(d=>d.id===state.selected)||root,issuer=root.data.dealer;
+ el('h2',issuer?.registered_name||'Arturo’s Performance Garage',p);if(issuer){el('p',issuer.address,p);paperLine(p,'ARD registration',issuer.ard_number);}
+ paperLine(p,'Customer',root.data.customer_name);paperLine(p,'Vehicle',root.data.vehicle_label);paperLine(p,'Transaction',root.id);if(root.data.service_record)paperLine(p,'Service visit',root.data.service_record.service_date+' · '+root.data.service_record.title);
+ let docs=mode==='all'?state.docs:[chosen];
+ if(mode==='selected'&&chosen.kind==='work_order')docs=state.docs.filter(d=>['estimate','authorization','work_order','supplement'].includes(d.kind));
+ if(mode==='selected'&&chosen.kind==='authorization')docs=state.docs.filter(d=>d.id===chosen.data.target_id||d.id===chosen.id);
+ docs.forEach(d=>pageDoc(p,d,mode==='all'));
+}
+function field(parent,title,id,config={}){
+ const label=el('label',title,parent),c=el(config.options?'select':config.area?'textarea':'input',undefined,label);c.id=id;
+ if(config.options)for(const [v,l] of config.options)option(c,v,l);
+ else if(!config.area)c.type=config.type||'text';
+ if(config.max)c.maxLength=config.max;if(config.required)c.required=true;if(config.value!==undefined)c.value=config.value;
+ return c;
+}
+function addCharge(){
+ const dad=$('charge-list'),row=el('fieldset',undefined,dad);row.className='line';el('legend','Item',row);
+ const type=field(row,'Type','',{options:[['parts','Part'],['labor','Labor'],['disposal','Hazardous waste disposal']]});
+ const description=field(row,'Description','',{required:true,max:500});
+ const sub=el('div',undefined,row);sub.className='moneyrow';
+ const condition=field(sub,'Part condition','',{options:['new','used','rebuilt','reconditioned'].map(s=>[s,s])});
+ const amount=field(sub,'Amount (USD)','',{required:true});amount.inputMode='decimal';amount.placeholder='0.00';
+ const remove=el('button','Remove item',row);remove.type='button';remove.className='alt';remove.onclick=()=>{row.remove();state.dirty=true;};
+ type.onchange=()=>{condition.parentElement.hidden=type.value!=='parts';};row.read=()=>({kind:type.value,description:description.value,condition:condition.value,amount:amount.value});
+}
+function addOriginal(parent){
+ const c=field(parent,'Optional original PDF, PNG or JPEG (up to 4 MB)','upload',{type:'file'});c.accept='application/pdf,image/png,image/jpeg';
+}
+function edit(kind){
+ clearEntry();if(!kind)return;state.mode=kind;state.key=crypto.randomUUID();$('entry').hidden=false;$('form-title').textContent=kind==='estimate'?'New estimate':names[kind];const p=$('fields'),s=chronology();$('kind').value=kind;
+ if(['estimate','supplement'].includes(kind)){
+   if(kind==='estimate')field(p,'Related service visit','visit',{options:[['','No visit selected'],...state.choices.visits.map(v=>[v.id,v.service_date+' · '+v.title])]});
+   field(p,kind==='estimate'?'Specific repair or diagnosis to estimate':'Additional work and reason for the change','scope',{required:true,max:3000,area:true});
+   const rows=el('div',undefined,p);rows.id='charge-list';addCharge();const add=el('button','Add item',p);add.type='button';add.className='alt';add.onclick=()=>{addCharge();state.dirty=true;};
+   field(p,'EPA ID if charging a hazardous waste disposal fee','epa',{max:80});addOriginal(p);
+ }else if(kind==='authorization'){
+   el('p','For '+names[s.proposal.kind].toLowerCase()+' '+s.proposal.sequence+' · '+currency(s.proposal.data.total_cents),p);
+   field(p,'Customer decision','decision',{options:[['','Choose actual decision'],['authorized','Authorized'],['declined','Declined']],required:true});
+   field(p,'How the customer responded','method',{options:[['','Choose method'],['written','Signed written original'],['oral','Oral conversation'],['electronic','Electronic communication']],required:true});
+   field(p,'Name of the person who made the decision','person',{max:160,required:true});field(p,'When the decision was received (your device’s local time)','when',{type:'datetime-local',required:true});
+   field(p,'Telephone number or email contacted, if any','contact',{max:254});field(p,'Specific customer statement','statement',{max:2000,area:true});
+   field(p,'Retained signed original or electronic record reference','reference',{max:500});addOriginal(p);const ret=field(p,'Customer requested the replaced parts','returns',{type:'checkbox'});ret.parentElement.className='check';
+ }else if(kind==='work_order'){
+   field(p,'Repairs requested by the customer','requested',{max:3000,required:true,area:true,value:state.docs[0].data.scope});
+   const miles=field(p,'Odometer at intake','odometer',{type:'number',required:true});miles.min='0';miles.max='9999999';miles.step='1';
+   field(p,'Odometer unit','unit',{options:[['mi','Miles'],['km','Kilometres']]});
+ }else if(kind==='evidence'){
+   field(p,'Related document','target',{options:state.docs.map(d=>[d.id,d.sequence+' · '+names[d.kind]])});field(p,'Description of the original','description',{required:true,max:1000});field(p,'Original location or reference','reference',{max:500});addOriginal(p);
+ }else if(kind==='invoice'){
+   field(p,'Issued invoice','invoice',{options:[['','Choose an issued copy'],...state.choices.invoices.map(i=>[i.id,i.invoice_date+' · '+i.id+(i.service_label?' · '+i.service_label:'')])],required:true});
+ }else field(p,'Filing note (optional)','reason',{max:400});
+ $('entry').scrollIntoView({block:'nearest'});$('fields').querySelector('input,select,textarea')?.focus();
+}
+async function upload(){
+ const f=$('upload')?.files[0];if(!f)return null;if(f.size>4*1024*1024)throw Error('Choose an original up to 4 MB.');
+ const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(Error('The original could not be read.'));r.readAsDataURL(f);});
+ return {type:f.type,name:f.name,data};
+}
+async function save(){
+ const kind=state.mode;
+ const payload={request_id:state.key,kind,revision:state.docs.length};
+ const value=id=>$(id)?.value||'';
+ if(['estimate','supplement'].includes(kind))Object.assign(payload,{scope:value('scope'),lines:[...$('charge-list').children].map(r=>r.read()),epa_id:value('epa'),service_record_id:value('visit')});
+ if(kind==='authorization')Object.assign(payload,{target_id:chronology().proposal.id,decision:value('decision'),method:value('method'),person:value('person'),occurred_at:new Date(value('when')).toISOString(),contact:value('contact'),statement:value('statement'),reference:value('reference'),return_parts:$('returns').checked});
+ if(kind==='work_order')Object.assign(payload,{requested_work:value('requested'),odometer:Number(value('odometer')),unit:value('unit')});
+ if(kind==='evidence')Object.assign(payload,{target_id:value('target'),description:value('description'),reference:value('reference')});
+ if(kind==='invoice')payload.invoice_id=value('invoice');if(['archive','reopen'].includes(kind))payload.reason=value('reason');
+ const original=await upload();if(original)payload.evidence=original;
+ const path=kind==='estimate'?'vehicles/'+state.vehicle+'/estimates':'transactions/'+state.docs[0].id+'/documents';
+ const result=await call(path,'POST',payload);clearEntry();await selectVehicle(false);await openTransaction(result.transaction_id,result.id);say('Filed '+names[kind].toLowerCase()+'.');
+}
+$('customer').onchange=()=>{if(!discard()){$('customer').value=state.customer;return;}state.customer=$('customer').value;rememberSignIn({customer:state.customer});return act(selectCustomer);};
+$('vehicle').onchange=()=>{if(!discard()){$('vehicle').value=state.vehicle;return;}state.vehicle=$('vehicle').value;rememberSignIn(state);return act(selectVehicle);};
+$('filter').onchange=()=>act(()=>fileHistory());$('more').onclick=()=>act(()=>fileHistory(true));
+$('new').onclick=()=>{if(discard()){clearDoc();rememberSignIn(state);$('start').hidden=true;edit('estimate');}};
+$('document').onchange=()=>{if(!discard()){$('document').value=state.selected;return;}clearEntry();state.selected=$('document').value;preview('selected');};
+$('kind').onchange=()=>{const kind=$('kind').value;if(discard())edit(kind);else $('kind').value=state.mode;};
+$('cancel').onclick=()=>{if(discard()){clearEntry();if(!state.docs.length)$('start').hidden=false;}};
+$('entry').oninput=()=>{state.dirty=true;};$('entry').onsubmit=e=>{e.preventDefault();if($('entry').reportValidity())return act(save);};
+$('print').onclick=()=>{preview('selected');window.print();};$('print-file').onclick=()=>{preview('all');window.print();preview('selected');};
+window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
+act(async()=>{
+ const list=await call('customers');for(const c of list.customers)option($('customer'),c.id,c.display_name+(c.vehicle_labels?' · '+c.vehicle_labels:''));
+ $('app').hidden=false;say(list.customers.length?'Choose a client to view the filing history.':'No clients are assigned to this account.');
+ if(!validLink)throw Error('This repair-file link is invalid. Choose a client to continue.');
+ if(linked.customer){
+   if(!list.customers.some(c=>c.id===linked.customer))throw Error('Client file not found. Choose an available client.');
+   state.customer=linked.customer;$('customer').value=state.customer;
+   await selectCustomer();
+ }else if(linked.vehicle){
+   const file=await call('vehicles/'+encodeURIComponent(linked.vehicle));
+   state.customer=file.vehicle.customer_id;$('customer').value=state.customer;
+   await selectCustomer(linked.vehicle);
+   if(linked.transaction)await openTransaction(linked.transaction);
+ }
+});
+</script></body></html>

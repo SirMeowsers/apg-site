@@ -1,0 +1,315 @@
+/* APG finishing layer: retain the charcoal/orange instrument-panel identity. */
+:root{color-scheme:dark;--ui-border:rgb(236 230 220 / .14);--ui-border-strong:rgb(236 230 220 / .4);--ui-surface:#1b1a18;--ui-raised:#23211e;--ui-hover:#2a2723;--ui-radius:10px;--ui-control-radius:4px;--ui-accent:#ff6a1a}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;margin:0}
+:where(button,input,select,textarea){font:inherit}
+:where(button,a,input,select,textarea,summary){touch-action:manipulation}
+:where(button,.button,.pill,.primary,.secondary,.arrow){min-height:44px}
+:where(button,.button,.pill,.primary,.secondary,.arrow,input,select,textarea){border-radius:var(--ui-control-radius)}
+:where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--ui-accent);outline-offset:4px}
+:where(input,select,textarea){min-width:0;max-width:100%;font-size:16px}
+:where(input,textarea)::placeholder{color:#99938a;opacity:1}
+:where(button,.button,.pill,.primary,.secondary,.arrow){transition:background-color .15s,border-color .15s}
+/* One icon weight; the APG logo, blueprints and instrument dial are untouched. */
+.ui-icon{display:inline-block;position:relative;width:16px;height:16px;flex:0 0 16px;vertical-align:-3px;color:inherit}
+.ui-icon:before,.ui-icon:after{content:"";position:absolute;box-sizing:border-box}
+.ui-icon-arrow:before{width:12px;height:1.5px;background:currentColor;left:2px;top:7.25px}
+.ui-icon-arrow:after{width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;right:2px;top:4.5px;transform:rotate(45deg)}
+.ui-icon-ne{transform:rotate(-45deg)}.ui-icon-left{transform:rotate(180deg)}
+.ui-icon-plus:before,.ui-icon-plus:after{background:currentColor;left:2px;top:7.25px;width:12px;height:1.5px}.ui-icon-plus:after{transform:rotate(90deg)}
+.apg-public{--line:var(--ui-border)}
+/* Reserve structure for navigation, controls and real records, not decoration. */
+.apg-public .hero{background-image:none}
+.apg-public .hero h1{letter-spacing:-.018em;max-width:1100px}
+.apg-public .heading h2,.apg-public .contact h2,.apg-public .location h2{letter-spacing:-.015em}
+.apg-public .eyebrow,.apg-public footer{font-family:Arial,Helvetica,sans-serif;text-transform:none;letter-spacing:.015em;font-size:12px}
+.apg-public .contact{border-block:0}
+.apg-public .bulletin-empty{border:0;padding:12px 0;margin:12px 0 32px}
+.apg-public .navlinks{align-items:center}
+.apg-public .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-color:var(--ui-border-strong);border-radius:var(--ui-control-radius);background:rgb(236 230 220 / .025)}
+.apg-public .pill:hover{background:var(--ui-raised);border-color:rgb(255 106 26 / .6)}
+.apg-public .button{border-radius:var(--ui-control-radius)}
+.apg-public .contact{background:var(--ui-surface)}
+.apg-public .field input:not([type=radio]),.apg-public .field select,.apg-public .field textarea{border-color:var(--ui-border-strong)}
+.apg-public .inquiry-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 22px}
+.apg-public .inquiry-option{display:flex;align-items:center;gap:10px;padding:14px;border:1px solid var(--ui-border);border-radius:var(--ui-control-radius);background:var(--ui-raised);cursor:pointer;line-height:1.4;min-height:52px}
+.apg-public .inquiry-option:hover{background:var(--ui-hover)}
+.apg-public .inquiry-option:has(input:checked){border-color:rgb(255 106 26 / .65);background:rgb(255 106 26 / .075)}
+.apg-public .inquiry-option input[type=radio]{width:16px;height:16px;flex:0 0 16px;margin:0;padding:0;accent-color:var(--ui-accent)}
+.apg-public .draft-output{background:var(--ui-raised);border-color:var(--ui-border);border-radius:var(--ui-radius);padding:22px}
+.apg-public .draft-output .button{border-radius:max(var(--ui-control-radius),calc(var(--ui-radius) - 22px))}
+.apg-public .draft-output pre{overflow-wrap:anywhere}
+.apg-public .services{border:0;gap:8px 40px}
+.apg-public .services li{padding:0;border:0}
+.apg-public .services li:before{content:none}
+.apg-public .bulletin-empty article{border-color:var(--ui-border)!important}
+.apg-public .bulletin-empty img{border-radius:var(--ui-control-radius)}
+.apg-public .directions-address{line-height:1.5;padding:10px 0}
+.apg-garage{--line:var(--ui-border);--panel:var(--ui-surface)}
+.apg-garage .primary,.apg-garage .secondary,.apg-garage .arrow{border-radius:var(--ui-control-radius)}
+.apg-garage .primary .ui-icon{margin-right:4px}
+.apg-garage .secondary,.apg-garage .arrow{background:var(--ui-raised);border-color:var(--ui-border-strong)}
+.apg-garage .arrow{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:10px}
+.apg-garage .vehicle-card,.apg-garage .empty-garage,.apg-garage .form-panel,.apg-garage .signed-out,.apg-garage .history-empty{border-radius:var(--ui-radius)}
+.apg-garage .empty-garage,.apg-garage .signed-out,.apg-garage .history-empty{background:transparent;border:0;border-radius:0}
+.apg-garage .history-empty{padding:12px 0}
+.apg-garage .signed-out{padding:24px 0}
+.apg-garage .vehicle-card{background:var(--ui-surface)}
+.apg-garage .vehicle-card[aria-pressed=true]{border-color:rgb(255 106 26 / .55)}
+.apg-garage .vehicle-card:hover{border-color:var(--ui-accent)}
+.apg-garage .vehicle-rail{scroll-padding-inline:3px;padding:3px 3px 10px;margin-inline:-3px}
+.apg-garage .vehicle-rail.single{padding:0;margin-inline:0}
+.apg-garage .vehicle-card:focus-visible{outline-offset:2px}
+.apg-garage .card-footer{border-top:0;margin-top:16px;padding-top:0}
+.apg-garage .toolbar h2{text-transform:none;letter-spacing:0;font-size:14px}
+.apg-garage .form-panel input,.apg-garage .form-panel select{background:var(--ui-raised);border-color:var(--ui-border-strong);border-radius:max(var(--ui-control-radius),calc(var(--ui-radius) - 24px))}
+.apg-garage input,.apg-garage select{border-color:var(--ui-border-strong);border-radius:var(--ui-control-radius);font-size:16px}
+.apg-garage summary{min-height:44px;align-content:center}
+.apg-garage .close-form{min-height:44px;padding-inline:12px}
+.apg-garage .back-link{display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.apg-admin fieldset,.apg-admin .customer-panel{min-width:0;border-color:var(--ui-border);background:var(--ui-surface);border-radius:var(--ui-radius)}
+.apg-admin input:not([type=checkbox]):not([type=range]),.apg-admin select,.apg-admin textarea{background:var(--ui-raised);border-color:var(--ui-border-strong);border-radius:max(var(--ui-control-radius),calc(var(--ui-radius) - 18px));font-size:16px}
+.apg-admin button{border-radius:var(--ui-control-radius);font-size:14px}
+.apg-admin #records button,.apg-admin #jobs button,.apg-admin button.secondary{background:var(--ui-raised);border-color:var(--ui-border-strong)}
+.apg-admin #records button:hover,.apg-admin #jobs button:hover,.apg-admin button.secondary:hover{background:var(--ui-hover)}
+.apg-admin #photos img{border-radius:var(--ui-control-radius)}
+.apg-admin textarea{resize:vertical}
+.apg-admin :where(p,legend,button){overflow-wrap:anywhere}
+@media(max-width:680px){.apg-public .hero-bottom>div:first-child{min-width:0}.apg-public .work-showcase h2{font-size:clamp(34px,9vw,48px)!important}.apg-public footer{flex-wrap:wrap}.apg-public .contact-grid{gap:36px}.apg-public .contact-grid>*{min-width:0}body>main{padding-bottom:max(32px,env(safe-area-inset-bottom))}}
+@media(max-width:520px){.apg-public nav{gap:14px}.apg-public .wordmark svg{width:90px!important}.apg-public .navlinks{gap:12px}.apg-public .garage-nav{font-size:18px!important}.apg-public .navlinks .pill{padding:10px 12px;font-size:11px;line-height:1.4;max-width:142px}.apg-garage .heading-row{flex-wrap:wrap}.apg-garage .card-footer{flex-wrap:wrap;gap:8px}.apg-admin main{padding-inline:16px}}
+@media(max-width:380px){.apg-public nav{flex-wrap:wrap}.apg-public .navlinks{width:100%;justify-content:space-between}.apg-public .navlinks .pill{max-width:none}.apg-public .inquiry-options{grid-template-columns:minmax(0,1fr)}.apg-garage .topbar{gap:8px}.apg-garage .form-title{flex-wrap:wrap;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}:where(button,.button,.pill,.primary,.secondary,.arrow){transition:none}}
+
+.apg-public #recent-work[hidden],.apg-public .availability-contact [hidden],.apg-public #work-message[hidden]{display:none}
+.apg-public .navlinks{flex-wrap:wrap;justify-content:flex-end}
+.apg-public .navlinks [aria-current="page"]{color:var(--acid)}
+.apg-public .work-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1.25rem;flex-wrap:wrap;margin-bottom:2rem}
+.apg-public .work-heading h1,.apg-public .work-heading h2{margin:0;font:400 clamp(2.65rem,5.6vw,5.5rem)/1 Georgia,serif;letter-spacing:-.045em}
+.apg-public .work-heading a,.apg-public .repair-inquire,.apg-public .availability-contact a{display:inline-block;color:var(--acid);text-decoration:underline;text-underline-offset:.2em}
+.apg-public .repair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2rem}
+.apg-public .repair-card{min-width:0;max-width:39rem;border-top:1px solid var(--line);scroll-margin-block-start:1.25rem}
+.apg-public .repair-copy{padding-block:1.25rem 1.5rem}
+.apg-public .repair-title{margin:.45rem 0 1rem;font:400 clamp(1.5rem,2.4vw,2rem)/1.12 Georgia,serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.apg-public .repair-title a:hover{color:var(--acid)}
+.apg-public .repair-card .repair-vehicle{margin:0;color:var(--muted);font:500 .8rem/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.apg-public .repair-photo{display:block;overflow:hidden;background:#201e1c}
+.apg-public .repair-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.apg-public .repair-details{margin:1.1rem 0}
+.apg-public .repair-details dt{margin-top:1rem;color:var(--muted);font-size:.78rem;font-weight:600}
+.apg-public .repair-details dd,.apg-public .repair-excerpt{margin:.33rem 0 0;line-height:1.55;overflow-wrap:anywhere;white-space:pre-wrap}
+.apg-public .repair-excerpt{margin-bottom:.5rem}
+.apg-public .repair-inquire{margin-top:.7rem;padding-block:.6rem;font-size:.88rem;font-weight:600}
+.apg-public .repair-more{margin-top:.7rem}
+.apg-public .repair-more summary{padding:.6rem 0;font-size:.85rem;display:list-item;list-style:disclosure-closed}
+.apg-public .repair-more[open] summary{list-style:disclosure-open}
+.apg-public .repair-photo-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-bottom:.7rem}
+.apg-public #work-message{color:var(--muted);padding:1rem 0}
+.apg-public .work-question{margin:2rem 0 0}
+.apg-public .availability-contact{max-width:19rem;margin:0 auto;text-align:center;font:400 .86rem/1.5 Arial,sans-serif}
+.apg-public .availability-contact time{display:block;color:var(--muted);font-size:.78rem}
+.apg-public .availability-contact a{padding:.6rem 0;font-weight:600}
+.apg-public .availability-contact dl{margin:.5rem auto}
+.apg-public .availability-contact dt{font-weight:600}
+.apg-public .availability-contact dd{margin:0 0 .35rem;white-space:pre-line;overflow-wrap:anywhere;color:var(--muted)}
+@media(max-width:580px){.apg-public nav{flex-wrap:wrap;gap:.75rem}.apg-public .navlinks{max-width:100%;align-items:center;justify-content:flex-start}.apg-public .navlinks>a{white-space:nowrap}.apg-public .navlinks .pill{max-width:none}.apg-public .work-heading{gap:.65rem}}
+
+body.apg-public nav .navlinks{align-items:center;gap:clamp(12px,2.8vw,32px)}
+body.apg-public nav .garage-nav{white-space:nowrap;font-size:clamp(14px,1.35vw,19px);font-weight:600}
+@media(max-width:640px){body.apg-public nav{flex-wrap:wrap;gap:10px}body.apg-public nav .navlinks{display:flex;flex-wrap:wrap;gap:8px 16px}body.apg-public nav .navlinks .pill{font-size:12px;padding:9px 12px}body.apg-public nav .wordmark svg{max-width:78px}}
+
+/* November reference sweep: readable actions and stable, intrinsic layout. */
+html{scrollbar-gutter:stable}
+.apg-garage,.apg-admin{font-size:16px}
+.apg-public .field,.apg-public .status,.apg-public .navlinks .pill{font-size:14px}
+.apg-public .repair-details dt,.apg-public .repair-vehicle,.apg-public .repair-more summary{font-size:14px}
+.apg-garage :where(label,.status,.topbar,.owner-nav,.car-specs,.form-note,.vehicle-facts,.history-vehicle,.optional-details summary,.text-link){font-size:14px}
+.apg-garage .garage-entry-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.apg-garage .garage-entry-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center;text-decoration:none;line-height:1.4}
+.apg-garage .garage-entry-actions a:hover{text-decoration:underline;text-underline-offset:.2em}
+.apg-public .hero h1,.apg-public .work-heading h1,.apg-garage h1{ text-wrap:balance }
+.apg-public .intro,.apg-garage .signed-out p{ text-wrap:pretty }
+.apg-public #work-message{min-height:4.5rem}
+@media(max-width:520px){.apg-garage .garage-entry-actions{align-items:stretch;flex-direction:column}.apg-garage .garage-entry-actions a{width:100%}.apg-public .navlinks .pill{font-size:14px}.apg-public .field,.apg-public .status{font-size:14px}}
+.apg-admin .live-totals,.apg-admin #printout,.apg-admin input[type=number],.apg-garage .position{font-variant-numeric:tabular-nums}
+:where(button,.button,.primary,.secondary):active:not(:disabled){filter:brightness(.92)}
+
+/* Ivory paper for service information and published repair stories. */
+.apg-public {
+  --reading-paper: #f5efe4;
+  --reading-ink: #292824;
+  --reading-muted: #57554e;
+  --gutter: max(5%, calc((100% - 1260px) / 2));
+  --ui-focus: #a8dcff;
+  background: #202326;
+}
+.apg-public > .wrap { max-width: none; padding-inline: 0; }
+.apg-public > .wrap:has(.work-showcase) { min-height: 100svh; display: flex; flex-direction: column; }
+.apg-public > .wrap:has(.work-showcase) > main { display: grid; flex: 1; }
+.apg-public footer span:last-child { color: inherit; }
+.apg-public footer a { text-decoration: underline; text-underline-offset: .2em; }
+.apg-public > .wrap > :is(nav, footer),
+.apg-public > .wrap > main > section { padding-inline: var(--gutter); }
+.apg-public > .wrap > nav,
+.apg-public > .wrap > footer { background: #202326; }
+.apg-public .hero { background-color: #161819; }
+.apg-public .hero h1 span { color: inherit; }
+.apg-public .contact { background: #262829; }
+.apg-public :is(#garage, #recent-work, #apg-work) {
+  color-scheme: light;
+  --muted: var(--reading-muted);
+  --acid: #843b13;
+  --line: #b9b2a5;
+  --ui-focus: #28577d;
+  background: var(--reading-paper);
+  color: var(--reading-ink);
+}
+.apg-public #recent-work { border-top: 1px solid var(--line); }
+.apg-public #garage .heading p { font-size: 1rem; }
+.apg-public .heading h2, .apg-public .contact h2, .apg-public .repair-title { text-wrap: balance; }
+.apg-public .work-question .pill { border-color: #716d62; color: var(--reading-ink); }
+.apg-public .work-question .pill:hover { background: #e6decf; }
+.apg-public .navlinks [aria-current=page] { text-decoration: underline; text-underline-offset: .32em; }
+.apg-public .navlinks a, .apg-public .wordmark, .apg-public .directions-address,
+.apg-public .work-heading a, .apg-public .repair-inquire {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.apg-public .button, .apg-public .navlinks a { line-height: 1.35; }
+.apg-public .navlinks a { font-size: max(.875rem, 1em); }
+.apg-public .repair-more summary { min-height: 44px; }
+
+/* A lighter panel identifies the active parts of the private Garage. */
+.apg-garage {
+  --bg: #151719;
+  --ui-surface: #222527;
+  --ui-raised: #303437;
+  --muted: #c1c0b8;
+  --ui-focus: #a8dcff;
+}
+.apg-garage .topbar, .apg-garage .owner-nav {
+  background: #1d2022;
+  padding-inline: clamp(.75rem, 2vw, 1.5rem);
+}
+.apg-garage .topbar { padding-block: .4rem; }
+.apg-garage .owner-nav { margin-top: 0; border-top: 1px solid var(--line); }
+.apg-garage .session-links { flex-wrap: wrap; gap: .35rem 1rem; }
+.apg-garage .topbar a:not([hidden]), .apg-garage .owner-nav a:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.apg-garage .history-panel, .apg-garage .signed-out {
+  background: var(--ui-surface);
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.apg-garage .service-record { border-color: #666b69; }
+.apg-garage .service-record::before { background: #b5bab7; }
+.apg-garage .footer-note, .apg-garage input::placeholder { color: var(--muted); }
+
+.apg-admin #staff { --ui-surface: #222527; --ui-raised: #303437; --ui-focus: #a8dcff; }
+.apg-admin #staff .present-panel { background: var(--ui-surface); }
+.apg-admin #staff :is(#clear, #addVehicle) {
+  background: var(--ui-raised);
+  border: 1px solid var(--ui-border-strong);
+  color: #eee8dd;
+}
+.apg-admin #staff :is(.wm-view-button, .wm-tool, .wm-chip, .wm-text-button, .wm-system select),
+.apg-garage .wm :is(button.wm-view-button, .wm-picker select) { min-height: 44px; }
+.apg-public :is(a, button, input, select, textarea, summary):focus-visible,
+.apg-garage :is(a, button, input, select, summary):focus-visible,
+.apg-admin #staff :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+.apg-garage button:disabled, .apg-admin #staff button:disabled,
+.apg-public #inquiry button:disabled {
+  opacity: 1;
+  background: #34383a;
+  color: #c0c1bb;
+  border-color: #777b7a;
+  cursor: default;
+}
+
+[data-photo-gallery]>img{display:block;max-width:100%;height:auto}
+/* Manual job galleries: no timed movement, image proportions retained. */
+.repair-slideshow{min-width:0;background:#161615;color:#f2eee5;align-self:start}
+.repair-slide-frame{touch-action:pan-y;overflow:hidden}
+.repair-slide-frame .repair-photo{display:block;width:100%;aspect-ratio:4/3}
+.repair-slide-frame .repair-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.repair-slide-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;font:12px/1.3 Arial,sans-serif}
+.repair-slide-controls button{min-height:44px;padding:8px 10px;border:1px solid #777;background:#252421;color:#f2eee5;cursor:pointer;font:inherit}
+.repair-slideshow:focus-visible,.repair-slide-controls button:focus-visible{outline:3px solid #ff6a1a;outline-offset:3px}
+#photos .photo-editor-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #555;padding:10px 0}
+#photos .photo-editor-row button{min-height:44px}
+
+/* APG / editorial rebrand draft. Adapted from ECHENEIS 2ca1710.
+   Screen-only: leave invoices, claim slips and other printed documents intact.
+   Logo artwork, orange identity, statuses and all workflow markup are unchanged. */
+@media screen {
+ :root:has(body.apg-public){color-scheme:light}
+ :root{--apg-paper:#f3f1ea;--apg-surface:#e9e7df;--apg-ink:#141713;--apg-charcoal:#141713;--apg-muted:#586057;--apg-line:rgb(20 23 19 / .18);--apg-control:rgb(20 23 19 / .52);--apg-dark-line:rgb(243 241 234 / .2)}
+ body:is(.apg-public,.apg-garage,.apg-admin){font-family:Arial,Helvetica,sans-serif;--ui-radius:4px;--ui-control-radius:3px;--ui-surface:#20241f;--ui-raised:#282d26;--ui-hover:#30362e;background:var(--apg-charcoal)}
+ :is(.apg-public,.apg-garage,.apg-admin) :is(h1,h2,h3){font-family:Arial,Helvetica,sans-serif;font-weight:600;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+ :is(.apg-garage,.apg-admin) h1{font-size:clamp(36px,5.5vw,68px)}
+ :is(.apg-public,.apg-garage,.apg-admin) :is(button,.button,.primary,.secondary,.pill,.btn){box-shadow:none;letter-spacing:.015em}
+ :is(.apg-public,.apg-garage,.apg-admin) :is(input,select,textarea){font-size:16px;line-height:1.5}
+ :is(.apg-garage,.apg-admin) :is(.eyebrow,.intro,.muted,.hint,.note){line-height:1.6}
+ .apg-public{color-scheme:light;background:var(--apg-paper)!important;color:var(--apg-ink);--line:var(--apg-line);--muted:var(--apg-muted);--ui-border:var(--apg-line);--ui-border-strong:var(--apg-control)}
+ .apg-public nav{min-height:96px;padding-block:20px;gap:20px;border-color:var(--apg-line)}
+ .apg-public .navlinks{gap:clamp(12px,2.2vw,30px);font-weight:600}
+ .apg-public .pill{background:transparent;color:var(--apg-ink);border-color:var(--apg-control)}
+ .apg-public .pill:hover{background:var(--apg-surface)}
+ .apg-public > .wrap > nav,.apg-public > .wrap > footer{background:var(--apg-paper)}
+ .apg-public :is(#garage,#recent-work,#apg-work){--reading-paper:var(--apg-surface);--reading-ink:var(--apg-ink);--reading-muted:var(--apg-muted)}
+ .apg-public .hero{background-color:var(--apg-paper);padding-block:clamp(42px,6vw,84px);overflow:visible}
+ .apg-public .hero h1{font-size:clamp(42px,7.3vw,106px);font-weight:600;line-height:1.02;letter-spacing:-.05em;max-width:16ch}
+ .apg-public .hero h1 span{color:#b34309}
+ .apg-public .hero .intro{color:var(--apg-muted);font-size:clamp(16px,1.5vw,19px);line-height:1.65;max-width:48ch}
+ .apg-public .eyebrow{color:var(--apg-muted);font:600 12px/1.5 Arial,sans-serif;letter-spacing:.1em}
+ .apg-public .section{padding-block:clamp(44px,6vw,84px)}
+ .apg-public .heading h2,.apg-public .location h2{font-size:clamp(32px,4.5vw,60px)}
+ .apg-public .heading p{font-size:16px;line-height:1.65}
+ .apg-public .services{gap:0 36px}
+ .apg-public .services li{border-bottom:1px solid var(--apg-line);font-size:20px}
+ .apg-public .button{min-height:52px;border:1px solid var(--ui-accent);font-size:14px;line-height:1.4}
+ .apg-public .busy-meter{background:var(--apg-charcoal);color:var(--apg-paper);padding:18px;border-radius:4px}
+ .apg-public .contact{color-scheme:dark;background:var(--apg-charcoal);color:var(--apg-paper);--muted:#c3c8bb;--ui-border:var(--apg-dark-line);--ui-border-strong:rgb(243 241 234 / .5)}
+ .apg-public .contact h2{font-size:clamp(36px,5vw,68px);font-weight:600;letter-spacing:-.04em}
+ .apg-public .contact .eyebrow{color:#ff9b67}
+ .apg-public .contact :is(.note,.status){font-size:14px}
+ .apg-public .contact :is(input:not([type=radio]):not([type=checkbox]),select,textarea){background:var(--ui-surface);border:1px solid var(--ui-border-strong);border-radius:3px;padding:12px;color:var(--apg-paper)}
+ .apg-public footer{color:var(--apg-muted);font-size:13px;line-height:1.6}
+ .apg-public footer span:last-child,.apg-public a[data-shop-directions]{color:#9c3c0b}
+ .apg-public .repair-card{background:var(--apg-surface);color:var(--apg-ink);border:1px solid var(--apg-line);border-radius:4px;overflow:hidden}
+ .apg-public .repair-copy{padding:clamp(18px,2vw,28px)}
+ .apg-public .work-heading h1,.apg-public .repair-title{font-family:Arial,Helvetica,sans-serif;font-weight:600;letter-spacing:-.035em}
+ /* Bright navigation is the shared visual entry into dark working surfaces. */
+ .apg-garage .topbar,.apg-admin main>nav,.apg-admin body>nav,.apg-admin header{background:var(--apg-paper);color:var(--apg-ink);border:1px solid var(--apg-line);border-radius:4px;padding:16px 20px;gap:12px 22px}
+ .apg-admin>nav{background:var(--apg-paper);color:var(--apg-ink);padding:18px clamp(16px,4vw,52px)}
+ .apg-garage .topbar a,.apg-admin main>nav a,.apg-admin>nav a,.apg-admin header .shop-link{color:var(--apg-ink);font-size:14px;font-weight:600}
+ .apg-admin header .brand{color:#ff6a1a}
+ .apg-admin header :is(p,.intro,.muted,small){color:var(--apg-muted)}
+ .apg-garage .owner-nav{font-size:14px;gap:12px 24px}
+ .apg-garage .vehicle-card .car-name{font:600 clamp(26px,3vw,38px)/1.12 Arial,sans-serif;letter-spacing:-.035em}
+ .apg-garage :is(.vehicle-card,.form-panel),.apg-admin :is(.intake,.panel,.customer-panel,fieldset,.invoice-shell,.inquiry,.slip-body){border-radius:4px;border-color:var(--apg-dark-line);box-shadow:none}
+ .apg-garage .vehicle-card{background:var(--ui-surface)}
+ .apg-garage .history-panel{border-top-width:1px}
+ .apg-admin :is(.intake,.panel,.customer-panel,fieldset){background:var(--ui-surface)}
+ .apg-admin :is(.shop-stamp,.preview-heading,.entry-head) h2{font-family:Arial,sans-serif}
+ .apg-admin :is(label,legend),.apg-garage label{font-size:14px;line-height:1.5}
+ .apg-admin :is(input,select,textarea){border-radius:3px}
+ .apg-admin :is(.primary,.btn),.apg-garage .primary{background:#ff6a1a;color:#141713;border-color:#ff6a1a}
+ .apg-public :is(a,button,input,select,textarea):focus-visible{outline:3px solid #a23a08;outline-offset:4px}
+ .apg-public .contact :is(a,button,input,select,textarea):focus-visible{outline-color:#ffac7b}
+ @media(max-width:680px){
+  .apg-public nav{min-height:76px;padding-block:16px;gap:12px}
+  .apg-public .hero h1{font-size:clamp(38px,9vw,60px);max-width:16ch}
+  .apg-public .busy-meter{padding:16px;margin-top:12px}
+  .apg-garage .topbar,.apg-admin main>nav,.apg-admin header{padding:14px 16px}
+  .apg-public .contact-grid{gap:30px}
+ }
+}

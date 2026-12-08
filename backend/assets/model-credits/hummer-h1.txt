@@ -1,0 +1,16 @@
+Hummer H1
+Author: thiagohenrinrique
+License: CC-BY
+https://www.blendswap.com/blends/view/66599
+
+Import, interior, settings by CryHam
+
+Source geometry: https://github.com/stuntrally/stuntrally/tree/9a7efa5aea7f792f88220d75a6e0d9e22c8ea6e6/data/cars/HR
+Textures and attribution: https://github.com/stuntrally/stuntrally3/blob/38181edc04b5939ad1f3559565d370cee34a8023/data/cars/HR/about.txt
+Adapters: APG conversion of game meshes, wheel assembly, material and image processing, GLB packaging.
+License: CC BY (version unspecified upstream)
+https://github.com/stuntrally/stuntrally3/blob/38181edc04b5939ad1f3559565d370cee34a8023/data/cars/HR/about.txt
+
+Model identification: https://blendswap.com/blend/8144
+Four-door open-roof configuration of the Hummer H1, as named by the source artist.
+Converted game geometry and textures, corrected wheel orientation and optimized mesh density for web use.

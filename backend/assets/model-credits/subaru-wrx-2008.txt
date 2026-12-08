@@ -1,0 +1,14 @@
+2008 Subaru Impreza WRX STI hatchback
+Author: lubomircenovsky
+License: CC-BY-SA 3.0
+https://www.blendswap.com/blends/view/47523
+
+Source geometry: https://github.com/stuntrally/stuntrally/tree/9a7efa5aea7f792f88220d75a6e0d9e22c8ea6e6/data/cars/S8
+Textures and attribution: https://github.com/stuntrally/stuntrally3/blob/38181edc04b5939ad1f3559565d370cee34a8023/data/cars/S8/about.txt
+Adapters: APG conversion of game meshes, wheel assembly, material and image processing, GLB packaging.
+License: CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Model identification: https://blendswap.com/blend/5738
+Five-door hatchback. Stunt Rally identifies 2008 and the artist identifies WRX STI.
+Converted game geometry and textures, corrected wheel orientation and optimized mesh density for web use.

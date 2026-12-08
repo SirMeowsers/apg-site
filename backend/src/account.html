@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>My Garage · Arturo’s Performance Garage</title>
+  <style>
+    :root { color-scheme: dark; --paper: #eee8dd; --muted: #b8b2a8; --accent: #ff6a1a; --edge: #514a40; --base: #11110f; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-height: 100vh; background: var(--base); color: var(--paper); font: 16px/1.55 Arial, Helvetica, sans-serif; }
+    .shell { width: min(100% - 40px, 1200px); margin-inline: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 20px; border-bottom: 1px solid #36332e; }
+    a { color: #ff9a61; text-underline-offset: 4px; }
+    .brand { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+    .brand svg { display: block; width: 100px; height: auto; }
+    .shop-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); font-size: 14px; }
+    main { width: min(100% - 40px, 420px); margin: clamp(38px, 8vh, 92px) auto 50px; }
+    h1 { margin: 0; font: 400 clamp(38px, 5.5vw, 55px)/1.03 Georgia, serif; letter-spacing: -.04em; }
+    .intro { margin: 14px 0 28px; color: var(--muted); }
+    label { display: block; margin: 17px 0 5px; color: var(--paper); font-size: 14px; }
+    input { display: block; width: 100%; min-height: 48px; border: 1px solid var(--edge); border-radius: 4px; background: #201e1b; color: var(--paper); padding: 11px 13px; font: inherit; }
+    .password-entry { display: flex; align-items: stretch; border: 1px solid var(--edge); border-radius: 4px; background: #201e1b; }
+    .password-entry input { border: 0; background: transparent; flex: 1; min-width: 0; }
+    .name-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(72px, 1fr); gap: 12px; }
+    .toggle { min-width: 56px; border: 0; background: transparent; color: var(--paper); padding: 0 10px; font: 14px Arial, sans-serif; }
+    button, a { touch-action: manipulation; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    :focus-visible { outline: 2px solid #ff9a61; outline-offset: 3px; }
+    .hint { margin: 7px 0 0; font-size: 13px; color: var(--muted); }
+    .primary, .secondary { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border-radius: 4px; padding: 10px 18px; font: 600 15px/1.4 Arial, sans-serif; text-decoration: none; }
+    .primary { background: var(--accent); color: #17110c; border: 1px solid var(--accent); }
+    .primary:hover { background: #ff8646; }
+    .secondary { border: 1px solid var(--edge); background: transparent; color: var(--paper); }
+    form > .primary { width: 100%; margin-top: 23px; }
+    .feedback { margin: 13px 0 0; color: #ffc5a0; overflow-wrap: anywhere; }
+    .feedback:empty { display: none; }
+    .paths { display: flex; flex-wrap: wrap; gap: 0 22px; border-top: 1px solid #36332e; margin-top: 24px; padding-top: 9px; font-size: 14px; }
+    .paths a { display: inline-flex; align-items: center; min-height: 44px; }
+    .recovery-value { font: 600 17px/1.4 ui-monospace, Consolas, monospace; word-break: break-all; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    @media(max-width: 480px) { header { padding-block: 12px; } .brand svg { width: 88px; } }
+  </style>
+</head>
+<body>
+<header class="shell">
+  <a class="brand" href="/" aria-label="Arturo’s Performance Garage home"><svg viewBox="0 0 100 35.68571" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" transform="translate(0 35.68571) scale(1 -1)"><polygon points="38.2036,35.65192 58.04683,35.52309 61.72743,34.69174 63.80777,33.73278 65.31297,32.72528 67.00829,31.02995 68.17467,29.2047 68.97478,26.96434 69.32603,24.2439 68.65473,20.72332 67.37569,18.00288 66.44697,16.72267 64.44787,14.72357 61.24735,12.83585 57.56675,11.84452 56.12652,11.6819 43.48446,11.73552 43.48446,17.86919 47.48511,17.92023 48.76532,17.76289 49.40543,17.92023 56.6066,17.92551 58.36688,18.43676 59.96715,19.36433 61.2947,21.04338 61.96483,23.28374 61.77361,25.68413 61.13467,27.12437 60.19213,28.24455 58.36688,29.25085 55.48642,29.76216 31.64253,29.72954 30.36232,28.30951 23.96128,19.6681 22.63632,17.84285 22.60478,17.5228 22.8411,17.28643 32.60269,17.22909 32.60269,11.09542 17.72027,11.00649 9.39891,0.05181 0.0,0.07996 0.1174,0.46484 23.16115,29.90977 27.64188,35.36435 27.96193,35.52308"/><polygon points="80.61051,35.65192 88.13173,35.52578 88.93186,35.68571 99.33356,35.68559 99.65361,35.62793 99.69311,35.44572 97.89332,33.59037 95.3329,29.80018 79.17027,29.76474 77.73004,29.60213 75.6497,29.09088 73.72939,28.13187 72.44918,27.20315 70.84892,25.41253 70.41501,27.9245 69.45741,30.32489 68.40384,31.92515 68.52979,32.40523 69.88876,33.41273 71.16897,34.05168 73.88941,35.01182 76.60986,35.52309"/><polygon points="34.36298,27.95084 41.75051,27.9245 41.80683,4.08061 42.31808,2.1603 42.95702,1.04012 43.71449,0.23999 43.64449,0.01808 32.32981,0.07996 33.76907,2.32033 34.28032,4.40067"/><polygon points="82.69085,20.288 100.0,20.24324 99.89101,17.04272 99.05968,13.04207 98.25957,10.64168 96.82049,7.60119 95.17288,5.13583 93.57262,3.36172 91.49228,1.7929 89.57197,0.83389 86.05139,0.0 71.64905,0.00259 67.80842,0.67389 64.28785,1.95408 61.66247,3.44051 60.2872,4.4819 58.44812,6.32098 56.88184,8.72137 56.48911,10.00158 59.32704,10.43548 61.56741,11.07556 64.76793,12.83469 67.00829,14.75514 66.93092,13.2021 67.12214,12.08192 68.08112,10.00158 69.40868,8.67401 71.9691,7.39501 75.32965,6.72109 84.45113,6.72368 86.37144,7.23494 87.87664,8.08126 89.61931,10.00158 90.73835,12.24194 91.08855,13.8422 90.85217,14.07857 78.05009,14.14008 78.32278,14.80236 80.77053,18.06784"/></g></svg></a>
+  <a class="shop-link" href="/">Back to the shop</a>
+</header>
+<main>
+  <h1 id="heading">Sign in to your Garage</h1>
+  <p class="intro" id="intro">Access your vehicles and their APG service history.</p>
+  <noscript>Please turn on JavaScript to use your APG account.</noscript>
+  <form id="accountForm" method="post" action="/api/auth/login">
+    <div id="fields">
+      <label for="email">Email address</label>
+      <input id="email" name="email" required type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="254">
+      <div id="nameFields" class="name-fields" hidden>
+        <div><label for="firstName">First name</label><input id="firstName" name="firstName" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60" disabled></div>
+        <div><label for="lastInitial">Last initial</label><input id="lastInitial" name="lastInitial" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="4" disabled></div>
+      </div>
+      <div id="codeField" hidden>
+        <label for="code" id="codeLabel">Activation code</label>
+        <input id="code" name="code" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" disabled>
+        <p id="ownerCheck" class="hint" role="status" aria-live="polite" hidden></p>
+      </div>
+      <label for="password" id="passwordLabel">Password</label>
+      <div class="password-entry">
+        <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required>
+        <button type="button" class="toggle" id="toggle" aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
+      <p class="hint" id="passwordHint" hidden></p>
+    </div>
+    <button type="submit" class="primary" id="submit" disabled>Sign in</button>
+  </form>
+  <section id="recovery" hidden aria-label="Save your recovery code">
+    <label for="issuedCode">Your recovery code</label>
+    <input id="issuedCode" class="recovery-value" readonly autocomplete="off" spellcheck="false">
+    <div class="actions">
+      <button type="button" class="secondary" id="copy">Copy code</button>
+      <a id="continue" class="primary" href="/garage.html">Continue</a>
+    </div>
+  </section>
+  <p class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+  <nav class="paths" id="paths" aria-label="Account options">
+    <a data-mode="register" href="/account?mode=register">Create an account</a>
+    <a data-mode="login" href="/account" hidden>Back to sign in</a>
+    <a data-mode="claim" href="/account?mode=claim">Use a shop code</a>
+    <a data-mode="recover" href="/account?mode=recover">Forgot your password?</a>
+  </nav>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const modes = {
+    login: ['Sign in to your Garage', 'Access your vehicles and their APG service history.', 'Sign in'],
+    register: ['Create an APG account', 'Save your vehicles and follow their service history.', 'Create account'],
+    claim: ['Activate your APG access', 'Enter the code from the shop. With an in-person staff pass, enter your own email.', 'Activate access'],
+    recover: ['Recover your account', 'Enter your email and the personal recovery code you saved, then choose a new password.', 'Reset password'],
+    owner: ['Set your owner password', 'Enter the owner email and the private, one-time code supplied by your site operator. Choose a new APG password to open your owner account.', 'Set password and sign in'],
+    logout: ['Sign out of APG', 'End your APG session on this device.', 'Sign out']
+  };
+  const safeDestinations = new Set(['/', '/garage.html', '/front-desk', '/manage', '/accounts', '/staff', '/invoices', '/inquiries', '/machine', '/paperwork', '/blueprints']);
+  const current = new URL(location.href);
+  const destination = new URLSearchParams(current.hash.slice(1)).get('next') || current.searchParams.get('next');
+  const fragment = new URLSearchParams(current.hash.slice(1));
+  const requested = current.searchParams.get('mode');
+  const shopCode = fragment.get('claim') || current.searchParams.get('claim');
+  const mode = requested === 'owner' ? 'owner' : shopCode ? 'claim' : (Object.hasOwn(modes, requested) ? requested : 'login');
+  const activation = mode === 'owner' ? fragment.get('code') : shopCode;
+  const staffVisitDestination = /^\/staff\?vehicle=[a-f0-9-]{36}(?:&record=[a-f0-9-]{36}(?:&point=[a-f0-9-]{36})?)?$/i;
+  const customerFileDestination = /^\/(?:staff|paperwork)\?customer=[a-f0-9-]{36}$/i;
+  const paperworkDestination = /^\/paperwork\?vehicle=[a-f0-9-]{36}(?:&transaction=[a-f0-9-]{36})?$/i;
+  const recordDestinations = [staffVisitDestination, customerFileDestination, paperworkDestination];
+  const next = safeDestinations.has(destination) || recordDestinations.some(pattern=>pattern.test(destination)) ? destination : '/garage.html';
+  const hasCode = ['claim', 'recover', 'owner'].includes(mode);
+  const newPassword = ['register', 'recover', 'owner'].includes(mode);
+  let pending = false;
+  let issued = false;
+
+  function modePath(value) {
+    const params = new URLSearchParams();
+    if (value !== 'login') params.set('mode', value);
+    if (next !== '/garage.html') params.set('next', next);
+    return '/account' + (params.size ? '?' + params.toString() : '');
+  }
+  if (current.hash || current.searchParams.has('claim')) history.replaceState(null, '', modePath(mode));
+  $('heading').textContent = modes[mode][0];
+  $('intro').textContent = modes[mode][1];
+  document.title = modes[mode][0] + ' · APG';
+  $('submit').textContent = modes[mode][2];
+  $('accountForm').action = '/api/auth/' + mode;
+  $('fields').hidden = mode === 'logout';
+  $('email').disabled = mode === 'logout';
+  $('email').autocomplete = mode === 'register' ? 'email' : 'username';
+  $('password').disabled = mode === 'logout';
+  $('nameFields').hidden = mode !== 'register';
+  for (const field of [$('firstName'), $('lastInitial')]) {
+    field.disabled = mode !== 'register';
+    field.required = mode === 'register';
+  }
+  $('codeField').hidden = !hasCode;
+  $('code').disabled = !hasCode;
+  $('code').required = hasCode;
+  if (activation) $('code').value = activation.slice(0, 64);
+  if (mode === 'recover') $('codeLabel').textContent = 'Personal recovery code';
+  if (mode === 'owner') $('codeLabel').textContent = 'Private owner code';
+  $('passwordLabel').textContent = (mode === 'recover' || mode === 'owner') ? 'New password' : 'Password';
+  $('password').autocomplete = newPassword ? 'new-password' : 'current-password';
+  if (newPassword || mode === 'claim') {
+    $('passwordHint').hidden = false;
+    $('passwordHint').textContent = mode === 'claim'
+      ? 'Already have an APG account? Use its current password. For a new account, choose at least 12 characters.'
+      : 'Choose at least 12 characters.';
+    $('password').setAttribute('aria-describedby', 'passwordHint');
+  }
+  for (const link of $('paths').querySelectorAll('[data-mode]')) {
+    link.href = modePath(link.dataset.mode);
+    link.hidden = link.dataset.mode === mode || (mode === 'logout' && link.dataset.mode !== 'login');
+  }
+  $('continue').href = next;
+  $('submit').disabled = false;
+  $('toggle').onclick = () => {
+    const reveal = $('password').type === 'password';
+    $('password').type = reveal ? 'text' : 'password';
+    $('toggle').textContent = reveal ? 'Hide' : 'Show';
+    $('toggle').setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
+    $('toggle').setAttribute('aria-pressed', String(reveal));
+  };
+  $('password').oninput = () => $('password').setCustomValidity('');
+  if (mode === 'owner') {
+    let version = 0;
+    const status = $('ownerCheck');
+    const clearCheck = () => { version++; status.textContent = ''; status.hidden = true; };
+    const check = async () => {
+      const email = $('email').value.trim().toLowerCase(), code = $('code').value.trim();
+      if (pending || !email || !$('email').validity.valid || !/^[a-f\d]{32,64}$/i.test(code)) return;
+      const currentVersion = ++version;
+      try {
+        const response = await fetch('/api/auth/owner/check', {
+          method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer',
+          headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email, code})
+        });
+        const result = await response.json();
+        if (currentVersion !== version || pending || issued) return;
+        status.textContent = response.ok && result.ready === true ? 'Owner code verified. Choose your new password.'
+          : result.error || 'APG could not check this code. You can still submit the form.';
+        status.hidden = false;
+      } catch {
+        if (currentVersion === version && !pending && !issued) {
+          status.textContent = 'APG could not check this code. You can still submit the form.';
+          status.hidden = false;
+        }
+      }
+    };
+    for (const field of [$('email'), $('code')]) {
+      field.oninput = clearCheck;
+      field.onblur = check;
+    }
+  }
+  $('accountForm').onsubmit = async event => {
+    event.preventDefault();
+    if (pending || issued) return;
+    const password = $('password').value;
+    if (newPassword) {
+      const length = new TextEncoder().encode(password).length;
+      const error = Array.from(password).length < 12 ? 'Choose a password with at least 12 characters.'
+        : length > 72 ? 'Use a shorter password. The limit is 72 bytes, and some characters use more than one byte.' : '';
+      $('password').setCustomValidity(error);
+      if (error) { $('password').reportValidity(); return; }
+    }
+    const data = mode === 'logout' ? {} : {email: $('email').value.trim().toLowerCase(), password};
+    if (mode === 'register') {
+      data.firstName = $('firstName').value.trim();
+      data.lastInitial = $('lastInitial').value.trim();
+    }
+    if (hasCode) data.code = $('code').value.trim();
+    pending = true;
+    $('submit').disabled = true;
+    $('accountForm').setAttribute('aria-busy', 'true');
+    $('feedback').textContent = '';
+    try {
+      const result = await fetch('/api/auth/' + mode, {
+        method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
+        referrerPolicy: 'no-referrer', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)
+      });
+      const reply = await result.json().catch(() => null);
+      if (!result.ok || reply?.ok !== true) {
+        throw new Error(typeof reply?.error === 'string' ? reply.error : 'APG could not complete that request. Please try again.');
+      }
+      $('accountForm').reset();
+      $('code').value = '';
+      $('password').value = '';
+      if (typeof reply.recoveryCode === 'string' && reply.recoveryCode) {
+        issued = true;
+        $('accountForm').hidden = true;
+        $('paths').hidden = true;
+        $('heading').textContent = 'Save your recovery code';
+        $('intro').textContent = 'Keep this code somewhere private, such as your password manager. You can use it to recover your APG account. It is shown here once.';
+        $('issuedCode').value = reply.recoveryCode;
+        $('recovery').hidden = false;
+        $('issuedCode').focus();
+      } else {
+        location.replace(mode === 'logout' ? modePath('login') : next);
+      }
+    } catch (error) {
+      $('feedback').textContent = error instanceof TypeError
+        ? 'APG could not be reached. Please try again.' : error.message;
+    } finally {
+      pending = false;
+      $('submit').disabled = issued;
+      $('accountForm').removeAttribute('aria-busy');
+    }
+  };
+  $('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText($('issuedCode').value);
+      $('feedback').textContent = 'Recovery code copied.';
+    } catch {
+      $('issuedCode').focus();
+      $('issuedCode').select();
+      $('feedback').textContent = 'Select Copy on your device to save this code.';
+    }
+  };
+  window.addEventListener('pagehide', () => {
+    $('code').value = '';
+    $('password').value = '';
+    $('issuedCode').value = '';
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && issued) location.replace(next);
+  });
+})();
+</script>
+</body>
+</html>

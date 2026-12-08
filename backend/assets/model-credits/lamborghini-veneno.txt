@@ -1,0 +1,16 @@
+Lamborghini Veneno
+Author: hasapeta
+License: CC-BY
+https://www.blendswap.com/blends/view/74455
+
+Import and settings by CryHam
+
+Source geometry: https://github.com/stuntrally/stuntrally/tree/9a7efa5aea7f792f88220d75a6e0d9e22c8ea6e6/data/cars/Y7
+Textures and attribution: https://github.com/stuntrally/stuntrally3/blob/38181edc04b5939ad1f3559565d370cee34a8023/data/cars/Y7/about.txt
+Adapters: APG conversion of game meshes, wheel assembly, material and image processing, GLB packaging.
+License: CC BY (version unspecified upstream)
+https://github.com/stuntrally/stuntrally3/blob/38181edc04b5939ad1f3559565d370cee34a8023/data/cars/Y7/about.txt
+
+Model identification: https://github.com/stuntrally/blendfiles/blob/251bc67d5ff52ce535525e144a4a1304e3b2b5ef/cars/Y7/veneno.blend
+Coupe with rear wing. The editable source is named veneno.blend.
+Converted game geometry and textures, corrected wheel orientation and optimized mesh density for web use.

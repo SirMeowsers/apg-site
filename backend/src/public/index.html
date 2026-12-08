@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>APG | Arturo’s Performance Garage</title><style>
+:root{--ink:#111111;--paper:#ece6dc;--acid:#ff6a1a;--line:#383432;--muted:#a9a39c}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:6px}button{cursor:pointer}.wrap{max-width:1400px;margin:auto;padding:0 5vw}.review{background:var(--acid);color:var(--ink);padding:10px 5vw;font:11px monospace;letter-spacing:.1em;text-transform:uppercase}nav{display:flex;align-items:center;justify-content:space-between;padding:25px 0;border-bottom:1px solid var(--line)}.wordmark{font-size:39px;font-weight:900;font-style:italic;letter-spacing:-5px;padding-right:7px}.navlinks{display:flex;gap:30px;font-size:12px}.pill{border:1px solid var(--muted);padding:12px 18px}.eyebrow{font:11px monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}.hero{position:relative;padding:76px 0 55px;overflow:hidden}.hero h1{font-size:clamp(60px,8vw,126px);font-weight:900;letter-spacing:-.075em;line-height:.91;max-width:950px;margin:22px 0 32px;position:relative;z-index:1}.hero h1 span{color:var(--acid)}.hero-bottom{display:flex;justify-content:space-between;gap:30px;align-items:end}.intro{max-width:410px;font-size:18px;line-height:1.55;color:#c5c9bd}.button{display:inline-flex;background:var(--acid);color:var(--ink);padding:18px 24px;font-size:13px;font-weight:bold;border:0;gap:60px;align-items:center}.dial{width:270px;height:270px;flex-shrink:0}.band{display:flex;justify-content:space-between;border-block:1px solid var(--line);padding:20px 0;gap:20px;font:11px monospace;color:var(--muted);letter-spacing:.08em}.section{padding:85px 0}.heading{display:flex;justify-content:space-between;gap:40px;margin-bottom:36px}.heading h2{font-size:clamp(36px,4.7vw,68px);line-height:1.02;letter-spacing:-.055em;margin:0;max-width:680px}.heading p{font-size:14px;line-height:1.7;color:var(--muted);max-width:310px;margin:0}.rows{border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;padding:26px 0;display:flex;align-items:center;gap:25px}summary::-webkit-details-marker{display:none}.num{font:12px monospace;color:var(--muted)}summary strong{font-size:24px;letter-spacing:-.035em}summary .plus{margin-left:auto;font-size:24px;color:var(--acid)}details p{max-width:620px;color:var(--muted);line-height:1.7;padding:0 0 25px 48px;margin:0}.contact{background:#191817;color:var(--paper)}.contact .eyebrow{color:var(--acid)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw}.contact h2{font-size:clamp(42px,5vw,70px);line-height:.98;letter-spacing:-.055em;margin:20px 0}.contact p{line-height:1.6;max-width:430px}.note{font-size:12px;color:var(--muted)}.field{display:block;margin:0 0 20px;font-size:12px;font-weight:bold}.field input,.field select,.field textarea{display:block;width:100%;border:0;border-bottom:1px solid #64574d;border-radius:0;background:transparent;padding:12px 0;color:var(--paper);font-size:16px}.field textarea{min-height:105px;resize:vertical}.contact .button{background:var(--acid);color:var(--ink);width:100%;justify-content:space-between}.draft-output{display:none;background:#111111;padding:22px;margin-top:20px;border:1px solid var(--line)}.draft-output pre{white-space:pre-wrap;font:14px/1.6 Arial}.status{min-height:18px;font-size:12px}.location{display:grid;grid-template-columns:1fr 1fr;gap:8vw}.location h2{font-size:48px;letter-spacing:-.055em;margin:20px 0}.location dl{display:grid;grid-template-columns:110px 1fr;gap:24px;font-size:14px}.location dt{color:var(--muted)}.location dd{margin:0}footer{padding:35px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:30px;font:11px monospace;color:var(--muted)}@media(max-width:680px){.wrap{padding:0 6vw}.review{font-size:9px;line-height:1.5}.navlinks{gap:16px}.navlinks .hide{display:none}.hero{padding:48px 0 35px}.hero h1{font-size:64px}.hero-bottom{align-items:start}.dial{width:115px;height:115px;margin-top:12px}.intro{font-size:15px;max-width:240px}.button{gap:25px;padding:16px 18px}.band{font-size:9px;line-height:1.5}.band span:last-child{display:none}.section{padding:55px 0}.heading{display:block}.heading p{margin-top:22px}.contact-grid,.location{grid-template-columns:1fr;gap:32px}summary strong{font-size:21px}footer{font-size:9px;line-height:1.5}.location h2{font-size:39px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ECHENEIS-inspired instrument-panel treatment; provisional orange, not a verified brand token. */
+.hero{background-image:linear-gradient(#ffffff03 1px,transparent 1px);background-size:100% 32px}.eyebrow{color:var(--acid)}.review{background:#21160f;color:var(--acid);border-bottom:1px solid #60301a}.wordmark{color:var(--acid)}.pill{border-color:#79503b}.contact{border-block:1px solid var(--line)}select option{background:#191817;color:var(--paper)}.button:hover{background:#ff8543;color:#111}.field input:focus,.field textarea:focus,.field select:focus{outline:1px solid var(--acid)}footer span:last-child{color:var(--acid)}
+
+/* Classic automotive serif + restrained technical sans, system fonts only. */
+.hero h1,.heading h2,.contact h2,.location h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;line-height:1.03}.hero h1{font-size:clamp(58px,8vw,116px)}.eyebrow,.band,.num,footer{font-family:"Courier New",monospace}.wordmark{font-family:Arial,Helvetica,sans-serif}summary strong{font-family:Arial,Helvetica,sans-serif;font-weight:500}@media(max-width:680px){.hero h1{font-size:clamp(36px,8.8vw,57px);overflow-wrap:normal}}
+
+.work-link{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.13em}.work-link:hover{color:#ff945b!important}.work-showcase{scroll-margin-top:24px}.work-showcase:target{outline:1px solid var(--acid);outline-offset:-1px}.work-showcase p{max-width:600px;color:var(--muted);line-height:1.7}
+
+.services{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start}
+.services li{border-bottom:1px solid var(--line);font-size:22px}
+.services summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:16px 4px 16px 0;line-height:1.35;cursor:pointer;list-style:none}
+.services summary::-webkit-details-marker{display:none}
+.services summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.services details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.services summary:focus-visible{outline:2px solid var(--ui-focus,currentColor);outline-offset:2px}
+.services details p{margin:0;padding:0 26px 18px 0;max-width:60ch;font-size:1rem;line-height:1.55;color:var(--muted)}
+@media(hover:hover){.services summary:hover{text-decoration:underline;text-underline-offset:.2em}}
+@media(max-width:680px){.services{grid-template-columns:minmax(0,1fr)}.services li{font-size:20px}}
+
+.busy-meter{flex-shrink:0}.busy-meter .dial{height:auto;display:block}@media(max-width:680px){.hero-bottom{flex-wrap:wrap}.busy-meter{width:100%;border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.busy-meter .dial{width:250px;max-width:100%;margin:0 auto}}
+
+.bulletin-empty{border-block:1px solid var(--line);padding:25px 0;margin:24px 0 40px}.bulletin-empty p{margin:0}
+a[data-shop-directions]{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 0;color:var(--acid);line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+a[data-shop-directions] .ui-icon{pointer-events:none}
+a.directions-footer{flex-direction:column;align-items:flex-start;gap:2px}
+</style><style>.inquiry-trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}#inquiry select{display:block;width:100%;padding:13px;border:1px solid #60574e;background:#111;color:#eee;font:inherit;margin-top:9px}#inquiry [hidden]{display:none!important}#inquiry button:disabled{opacity:.5;cursor:wait}#inquiryStatus{white-space:pre-wrap}</style><style>
+#symptoms{border:1px solid var(--ui-border,#49443b);border-radius:var(--ui-control-radius,4px);margin:0 0 24px;background:#191815;scroll-margin-top:18px}
+#symptoms summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;min-height:48px;color:var(--paper,#ece6dc);cursor:pointer;font:600 15px/1.4 Arial,sans-serif}
+#symptoms summary::after{content:"+";font-size:21px;line-height:1;color:var(--acid,#ff6a1a)}
+#symptoms[open] summary::after{content:"−"}
+#symptoms .symptom-body{padding:4px 16px 8px}
+#symptoms .symptom-options{border:0;margin:0;padding:0;min-width:0}
+#symptoms legend{font-size:13px;font-weight:600;margin-bottom:8px}
+#symptoms .symptom-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#symptoms .symptom-choices label{display:flex;align-items:center;gap:9px;min-height:44px;padding:9px;border:1px solid var(--ui-border,#49443b);border-radius:4px;font-size:14px;line-height:1.3;cursor:pointer}
+#symptoms .symptom-choices label:has(:checked){border-color:var(--acid,#ff6a1a);background:#302319}
+#symptoms .symptom-choices input{accent-color:var(--acid,#ff6a1a);width:15px;height:15px;flex:none;margin:0}
+#followupField{margin:18px 0 0}
+#followupField textarea{resize:vertical;min-height:64px}
+#inquiry .intake-link{min-height:44px;padding:5px 0;background:transparent;border:0;color:#ffab78;text-decoration:underline;text-underline-offset:3px;text-align:left;cursor:pointer;font:500 14px/1.5 Arial,sans-serif}
+.inquiry-context{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 14px;margin:0 0 18px;border-left:2px solid var(--acid,#ff6a1a);background:#24211e}
+.inquiry-context strong,.inquiry-context span,.inquiry-photo small,.inquiry-photo #photoStatus{display:block}
+.inquiry-context strong{font-size:15px;overflow-wrap:anywhere;margin-top:3px}
+.inquiry-context span,.intake-optional,.inquiry-photo small,.inquiry-photo #photoStatus{font-size:13px;font-weight:400;color:#c1b8a9}
+.inquiry-photo{margin:0 0 22px}
+.inquiry-photo label.field{margin-bottom:6px}
+.inquiry-photo input[type=file]{display:block;width:100%;font:14px/1.5 Arial,sans-serif;color:#eee8da}
+.inquiry-photo input::file-selector-button{margin-right:10px;padding:9px 12px;min-height:44px;color:#eee8da;background:#282520;border:1px solid #61594d;border-radius:4px;cursor:pointer}
+.inquiry-photo small,.inquiry-photo #photoStatus:not(:empty){margin-top:6px}
+@media(max-width:450px){#symptoms .symptom-choices{grid-template-columns:1fr}.inquiry-context{align-items:flex-start;flex-wrap:wrap;gap:2px}}
+</style></head><body><div class="wrap"><nav aria-label="Main navigation"><a class="wordmark" href="#" aria-label="APG home"><svg viewBox="0 0 100 35.68571" role="img" aria-label="APG original interlocking logo" style="width:110px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor" transform="translate(0 35.68571) scale(1 -1)"><polygon points="38.2036,35.65192 58.04683,35.52309 61.72743,34.69174 63.80777,33.73278 65.31297,32.72528 67.00829,31.02995 68.17467,29.2047 68.97478,26.96434 69.32603,24.2439 68.65473,20.72332 67.37569,18.00288 66.44697,16.72267 64.44787,14.72357 61.24735,12.83585 57.56675,11.84452 56.12652,11.6819 43.48446,11.73552 43.48446,17.86919 47.48511,17.92023 48.76532,17.76289 49.40543,17.92023 56.6066,17.92551 58.36688,18.43676 59.96715,19.36433 61.2947,21.04338 61.96483,23.28374 61.77361,25.68413 61.13467,27.12437 60.19213,28.24455 58.36688,29.25085 55.48642,29.76216 31.64253,29.72954 30.36232,28.30951 23.96128,19.6681 22.63632,17.84285 22.60478,17.5228 22.8411,17.28643 32.60269,17.22909 32.60269,11.09542 17.72027,11.00649 9.39891,0.05181 0.0,0.07996 0.1174,0.46484 23.16115,29.90977 27.64188,35.36435 27.96193,35.52308"/><polygon points="80.61051,35.65192 88.13173,35.52578 88.93186,35.68571 99.33356,35.68559 99.65361,35.62793 99.69311,35.44572 97.89332,33.59037 95.3329,29.80018 79.17027,29.76474 77.73004,29.60213 75.6497,29.09088 73.72939,28.13187 72.44918,27.20315 70.84892,25.41253 70.41501,27.9245 69.45741,30.32489 68.40384,31.92515 68.52979,32.40523 69.88876,33.41273 71.16897,34.05168 73.88941,35.01182 76.60986,35.52309"/><polygon points="34.36298,27.95084 41.75051,27.9245 41.80683,4.08061 42.31808,2.1603 42.95702,1.04012 43.71449,0.23999 43.64449,0.01808 32.32981,0.07996 33.76907,2.32033 34.28032,4.40067"/><polygon points="82.69085,20.288 100.0,20.24324 99.89101,17.04272 99.05968,13.04207 98.25957,10.64168 96.82049,7.60119 95.17288,5.13583 93.57262,3.36172 91.49228,1.7929 89.57197,0.83389 86.05139,0.0 71.64905,0.00259 67.80842,0.67389 64.28785,1.95408 61.66247,3.44051 60.2872,4.4819 58.44812,6.32098 56.88184,8.72137 56.48911,10.00158 59.32704,10.43548 61.56741,11.07556 64.76793,12.83469 67.00829,14.75514 66.93092,13.2021 67.12214,12.08192 68.08112,10.00158 69.40868,8.67401 71.9691,7.39501 75.32965,6.72109 84.45113,6.72368 86.37144,7.23494 87.87664,8.08126 89.61931,10.00158 90.73835,12.24194 91.08855,13.8422 90.85217,14.07857 78.05009,14.14008 78.32278,14.80236 80.77053,18.06784"/></g></svg></a><div class="navlinks"><a class="garage-nav" href="/work.html">Our Work</a><a class="garage-nav" href="/garage.html">My Garage</a><a class="pill" href="#contact">Start a conversation <span class="ui-icon ui-icon-arrow ui-icon-ne" aria-hidden="true"></span></a></div></nav><main><section class="hero"><a class="eyebrow directions-address" data-shop-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=5176%20Valley%20Blvd%2C%20Los%20Angeles%2C%20CA%2090032&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" aria-label="5176 Valley Blvd, driving directions in Google Maps">5176 Valley Blvd · Google Maps <span class="ui-icon ui-icon-arrow ui-icon-ne" aria-hidden="true"></span></a><h1>Arturo’s<br><span>Performance Garage.</span></h1><div class="hero-bottom"><div><p class="intro">Have a question about your car?<br>Talk to the Arturos.</p><a class="button" href="#contact">Talk to the Arturos <span><span class="ui-icon ui-icon-arrow ui-icon-ne" aria-hidden="true"></span></span></a></div><div class="busy-meter"><svg class="dial" viewBox="0 0 320 280" role="img" aria-label="Ready for work to Booked up. Status unavailable."><defs><linearGradient id="busy-scale" gradientUnits="userSpaceOnUse" x1="40" y1="170" x2="280" y2="170"><stop offset="0%" stop-color="#57b975"/><stop offset="45%" stop-color="#e5ca62"/><stop offset="70%" stop-color="#ef9848"/><stop offset="100%" stop-color="#e85b50"/></linearGradient></defs><path d="M40 170 A120 120 0 0 1 280 170" fill="none" stroke="url(#busy-scale)" stroke-width="15"/><path d="M40 170 A120 120 0 0 1 280 170" fill="none" stroke="#111111" stroke-width="4" stroke-dasharray="2 12"/><text x="160" y="96" text-anchor="middle" fill="#a9a39c" font-family="monospace" font-size="10" letter-spacing="2">BUSY METER</text><path data-workload-needle display="none" stroke-width="3"/><circle cx="160" cy="170" r="6" fill="#a9a39c"/><text x="15" y="205" fill="#ece6dc" font-family="Arial" font-size="11">Ready for work</text><text x="305" y="205" text-anchor="end" fill="#ece6dc" font-family="Arial" font-size="11">Booked up</text><text data-workload-reading x="160" y="238" text-anchor="middle" fill="#ece6dc" font-family="Georgia,serif" font-size="21">Status unavailable</text><text data-workload-note x="160" y="260" text-anchor="middle" fill="#a9a39c" font-family="monospace" font-size="8">ASK ABOUT THE NEXT OPENING</text></svg><div class="availability-contact">
+  <time id="shop-updated" hidden></time>
+  <dl id="visit-details" hidden></dl>
+  <a href="/?opening=1#contact">Ask about the next opening <span aria-hidden="true">↗</span></a>
+</div></div></div></section><section class="section" id="garage"><div class="heading"><h2>What we can do.</h2><p>The Arturos are the A in APG. Tell them about your car and the work you need.</p></div><ul class="services" aria-label="APG services">
+  <li>
+    <details name="apg-services">
+      <summary>Maintenance, rebuilds, and fabrication</summary>
+      <p>Routine service covers things like oil changes and worn belts. For a larger repair, we can inspect the assembly and talk through rebuilding it or making a part that’s hard to find.</p>
+    </details>
+  </li>
+  <li>
+    <details name="apg-services">
+      <summary>Kill switches</summary>
+      <p>A kill switch lets you disable starting when you park your car. Tell us the year and model so we can check which installation options fit.</p>
+    </details>
+  </li>
+  <li>
+    <details name="apg-services">
+      <summary>Small fabrication jobs</summary>
+      <p>Need a bracket, mount, or adapter that doesn’t come off the shelf? A photo of where it fits and a few measurements help us figure out what to make.</p>
+    </details>
+  </li>
+  <li>
+    <details name="apg-services">
+      <summary>Electrical workarounds</summary>
+      <p>If a switch works only some of the time or a connector is hard to replace, we can trace the wiring and look at repair options. Tell us what works and when it cuts out.</p>
+    </details>
+  </li>
+  <li>
+    <details name="apg-services">
+      <summary>ECU tuning &amp; remapping</summary>
+      <p>The engine control unit (ECU) manages how your engine runs. Tuning adjusts its software to suit your setup. Tell us which engine you have, what you’ve changed, and how you want it to drive.</p>
+    </details>
+  </li>
+  <li>
+    <details name="apg-services">
+      <summary>Key remapping</summary>
+      <p>We can check whether a replacement key or remote can be paired with your car. Tell us whether you need it to start the engine, operate the door locks, or both, and whether you still have a working key.</p>
+    </details>
+  </li>
+<li><details name="apg-services"><summary>Paintwork</summary><p>Available off-site. Tell us what you need painted and we’ll discuss the scope and next steps.</p></details></li>
+</ul></section><section class="section" id="recent-work" aria-labelledby="recent-work-title" hidden>
+  <div class="work-heading"><h2 id="recent-work-title">Recent work.</h2><a href="/work.html">See all our work <span aria-hidden="true">↗</span></a></div>
+  <div class="repair-grid" id="recent-jobs"></div>
+</section></main></div><section class="contact section" id="contact"><div class="wrap contact-grid"><div><h2>What’s your <a class="work-link" href="#symptoms" style="color:var(--acid)">problem</a>?</h2><p>Choose a symptom or tell the Arturos what work you have in mind.</p><p class="note">Send your inquiry directly to APG. Your details are stored privately for approved shop admins to review and contact you. Do not include passwords or payment details.</p><a class="directions-link" data-shop-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=5176%20Valley%20Blvd%2C%20Los%20Angeles%2C%20CA%2090032&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" aria-label="Directions to 5176 Valley Blvd in Google Maps">Directions to 5176 Valley Blvd <span class="ui-icon ui-icon-arrow ui-icon-ne" aria-hidden="true"></span></a></div><form id="inquiry" method="post" action="/api/inquiries">
+<div id="jobContext" class="inquiry-context" hidden>
+  <div><span>Related APG job</span><strong id="jobName">Selected shop job</strong></div>
+  <button type="button" class="intake-link" id="removeJob">Remove job</button>
+</div>
+<label class="field">Your name<input name="name" maxlength="120" autocomplete="name" required placeholder="First name"></label><label class="field">Your vehicle<input name="vehicle" maxlength="160" required placeholder="Year, make and model"></label><label class="field">How should we reply?<select name="contactMethod" id="contactMethod"><option value="email">Email</option><option value="phone">Phone</option></select></label><label class="field"><span id="contactLabel">Email address</span><input name="contact" id="contactValue" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label><label class="inquiry-trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><fieldset class="field" style="border:0;padding:0;margin:0"><legend>What brings you in?</legend><div class="inquiry-options"><label class="inquiry-option"><input type="radio" name="type" value="A problem with my car" checked>A problem with my car</label><label class="inquiry-option"><input type="radio" name="type" value="General maintenance">General maintenance</label><label class="inquiry-option"><input type="radio" name="type" value="Key reprogramming">Key reprogramming</label><label class="inquiry-option"><input type="radio" name="type" value="Kill switch installation">Kill switch installation</label></div></fieldset><details id="symptoms" class="symptom-guide">
+  <summary>Help me describe the problem</summary>
+  <div class="symptom-body">
+    <fieldset class="symptom-options">
+      <legend>What are you noticing?</legend>
+      <div class="symptom-choices">
+        <label><input type="radio" name="symptom" value="no_start">Won’t start</label>
+        <label><input type="radio" name="symptom" value="overheating">Overheating</label>
+        <label><input type="radio" name="symptom" value="leak">A leak</label>
+        <label><input type="radio" name="symptom" value="noise_vibration">Noise or vibration</label>
+        <label><input type="radio" name="symptom" value="warning_light">Warning light</label>
+        <label><input type="radio" name="symptom" value="other">Something else</label>
+      </div>
+    </fieldset>
+    <label class="field" id="followupField" hidden>
+      <span id="followupLabel"></span>
+      <textarea name="symptomAnswer" maxlength="500" rows="2" placeholder="Share what you noticed, if you know."></textarea>
+    </label>
+    <button type="button" class="intake-link" id="skipSymptom">Skip this guide</button>
+  </div>
+</details>
+<label class="field">A few details<textarea name="details" maxlength="5000" required placeholder="What would you like to discuss?"></textarea></label><div class="inquiry-photo">
+  <label for="dashboardPhoto" class="field">Dashboard or vehicle photo <span class="intake-optional">(optional)</span></label>
+  <input type="file" name="photo" id="dashboardPhoto" accept="image/jpeg,image/png" aria-describedby="photoHelp photoStatus">
+  <small id="photoHelp">JPEG or PNG, up to 5 MB. Only the shop can see it.</small>
+  <span id="photoStatus" role="status"></span>
+  <button type="button" class="intake-link" id="removePhoto" hidden>Remove photo</button>
+</div>
+<button class="button" id="sendInquiry" type="submit">Send inquiry <span class="ui-icon ui-icon-arrow ui-icon-ne" aria-hidden="true"></span></button><p class="status" id="inquiryStatus" role="status" aria-live="polite"></p><button class="button" type="button" id="newInquiry" hidden>Start a new inquiry</button><noscript><p>JavaScript is required to send this form. No inquiry has been sent.</p></noscript></form></div></section><div class="wrap"><footer><span>Arturo’s Performance Garage<br><br><a class="directions-link directions-footer" data-shop-directions href="https://www.google.com/maps/dir/?api=1&amp;destination=5176%20Valley%20Blvd%2C%20Los%20Angeles%2C%20CA%2090032&amp;travelmode=driving" target="_blank" rel="noopener noreferrer"><span>5176 Valley Blvd</span> <span>Get directions in Google Maps <span class="ui-icon ui-icon-arrow ui-icon-ne" aria-hidden="true"></span></span></a></span><span>Built by ECHENEIS<br><br>apg.echeneis.co<br><br><a href="/manage">Staff tools</a></span></footer></div><script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const form = $('inquiry');
+  const fields = form.elements;
+  const status = $('inquiryStatus');
+  const send = $('sendInquiry');
+  const newButton = $('newInquiry');
+  const guide = $('symptoms');
+  const photo = $('dashboardPhoto');
+  const requestKey = 'apg-inquiry-request';
+  const draftKey = 'apg-inquiry-draft-v2';
+  const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
+  const choices = {
+    no_start: ['Won’t start', 'What happens when you try to start it?'],
+    overheating: ['Overheating', 'When did you notice the temperature rising?'],
+    leak: ['A leak', 'Where did you notice the fluid and what did it look like?'],
+    noise_vibration: ['Noise or vibration', 'When do you hear or feel it?'],
+    warning_light: ['Warning light', 'Which light or message appeared?'],
+    other: ['Something else', 'What changed, and when did you first notice it?']
+  };
+  const draftFields = ['name', 'vehicle', 'contactMethod', 'contact', 'type', 'details'];
+  let sending = false;
+  let received = false;
+  let sourceJob = '';
+  let photoPending = false;
+  let answers = {};
+  let requestId;
+  let draft;
+  try {
+    requestId = sessionStorage.getItem(requestKey);
+    draft = JSON.parse(sessionStorage.getItem(draftKey));
+  } catch {}
+  if (!uuid.test(requestId || '')) requestId = crypto.randomUUID();
+  if (draft?.requestId === requestId) {
+    for (const key of draftFields) {
+      if (typeof draft[key] === 'string') fields.namedItem(key).value = draft[key];
+    }
+    if (Object.hasOwn(choices, draft.symptom)) fields.symptom.value = draft.symptom;
+    for (const key of Object.keys(choices)) {
+      if (typeof draft.answers?.[key] === 'string') answers[key] = draft.answers[key].slice(0, 500);
+    }
+    if (uuid.test(draft.sourceJob || '')) sourceJob = draft.sourceJob;
+    photoPending = draft.photoPending === true;
+    guide.open = draft.guideOpen === true;
+  }
+
+  function remember() {
+    if (received) return;
+    const data = Object.fromEntries(draftFields.map(key => [key, fields.namedItem(key).value]));
+    Object.assign(data, { requestId, sourceJob, photoPending, answers,
+      symptom: fields.symptom.value, guideOpen: guide.open });
+    try {
+      sessionStorage.setItem(requestKey, requestId);
+      sessionStorage.setItem(draftKey, JSON.stringify(data));
+    } catch {}
+  }
+  function contactType() {
+    const email = fields.contactMethod.value === 'email';
+    fields.contact.type = email ? 'email' : 'tel';
+    fields.contact.autocomplete = email ? 'email' : 'tel';
+    fields.contact.maxLength = email ? 254 : 40;
+    fields.contact.placeholder = email ? 'you@example.com' : 'Phone number';
+    $('contactLabel').textContent = email ? 'Email address' : 'Phone number';
+  }
+  function updateSymptom() {
+    const key = fields.symptom.value;
+    const choice = choices[key];
+    $('followupField').hidden = !choice;
+    $('followupLabel').textContent = choice ? choice[1] + ' (optional)' : '';
+    fields.symptomAnswer.value = answers[key] || '';
+    $('skipSymptom').textContent = choice ? 'Clear symptom and skip' : 'Skip this guide';
+    fields.details.required = !choice && !sourceJob;
+  }
+  function updatePhoto() {
+    const file = photo.files[0];
+    let issue = '';
+    if (file && !['image/jpeg', 'image/png'].includes(file.type)) issue = 'Choose a JPEG or PNG photo.';
+    if (file && file.size > 5 * 1024 * 1024) issue = 'This photo is larger than 5 MB. Choose a smaller photo.';
+    if (file && file.size === 0) issue = 'This file is empty. Choose another photo.';
+    if (!file && photoPending) issue = 'Choose your photo again after reloading, or remove it to send without one.';
+    photo.setCustomValidity(issue);
+    $('photoStatus').textContent = issue;
+    $('removePhoto').hidden = !file && !photoPending;
+  }
+  function showJob() {
+    $('jobContext').hidden = !sourceJob;
+    $('jobName').textContent = 'Selected shop job';
+    fields.details.required = !fields.symptom.value && !sourceJob;
+  }
+  async function loadJobTitle(id) {
+    try {
+      const response = await fetch('/api/jobs');
+      if (!response.ok) return;
+      const data = await response.json();
+      if (sourceJob !== id || !Array.isArray(data.jobs) || data.unavailable) return;
+      const job = data.jobs.find(item => item.id === id);
+      if (job) $('jobName').textContent = [job.vehicle, job.title].filter(Boolean).join(' · ');
+      else {
+        sourceJob = '';
+        showJob();
+        remember();
+        status.textContent = 'That job is no longer listed. You can still tell the Arturos about your car.';
+      }
+    } catch {} // The form can still use a reference when the gallery request is temporarily unavailable.
+  }
+  function applyLinkContext() {
+    const url = new URL(location.href);
+    const job = url.searchParams.get('job');
+    if (uuid.test(job || '')) sourceJob = job.toLowerCase();
+    if (url.searchParams.get('opening') === '1' && !fields.details.value.trim()) {
+      fields.details.value = 'When is the next opening for my car?';
+    }
+    if (url.searchParams.has('job') || url.searchParams.has('opening')) {
+      url.searchParams.delete('job');
+      url.searchParams.delete('opening');
+      history.replaceState(history.state, '', url);
+    }
+  }
+  function openGuide() {
+    if (location.hash !== '#symptoms' || received) return;
+    guide.open = true;
+  }
+  form.addEventListener('input', event => {
+    if (event.target === fields.symptomAnswer && fields.symptom.value) {
+      answers[fields.symptom.value] = fields.symptomAnswer.value;
+    }
+    remember();
+  });
+  form.addEventListener('change', event => {
+    if (event.target.name === 'symptom') updateSymptom();
+    if (event.target === fields.contactMethod) contactType();
+    if (event.target === photo) { photoPending = !!photo.files[0]; updatePhoto(); }
+    remember();
+  });
+  $('skipSymptom').addEventListener('click', () => {
+    for (const input of form.querySelectorAll('input[name="symptom"]')) input.checked = false;
+    answers = {};
+    guide.open = false;
+    updateSymptom();
+    remember();
+    fields.details.focus();
+  });
+  $('removeJob').addEventListener('click', () => {
+    sourceJob = '';
+    showJob();
+    remember();
+    fields.details.focus();
+  });
+  $('removePhoto').addEventListener('click', () => {
+    photo.value = '';
+    photoPending = false;
+    updatePhoto();
+    remember();
+    photo.focus();
+  });
+  guide.addEventListener('toggle', remember);
+  document.querySelector('a[href="#symptoms"]')?.addEventListener('click', () => { if (!received) guide.open = true; });
+  window.addEventListener('hashchange', openGuide);
+  window.addEventListener('pageshow', () => { contactType(); updatePhoto(); openGuide(); });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if(sending||received)return;
+    updatePhoto();
+    if (!form.reportValidity()) return;
+    const values = Object.fromEntries(new FormData(form));
+    const file = photo.files[0];
+    delete values.photo;
+    values.requestId = requestId;
+    const choice = choices[fields.symptom.value];
+    if (!choice) { delete values.symptom; delete values.symptomAnswer; }
+    else if (!values.symptomAnswer.trim()) delete values.symptomAnswer;
+    if (sourceJob) values.sourceJob = sourceJob;
+    if (!values.details.trim()) values.details = choice ? choice[0] : 'My car has the same symptom as this APG job.';
+    let body = JSON.stringify(values);
+    let headers = { 'content-type': 'application/json' };
+    if (file) {
+      body = new FormData();
+      for (const [key, value] of Object.entries(values)) body.append(key, value);
+      body.append('photo', file);
+      headers = {}; // The browser supplies the multipart boundary.
+    }
+    sending = true;
+    remember();
+    for (const control of fields) control.disabled = true;
+    status.textContent = file ? 'Sending your inquiry and photo…' : 'Sending your inquiry…';
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), file ? 65000 : 20000);
+    try {
+      const r = await fetch('/api/inquiries', { method: 'POST', headers, body, signal: controller.signal });
+      const result = await r.json();
+      if(!r.ok)throw Object.assign(new Error(result.error || 'Unable to send. Please try again.'), {status:r.status});
+      if (!result.reference || result.status !== 'received') throw new Error('APG could not confirm receipt. Please retry.');
+      received = true;
+      try { sessionStorage.removeItem(requestKey); sessionStorage.removeItem(draftKey); } catch {}
+      status.textContent = 'APG received your inquiry. Reference ' + result.reference + '. The Arturos will use your chosen contact method to reply.';
+      newButton.textContent = 'Start a new inquiry';
+      newButton.hidden = false;
+      newButton.disabled = false;
+      send.textContent = 'Inquiry sent';
+    } catch (error) {
+      status.textContent = error.name === 'AbortError' ? 'Receipt is unconfirmed. Press Send inquiry again to retry with the same reference.' : error.message || 'Unable to confirm receipt. Try again.';
+      for (const control of fields) control.disabled = false;
+      if (error.status === 409) {
+        newButton.textContent = 'Keep my details and start a new inquiry';
+        newButton.hidden = false;
+      }
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+    }
+  });
+  newButton.addEventListener('click', () => {
+    if (sending) return;
+    const startEmpty = received;
+    received = false;
+    requestId = crypto.randomUUID();
+    for (const control of fields) control.disabled = false;
+    if (startEmpty) {
+      form.reset(); sourceJob = ''; photoPending = false; answers = {}; guide.open = false;
+    }
+    contactType(); updateSymptom(); showJob(); updatePhoto(); remember();
+    newButton.hidden = true;
+    send.textContent = 'Send inquiry';
+    status.textContent = startEmpty ? '' : 'Your details are ready. Press Send inquiry to submit a new request.';
+    (startEmpty ? fields.namedItem('name') : send).focus();
+  });
+  applyLinkContext();
+  contactType(); updateSymptom(); showJob(); updatePhoto(); openGuide(); remember();
+  if (sourceJob) loadJobTitle(sourceJob);
+})();
+</script><script data-shop-directions-handoff>
+// Use normal same-tab navigation for a direct mobile app handoff. Framed pages open a separate tab.
+if (window.self === window.top) {
+  for (const link of document.querySelectorAll('a[data-shop-directions]')) link.removeAttribute('target');
+}
+</script>
+</body></html>

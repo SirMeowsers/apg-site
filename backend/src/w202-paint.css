@@ -1,0 +1,15 @@
+.w202-turntable{position:relative;isolation:isolate}
+.w202-turntable>.w202-body-paint{
+  position:absolute;inset:0;z-index:0;display:block;pointer-events:none;mix-blend-mode:screen;
+  -webkit-mask-image:url('/assets/w202-1997-paint-mask.webp');mask-image:url('/assets/w202-1997-paint-mask.webp');
+  -webkit-mask-size:400% 600%;mask-size:400% 600%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-mode:alpha;
+}
+.w202-turntable>.w202-body-paint[hidden]{display:none}
+.w202-paint-control{min-width:0;border:0;padding:0;margin:.75rem 0;display:grid;gap:.65rem}
+.w202-paint-control label{display:grid;gap:.4rem;margin:0;font-size:1rem}
+.w202-paint-control select{width:100%;max-width:32rem;min-height:2.75rem;padding:.55rem .75rem;font:inherit;color:inherit;background:#232520;border:1px solid #777b71;border-radius:3px;color-scheme:dark}
+.factory-paint-detail{display:flex;align-items:center;gap:.65rem;min-height:1.5rem}
+.factory-paint-chip{flex:0 0 2.25rem;height:1.5rem;border:1px solid #a2a59d;border-radius:3px}
+.factory-paint-chip[hidden]{display:none}
+.factory-paint-note{font-size:.875rem;line-height:1.45;color:var(--muted,#c3c8bb)}

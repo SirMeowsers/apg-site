@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Blueprint finder · APG</title>
+<style>
+:root{color-scheme:dark;--base:#121211;--panel:#1b1a18;--ink:#eee8df;--muted:#bdb6aa;--line:#48443e;--accent:#ffa268}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px clamp(16px,3vw,42px) 60px}
+nav{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;font-size:14px}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}a:hover{color:#ffc598}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.16}
+h1{font-size:clamp(38px,5vw,58px);margin:30px 0 8px}h2{font-size:clamp(25px,3vw,35px);margin:0}h3{font-size:23px;margin:0 0 6px}
+p{margin:0 0 12px}button,select,input{font:inherit}button{min-height:42px;cursor:pointer;color:var(--ink);background:#292722;border:1px solid var(--line);border-radius:5px;padding:7px 12px;line-height:1.35}button:hover:not(:disabled){border-color:#b8a493}
+button:disabled{opacity:.48;cursor:default}button.primary{background:#ff843d;color:#1a110a;border-color:#ff843d;font-weight:600}
+:where(button,a,input,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input:not([type=checkbox]){display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;background:#242320;color:var(--ink);padding:9px 10px;margin-top:4px;min-height:41px}
+label{display:block;color:#e1d9cd;font-size:14px}small,.muted,.hint,figcaption{color:var(--muted);font-size:13px;line-height:1.5}.hint{margin:3px 0 10px}
+#page-message{min-height:20px;color:var(--muted);font-size:14px;margin:0 0 16px}#sign-in{display:inline-block;margin:0 0 18px}
+.layout{display:grid;grid-template-columns:minmax(216px,.55fr) minmax(0,1.5fr);gap:clamp(18px,3vw,36px);align-items:start}
+aside,.review{min-width:0}.queue-head,.section-head,.controls,.page-links,.view-actions,.review-heading,.title-line{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.queue-head,.section-head,.review-heading,.title-line{justify-content:space-between}.queue-head h2{font-size:23px}.review-heading{border-top:2px solid #df813e;padding:14px 0 6px}
+.queue{display:grid;gap:6px;margin:10px 0}.queue button{display:grid;width:100%;text-align:left;border-radius:6px;padding:9px 12px}
+.queue button[aria-current=true]{border-color:var(--accent);background:#38291e}.queue button span{overflow-wrap:anywhere}
+.queue small{color:#bfb6a9}.page-links{margin-top:12px}#request-status{margin:0 0 16px}.note{border-left:3px solid var(--accent);padding:7px 12px;font-size:14px;color:#eadbc8;background:#29231d}
+.findings{display:grid;gap:0;margin:5px 0 10px}.candidate{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.candidate>div:first-child{flex:1 1 230px;min-width:0}.candidate strong{display:block;overflow-wrap:anywhere;font-weight:600}.candidate small,.candidate a{font-size:13px}
+.review-section{margin:20px 0 0}.file-choice{margin:14px 0}.file-choice input[type=file]{max-width:370px;font-size:14px}
+#source-name{overflow-wrap:anywhere}.editor{margin:22px 0 0;border-top:1px solid var(--line);padding-top:18px}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0 17px}.slot{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 3px;min-height:44px}
+.slot[aria-pressed=true]{background:#422c1e;border-color:var(--accent);color:#ffd3b5}.slot small{font-size:11px}.slot canvas{display:block;max-width:100%;width:auto;height:33px;border-radius:2px;background:#fff}
+.crop-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(205px,.9fr);gap:15px;align-items:start}.sheet-figure,.crop-panel figure{margin:0;min-width:0}.sheet-stage{display:grid;place-items:center;border:1px solid var(--line);background:#252423;border-radius:5px;overflow:hidden}
+#sheet{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;user-select:none}
+figcaption{margin-top:6px}.crop-panel{display:grid;gap:9px}.crop-panel .preview{display:flex;height:115px;align-items:center;justify-content:center;background:#33312e;border:1px solid var(--line);border-radius:4px}
+#preview{max-width:100%;max-height:111px;width:auto;height:auto}
+.controls button,.view-actions button,.page-links button,.queue-head button{font-size:13px}
+.bounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px}.bounds label{font-size:12px}
+.bounds input:not([type=checkbox]){margin-top:1px;min-height:35px;padding:4px 6px}
+.sub-actions{display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap}.text-control{min-height:34px;background:transparent;border:0;color:var(--accent);padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.source-info{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}.source-info summary{cursor:pointer;color:var(--ink);font-weight:600}.metadata{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;margin:10px 0 8px}.metadata label:first-child{grid-column:1/-1}.metadata input[readonly]{color:#bdb5a9}
+.confirm{display:flex;gap:10px;align-items:flex-start;margin:15px 0 12px;max-width:60ch}.confirm input{margin:4px 0 0;width:17px;height:17px;flex:none;accent-color:#ff964f}
+.published{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:10px 0 15px}.published figure{margin:0;min-width:0}.published img{display:block;width:100%;height:75px;object-fit:contain;background:#fff;border-radius:4px}
+#edit-message{margin-top:8px;white-space:pre-wrap}button[aria-busy=true]{cursor:wait}
+@media(max-width:870px){.layout{grid-template-columns:minmax(180px,.52fr) minmax(0,1.4fr);gap:18px}.crop-grid{grid-template-columns:minmax(0,1fr)}.crop-panel{grid-template-columns:minmax(100px,.8fr) minmax(130px,1.2fr);gap:10px}.crop-panel .controls,.crop-panel .view-actions,.crop-panel .sub-actions{grid-column:1/-1}}
+@media(max-width:650px){.layout{grid-template-columns:minmax(0,1fr)}.queue{max-height:220px;overflow:auto}.review-heading{scroll-margin-top:12px}.metadata{grid-template-columns:minmax(0,1fr)}.metadata label:first-child{grid-column:auto}.crop-panel{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body><main>
+<nav aria-label="APG staff navigation"><a href="/staff">Customer records</a><a href="/front-desk">Front desk</a><a href="/artwork">Browse blueprints</a><a href="/artwork#car-models">Browse 3D models</a><a id="all-requests" href="/blueprints" hidden>All vehicle requests</a></nav>
+<h1>Blueprint finder</h1><p id="page-message" role="status">Checking blueprint access…</p><a href="/account?next=%2Fblueprints" id="sign-in" hidden>Sign in to APG</a>
+<div class="layout" id="desk" hidden>
+<aside aria-labelledby="queue-title"><div class="queue-head"><h2 id="queue-title">Vehicle requests</h2><button type="button" id="refresh">Refresh</button></div>
+<div class="queue" id="queue"></div><div class="page-links" id="pagination" hidden><button type="button" id="previous">Previous</button><button type="button" id="next">Next</button></div></aside>
+<section class="review" id="review" hidden aria-labelledby="vehicle-title">
+<div class="review-heading"><h2 id="vehicle-title"></h2><button type="button" id="search">Search again</button></div><p class="muted" id="request-status"></p>
+<p class="note" id="body-note" hidden>Confirm Coupe / notchback or Hatchback / liftback in Customer records to look up the correct S12 drawing.</p>
+<section id="published-block" hidden><h3>Published views</h3><div id="published" class="published"></div></section>
+<section class="review-section" id="sources"><h3>Drawing sources</h3><div id="candidates" class="findings"></div><p class="muted" id="findings-note"></p>
+<div class="file-choice" id="upload-choice"><label>Use a shop-supplied sheet<input id="local-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label></div></section>
+<form class="editor" id="editor" hidden>
+<div class="title-line"><h3 id="source-name">Prepare views</h3><button id="close-editor" type="button" class="text-control">Close sheet</button></div>
+<p class="hint" id="image-info"></p><div class="slots" id="slots" role="group" aria-label="View to prepare"></div>
+<p id="direction" class="hint"></p>
+<div class="crop-grid">
+<figure class="sheet-figure"><div class="sheet-stage"><canvas id="sheet" aria-label="Source drawing. Drag or tap opposite corners to select a view. Pixel controls are available beside the drawing."></canvas></div>
+<figcaption>Drag across one view or tap two opposite corners. You can also enter its pixel bounds.</figcaption></figure>
+<div class="crop-panel">
+<figure><div class="preview"><canvas id="preview" hidden aria-label="Oriented crop preview"></canvas><span class="muted" id="no-crop">Select a view</span></div><figcaption id="crop-size">Crop preview</figcaption></figure>
+<div class="bounds"><label>Left (px)<input id="left" type="number" min="0" step="1" inputmode="numeric"></label><label>Top (px)<input id="top" type="number" min="0" step="1" inputmode="numeric"></label><label>Width (px)<input id="width" type="number" min="1" step="1" inputmode="numeric"></label><label>Height (px)<input id="height" type="number" min="1" step="1" inputmode="numeric"></label></div>
+<div class="controls"><button id="rotate" type="button">Rotate 90°</button><button id="flip" type="button" aria-pressed="false">Flip horizontally</button></div>
+<div class="view-actions"><button id="capture" type="button" class="primary">Use this crop</button><button id="whole" type="button">Select whole image</button></div>
+<div class="sub-actions"><button id="discard-crop" type="button" class="text-control" hidden>Discard crop changes</button><button id="remove-view" type="button" class="text-control" hidden>Remove prepared view</button></div>
+</div></div>
+<details class="source-info" id="provenance"><summary>Source and attribution</summary><div class="metadata">
+<label>Drawing title<input id="drawing-title" maxlength="300" required></label>
+<label>Source URL<input id="source-url" type="url" maxlength="1800" placeholder="Optional for a shop drawing"></label>
+<label>Creator or attribution<input id="credit" maxlength="500" required></label>
+<label>License or permission<input id="license" maxlength="250" required placeholder="e.g. APG-owned drawing"></label>
+<label>License URL<input id="license-url" type="url" maxlength="1800" placeholder="https://"></label>
+</div></details>
+<label class="confirm"><input id="rights" type="checkbox" required><span>I checked the vehicle, angles and permission to use these views in APG’s Garage.</span></label>
+<button id="approve" type="submit" class="primary">Publish prepared views</button>
+</form><p class="muted" id="edit-message" role="status" aria-live="polite"></p>
+</section>
+</div></main>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const requested=new URL(location.href).searchParams.get('request');
+$('all-requests').hidden=requested===null;
+const keys = ['side','front','rear','top'];
+const names = {side:'Side',front:'Front',rear:'Rear',top:'Top'};
+const orientation = {side:'Show the side profile with the front of the vehicle pointing left.',front:'Show the front of the vehicle head-on.',rear:'Show the rear of the vehicle head-on.',top:'Show the overhead view with the front of the vehicle pointing up.'};
+const statusLabels = {queued:'Queued for search',searching:'Searching sources',review:'Ready for review',unavailable:'No drawing found',needs_details:'More vehicle details needed',needs_generation_review:'Confirm model year and chassis',approved:'Approved',ready:'Approved',error:'Search unavailable'};
+const blank = () => ({rect:null,turns:0,flipped:false});
+const limits = {input:16*1024*1024,pixels:40_000_000,edge:1600,angle:2*1024*1024};
+let rows=[],selected=null,offset=0,nextOffset=null,pageHistory=[];
+let tableEpoch=0,sheetEpoch=0,poll=null,busy=false,listing=false;
+let bitmap=null,source=null,loadingSheet=false,view='side',draft=blank(),crops=new Map(),dirty=false,anchor=null,drag=null;
+
+function el(tag,className,text) {
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text!==undefined)node.textContent=text;
+  return node;
+}
+function button(text,action,className) {
+  const node=el('button',className,text);node.type='button';node.onclick=action;return node;
+}
+function safeLink(value,sameOrigin=false) {
+  if(typeof value!=='string' || !value.trim())return '';
+  try {
+    const url=sameOrigin?new URL(value,location.origin):new URL(value);
+    if(!['https:','http:'].includes(url.protocol) || url.username || url.password || sameOrigin && url.origin!==location.origin)return '';
+    return url.href;
+  } catch {return '';}
+}
+function sourceLink(label,url) {
+  const href=safeLink(url);
+  if(!href)return null;
+  const link=el('a','',label);link.href=href;link.target='_blank';link.rel='noopener noreferrer';return link;
+}
+function vehicleName(row) {
+  const title=[row.year,row.make,row.model].filter(Boolean).join(' ');
+  return title || 'Vehicle details needed';
+}
+function signature(row) {
+  const style=row.bodyStyle && row.bodyStyle!=='unknown'?row.bodyStyle:'';
+  return [row.chassis,style].filter(Boolean).join(' · ');
+}
+function announce(message){$('edit-message').textContent=message;}
+function pageStatus(message){$('page-message').textContent=message;}
+async function api(path,options={}) {
+  const response=await fetch(path,{cache:'no-store',...options});
+  let result={};
+  try {result=await response.json();}catch {}
+  if(!response.ok)throw Object.assign(new Error(result.error || 'The blueprint finder is unavailable.'),{status:response.status});
+  return result;
+}
+function clearSheet() {
+  sheetEpoch++; loadingSheet=false; bitmap?.close?.();bitmap=null;source=null;view='side';draft=blank();crops=new Map();dirty=false;anchor=null;drag=null;
+  $('editor').reset();$('editor').hidden=true;$('provenance').open=false;$('slots').replaceChildren();$('local-file').value='';
+  for(const id of ['sheet','preview']){$(id).width=1;$(id).height=1;}
+}
+function mayLeave() {
+  return !bitmap || (!crops.size && !dirty) || window.confirm('Discard the prepared views and crop changes for this sheet?');
+}
+function lock(active) {
+  busy=active;
+  for(const control of document.querySelectorAll('#desk button,#desk input')) {
+    if(active){if(!control.disabled){control.disabled=true;control.dataset.locked='1';}}
+    else if(control.dataset.locked){control.disabled=false;delete control.dataset.locked;}
+  }
+  if(!active && selected)updateButtons();
+}
+function showQueue() {
+  $('queue').replaceChildren();
+  for(const row of rows) {
+    const node=button('',()=>{if(!busy&&row.id!==selected?.id&&mayLeave())openRequest(row,true);});
+    node.setAttribute('aria-current',String(row.id===selected?.id));
+    node.append(el('span','',vehicleName(row)),el('small','',[signature(row),statusLabels[row.status] || 'Awaiting review'].filter(Boolean).join(' · ')));
+    $('queue').append(node);
+  }
+  $('pagination').hidden=!pageHistory.length && nextOffset===null;
+  $('previous').disabled=busy || listing || !pageHistory.length;$('next').disabled=busy || listing || nextOffset===null;
+}
+function schedulePoll() {
+  clearTimeout(poll);
+  if(!bitmap && !loadingSheet && !busy && !document.hidden && rows.some(r=>['queued','searching'].includes(r.status))){
+    poll=setTimeout(()=>{if(!bitmap&&!loadingSheet&&!busy)loadPage(offset,selected?.id,false);},15000);
+  }
+}
+async function loadPage(target,preferred,manual=true) {
+  if(manual && !mayLeave())return false;
+  const epoch=++tableEpoch;listing=true;
+  $('refresh').disabled=true;$('previous').disabled=true;$('next').disabled=true;
+  try {
+    const query=requested===null?'offset='+encodeURIComponent(target):'request='+encodeURIComponent(requested);
+    const result=await api('/api/blueprints/requests?'+query);
+    if(epoch!==tableEpoch)return false;
+    const keep=preferred===undefined?selected?.id:preferred;
+    rows=Array.isArray(result.requests)?result.requests:[];offset=target;nextOffset=Number.isInteger(result.nextOffset)?result.nextOffset:null;
+    $('desk').hidden=false;$('sign-in').hidden=true;
+    const next=rows.find(r=>r.id===keep)||rows[0]||null;
+    if(!((bitmap || loadingSheet) && !manual && next?.id===selected?.id))openRequest(next,false);
+    pageStatus(rows.length?'':'Blueprint requests appear here when the Garage needs a drawing for a vehicle.');
+    return true;
+  } catch(error) {
+    if(epoch!==tableEpoch)return false;
+    if([401,403].includes(error.status) || (requested!==null && error.status===404)){
+      rows=[];openRequest(null,false);$('desk').hidden=true;$('sign-in').hidden=error.status!==401;
+    }
+    pageStatus(error.message);
+    return false;
+  } finally {
+    if(epoch===tableEpoch){listing=false;$('refresh').disabled=busy;showQueue();schedulePoll();}
+  }
+}
+function identityReviewNotice(row) {
+  if(row.status==='needs_generation_review')return 'Confirm the model year and chassis in Customer records before looking up this drawing.';
+  if(row.needsBodyStyle)return 'Confirm Coupe / notchback or Hatchback / liftback in Customer records to look up the correct S12 drawing.';
+  return '';
+}
+function openRequest(row,focus) {
+  clearSheet();selected=row;announce('');$('review').hidden=!row;showQueue();
+  if(!row)return;
+  $('vehicle-title').textContent=vehicleName(row);
+  $('request-status').textContent=[signature(row),statusLabels[row.status] || 'Awaiting review'].filter(Boolean).join(' · ');
+  const notice=identityReviewNotice(row);
+  $('body-note').textContent=notice;
+  $('body-note').hidden=!notice;
+  const published=row.blueprint?.views || {};
+  $('published').replaceChildren();
+  for(const key of keys) {
+    const asset=published[key];if(!asset)continue;
+    const src=safeLink(asset.src,true);if(!src)continue;
+    const figure=el('figure');const image=el('img');image.src=src;image.alt=names[key]+' view of '+vehicleName(row);
+    figure.append(image,el('figcaption','',names[key]));$('published').append(figure);
+  }
+  $('published-block').hidden=!$('published').childElementCount;
+  const missing=keys.some(key=>!published[key]);
+  $('sources').hidden=!missing || !!notice;
+  $('search').hidden=!!row.blueprint || !!notice;
+  $('candidates').replaceChildren();
+  const candidates=!notice && Array.isArray(row.candidates)?row.candidates:[];
+  let shown=0;
+  for(const candidate of candidates) {
+    if(row.blueprint && (row.blueprint.candidateIndex==null || row.blueprint.candidateIndex!==candidate.index))continue;
+    const card=el('article','candidate');const info=el('div');info.append(el('strong','',candidate.title));
+    const label=[candidate.provider,candidate.license].filter(Boolean).join(' · ');
+    if(label)info.append(el('small','',label));
+    const actions=el('div','controls');
+    const link=sourceLink('Source page',candidate.sourceUrl);if(link)actions.append(link);
+    if(candidate.importable && safeLink(candidate.previewUrl,true))actions.append(button('Open sheet',()=>startCandidate(candidate)));
+    else actions.append(el('small','','Reference only'));
+    card.append(info,actions);$('candidates').append(card);shown++;
+  }
+  const providerSupplement=row.blueprint && row.blueprint.candidateIndex!=null;
+  $('upload-choice').hidden=!!providerSupplement || !!notice;
+  if(row.blueprint && !missing)$('findings-note').textContent='';
+  else if(row.blueprint && providerSupplement)$('findings-note').textContent=shown?'Open the original sheet to add a missing angle.':'The original source sheet is unavailable.';
+  else if(row.blueprint)$('findings-note').textContent='Use the original credited sheet to add a missing angle.';
+  else if(shown)$('findings-note').textContent='';
+  else if(['queued','searching'].includes(row.status))$('findings-note').textContent='The finder is checking drawing sources.';
+  else $('findings-note').textContent='No source sheet is ready. You can supply a drawing the shop has permission to use.';
+  if(focus && matchMedia('(max-width:650px)').matches)$('vehicle-title').scrollIntoView({block:'start'});
+  updateButtons();schedulePoll();
+}
+function updateButtons(){
+  if(!selected)return;
+  $('search').disabled=busy || selected.status==='searching';
+  if(!bitmap)return;
+  const has=validRect();
+  $('capture').disabled=busy || !has;$('rotate').disabled=busy||!has;$('flip').disabled=busy||!has;
+  $('approve').disabled=busy || !crops.size || !!identityReviewNotice(selected);
+  $('discard-crop').hidden=!dirty && !anchor;$('remove-view').hidden=!crops.has(view);
+}
+function setMeta(data,locked) {
+  for(const [id,value] of [['drawing-title',data.title||data.caption],['credit',data.credit],['license',data.license],['source-url',data.sourceUrl],['license-url',data.licenseUrl]]){
+    $(id).value=value||'';$(id).readOnly=locked;
+  }
+  $('provenance').open=!locked;$('rights').checked=false;
+}
+async function loadSheet(file,descriptor,token) {
+  if(!file || !['image/png','image/jpeg','image/webp','image/gif'].includes(file.type) || !file.size || file.size>limits.input)throw new Error('Choose a PNG, JPEG, WebP or GIF drawing under 16 MiB.');
+  const decoded=await createImageBitmap(file);
+  if(token!==sheetEpoch){decoded.close();return;}
+  if(decoded.width*decoded.height>limits.pixels || decoded.width<2 || decoded.height<2){decoded.close();throw new Error('Choose a drawing between 2 pixels per side and 40 megapixels.');}
+  bitmap=decoded;source=descriptor;loadingSheet=false;
+  const metadata=selected.blueprint||descriptor;
+  setMeta(metadata,!!selected.blueprint || descriptor.candidateIndex!==null);
+  $('source-name').textContent=metadata.title || metadata.caption || descriptor.title || 'Prepare drawing views';
+  $('image-info').textContent='Source sheet · '+bitmap.width+' × '+bitmap.height+' px';
+  $('editor').hidden=false;
+  setView(keys.find(key=>!selected.blueprint?.views?.[key]));
+  announce('');
+  $('source-name').scrollIntoView({block:'start',behavior:'auto'});
+}
+async function startCandidate(candidate) {
+  if(busy || !mayLeave())return;
+  const href=safeLink(candidate.previewUrl,true);if(!href || !candidate.importable)return;
+  clearSheet();loadingSheet=true;const token=sheetEpoch;clearTimeout(poll);
+  announce('Loading the source sheet…');
+  try {
+    const response=await fetch(href,{cache:'no-store'});
+    if(!response.ok){
+      const result=await response.json().catch(()=>({}));
+      throw new Error(result.error || 'The source image is unavailable. Open its source page or use a shop-supplied drawing.');
+    }
+    if(Number(response.headers.get('content-length'))>limits.input)throw new Error('The source drawing is larger than 16 MiB.');
+    await loadSheet(await response.blob(),{...candidate,candidateIndex:candidate.index},token);
+  } catch(error) {if(token===sheetEpoch){loadingSheet=false;announce(error.message);schedulePoll();}}
+}
+$('local-file').onchange=async event=>{
+  const file=event.target.files[0];if(!file || busy)return;
+  if(!mayLeave()){event.target.value='';return;}
+  clearSheet();loadingSheet=true;const token=sheetEpoch;clearTimeout(poll);
+  try{
+    await loadSheet(file,{candidateIndex:null,title:vehicleName(selected),sourceUrl:'',license:'',licenseUrl:'',credit:''},token);
+  } catch(error){if(token===sheetEpoch){loadingSheet=false;announce(error.message);schedulePoll();}}
+};
+function setView(key) {
+  if(!key || selected.blueprint?.views?.[key])return;
+  view=key;const stored=crops.get(key);
+  draft=stored?{rect:{...stored.rect},turns:stored.turns,flipped:stored.flipped}:blank();dirty=false;anchor=null;drag=null;
+  $('capture').textContent=(stored?'Update ':'Use ')+names[key].toLowerCase()+' crop';
+  $('direction').textContent=names[key]+' view. '+orientation[key];
+  syncBounds();drawSlots();drawSheet();drawPreview();updateButtons();
+}
+function drawSlots() {
+  $('slots').replaceChildren();
+  for(const key of keys) {
+    const stored=crops.get(key),published=!!selected.blueprint?.views?.[key];
+    const node=button('',event=>{
+      if(key===view || busy)return;
+      if(dirty && !window.confirm('Discard the uncaptured changes to the '+names[view].toLowerCase()+' crop?'))return;
+      setView(key);if(event?.detail===0)$('left').focus();
+    },'slot');
+    node.disabled=published || busy;node.setAttribute('aria-pressed',String(view===key));
+    node.setAttribute('aria-label',names[key]+' view'+(published?', already published':stored?', prepared':''));
+    if(stored){const thumb=el('canvas');drawOriented(thumb,stored,104,36);thumb.setAttribute('aria-hidden','true');node.append(thumb);}
+    node.append(el('span','',names[key]));if(published)node.append(el('small','','Published'));
+    $('slots').append(node);
+  }
+}
+const inputs=['left','top','width','height'];
+function syncBounds(){
+  for(const [i,id] of inputs.entries()){
+    const key=['x','y','w','h'][i];
+    $(id).value=draft.rect?draft.rect[key]:'';
+    $(id).max=String(i%2===0?bitmap.width:bitmap.height);
+  }
+  $('flip').setAttribute('aria-pressed',String(draft.flipped));
+}
+function validRect(){
+  const r=draft.rect;
+  return !!bitmap && !!r && [r.x,r.y,r.w,r.h].every(Number.isInteger) && r.x>=0 && r.y>=0 && r.w>0 && r.h>0 && r.x+r.w<=bitmap.width && r.y+r.h<=bitmap.height;
+}
+function markChanged(){dirty=true;drawSheet();drawPreview();updateButtons();}
+for(const id of inputs)$(id).oninput=()=>{
+  if(!bitmap || busy)return;
+  const values=inputs.map(k=>$(k).value.trim()===''?NaN:Number($(k).value));
+  draft.rect={x:values[0],y:values[1],w:values[2],h:values[3]};anchor=null;markChanged();
+};
+function drawSheet() {
+  if(!bitmap)return;
+  const canvas=$('sheet');
+  const scale=Math.min(1,1400/Math.max(bitmap.width,bitmap.height));
+  const w=Math.max(1,Math.round(bitmap.width*scale)),h=Math.max(1,Math.round(bitmap.height*scale));
+  if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
+  const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,w,h);ctx.drawImage(bitmap,0,0,w,h);
+  const ax=w/bitmap.width,ay=h/bitmap.height;
+  if(validRect()){
+    const x=draft.rect.x*ax,y=draft.rect.y*ay,width=draft.rect.w*ax,height=draft.rect.h*ay;
+    ctx.fillStyle='rgba(20,17,14,.43)';
+    ctx.fillRect(0,0,w,y);ctx.fillRect(0,y+height,w,h-y-height);ctx.fillRect(0,y,x,height);ctx.fillRect(x+width,y,w-x-width,height);
+    ctx.strokeStyle='#ff7b29';ctx.lineWidth=Math.max(2,Math.round(w/450));ctx.strokeRect(x,y,width,height);
+  }
+  if(anchor){
+    ctx.beginPath();ctx.arc(anchor.x*ax,anchor.y*ay,Math.max(4,w/150),0,Math.PI*2);
+    ctx.fillStyle='#ff7b29';ctx.fill();ctx.strokeStyle='#32231b';ctx.lineWidth=2;ctx.stroke();
+  }
+}
+function drawOriented(canvas,settings,maxWidth,maxHeight) {
+  const {rect,turns,flipped}=settings,rotated=turns%2===1;
+  const sourceWidth=rotated?rect.h:rect.w,sourceHeight=rotated?rect.w:rect.h;
+  const scale=Math.min(1,maxWidth/sourceWidth,maxHeight/sourceHeight);
+  canvas.width=Math.max(1,Math.round(sourceWidth*scale));canvas.height=Math.max(1,Math.round(sourceHeight*scale));
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.save();ctx.translate(canvas.width/2,canvas.height/2);
+  if(flipped)ctx.scale(-1,1);
+  ctx.rotate(turns*Math.PI/2);
+  const targetWidth=rotated?canvas.height:canvas.width,targetHeight=rotated?canvas.width:canvas.height;
+  ctx.drawImage(bitmap,rect.x,rect.y,rect.w,rect.h,-targetWidth/2,-targetHeight/2,targetWidth,targetHeight);
+  ctx.restore();
+}
+function drawPreview() {
+  const valid=validRect();$('preview').hidden=!valid;$('no-crop').hidden=valid;
+  $('flip').setAttribute('aria-pressed',String(draft.flipped));
+  if(!valid){$('crop-size').textContent=draft.rect?'Enter whole pixel bounds inside the source sheet.':'Crop preview';return;}
+  drawOriented($('preview'),draft,270,112);
+  const {w,h}=draft.rect;
+  $('crop-size').textContent='Crop preview · '+(draft.turns%2?h:w)+' × '+(draft.turns%2?w:h)+' px';
+}
+function imagePoint(event) {
+  const bounds=$('sheet').getBoundingClientRect();
+  if(!bounds.width || !bounds.height)return null;
+  return {x:Math.max(0,Math.min(bitmap.width,Math.round((event.clientX-bounds.left)*bitmap.width/bounds.width))),
+    y:Math.max(0,Math.min(bitmap.height,Math.round((event.clientY-bounds.top)*bitmap.height/bounds.height)))};
+}
+function rectBetween(a,b) {
+  return {x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)};
+}
+$('sheet').onpointerdown=event=>{
+  if(!bitmap || busy || event.button!==0 || !event.isPrimary)return;
+  const point=imagePoint(event);if(!point)return;
+  drag={id:event.pointerId,start:point,clientX:event.clientX,clientY:event.clientY,moved:false,before:draft.rect?{...draft.rect}:null,wasDirty:dirty};
+  $('sheet').setPointerCapture(event.pointerId);
+};
+$('sheet').onpointermove=event=>{
+  if(!drag || drag.id!==event.pointerId)return;
+  if(!drag.moved && Math.hypot(event.clientX-drag.clientX,event.clientY-drag.clientY)<4)return;
+  drag.moved=true;const point=imagePoint(event);if(!point)return;
+  event.preventDefault();draft.rect=rectBetween(drag.start,point);anchor=null;syncBounds();markChanged();
+};
+$('sheet').onpointerup=event=>{
+  if(!drag || drag.id!==event.pointerId)return;
+  const action=drag;drag=null;const point=imagePoint(event);if(!point)return;
+  if(action.moved || anchor) {
+    draft.rect=rectBetween(action.moved?action.start:anchor,point);anchor=null;syncBounds();markChanged();
+  }else{
+    anchor=point;drawSheet();updateButtons();announce('First corner selected. Tap the opposite corner.');
+  }
+};
+$('sheet').onpointercancel=()=>{
+  if(drag?.moved){draft.rect=drag.before;dirty=drag.wasDirty;syncBounds();drawPreview();updateButtons();}
+  drag=null;anchor=null;drawSheet();
+};
+$('whole').onclick=()=>{draft.rect={x:0,y:0,w:bitmap.width,h:bitmap.height};anchor=null;syncBounds();markChanged();};
+$('rotate').onclick=()=>{if(validRect()){draft.turns=(draft.turns+1)%4;markChanged();}};
+$('flip').onclick=()=>{if(validRect()){draft.flipped=!draft.flipped;markChanged();}};
+$('discard-crop').onclick=()=>{setView(view);announce('Restored the last prepared crop.');};
+$('remove-view').onclick=()=>{crops.delete(view);setView(view);announce(names[view]+' removed from this draft.');};
+async function encodeCrop(settings) {
+  const canvas=el('canvas');
+  let max=limits.edge;
+  for(let attempt=0;attempt<8;attempt++){
+    drawOriented(canvas,settings,max,max);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    if(!blob)throw new Error('The browser could not export this view.');
+    if(blob.size<=limits.angle)return blob;
+    max=Math.max(96,Math.floor(max*Math.min(.86,Math.sqrt(limits.angle/blob.size)*.95)));
+  }
+  throw new Error('The cropped PNG exceeds 2 MiB. Select a smaller region.');
+}
+$('capture').onclick=async()=>{
+  if(!validRect() || busy)return;
+  const settings={rect:{...draft.rect},turns:draft.turns,flipped:draft.flipped},key=view,token=sheetEpoch;
+  lock(true);
+  try{
+    const blob=await encodeCrop(settings);
+    if(token!==sheetEpoch)return;
+    crops.set(key,{...settings,blob});setView(key);
+    announce(names[key]+' view prepared. Choose another angle or publish the prepared views.');
+  } catch(error){announce(error.message);} finally{lock(false);drawSlots();}
+};
+$('close-editor').onclick=()=>{if(mayLeave()){clearSheet();announce('');schedulePoll();}};
+$('search').onclick=async()=>{
+  if(!selected || busy || !mayLeave())return;
+  const id=selected.id;
+  clearSheet();clearTimeout(poll);lock(true);announce('Searching drawing sources…');
+  try {
+    await api('/api/blueprints/requests/'+encodeURIComponent(id)+'/search',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    await loadPage(offset,id,false);
+  } catch(error){announce(error.message);} finally{lock(false);schedulePoll();}
+};
+$('editor').addEventListener('invalid',event=>{if($('provenance').contains(event.target))$('provenance').open=true;},true);
+$('editor').onsubmit=async event=>{
+  event.preventDefault();if(!selected || !bitmap || busy)return;
+  const notice=identityReviewNotice(selected);
+  if(notice){announce(notice);return;}
+  if(dirty || anchor){announce('Use this crop or discard the crop changes before publishing.');return;}
+  if(!crops.size){announce('Prepare at least one view.');return;}
+  if(!$('rights').checked){announce('Confirm the drawing and its usage rights.');$('rights').focus();return;}
+  const id=selected.id;
+  const metadata={candidateIndex:source.candidateIndex,revision:selected.revision,title:$('drawing-title').value.trim(),
+    sourceUrl:$('source-url').value.trim(),credit:$('credit').value.trim(),license:$('license').value.trim(),licenseUrl:$('license-url').value.trim(),rightsConfirmed:true};
+  if(!metadata.title || !metadata.credit || !metadata.license){$('provenance').open=true;announce('Enter the title, attribution and permission for this sheet.');return;}
+  for(const value of metadata.candidateIndex===null?[metadata.sourceUrl,metadata.licenseUrl]:[]) {
+    if(value && !safeLink(value).startsWith('https://')){$('provenance').open=true;announce('Use secure https links for source and license URLs.');return;}
+  }
+  const data=new FormData();data.set('metadata',JSON.stringify(metadata));
+  for(const [key,entry] of crops)data.set(key,entry.blob,key+'.png');
+  lock(true);announce('Publishing prepared views…');
+  try{
+    await api('/api/blueprints/requests/'+encodeURIComponent(id)+'/approve',{method:'POST',body:data});
+    clearSheet();
+    const loaded=await loadPage(offset,id,false);
+    announce(loaded?'The prepared views are published to matching Garages.':'The views were saved. Refresh the request list to see them.');
+  } catch(error){announce(error.status===409?'The request changed. Refresh before adding views.':error.message);}
+  finally{lock(false);}
+};
+$('refresh').onclick=()=>{if(!busy)loadPage(offset,selected?.id);};
+$('next').onclick=async()=>{if(busy||listing||nextOffset===null)return;const previous=offset;if(await loadPage(nextOffset,null))pageHistory.push(previous);showQueue();};
+$('previous').onclick=async()=>{if(busy||listing||!pageHistory.length)return;if(await loadPage(pageHistory[pageHistory.length-1],null))pageHistory.pop();showQueue();};
+document.addEventListener('visibilitychange',schedulePoll);
+window.addEventListener('pagehide',()=>{clearTimeout(poll);tableEpoch++;clearSheet();rows=[];selected=null;$('desk').hidden=true;$('queue').replaceChildren();$('review').hidden=true;});
+window.addEventListener('pageshow',event=>{if(event.persisted)loadPage(0,null,false);});
+loadPage(0,null,false);
+})();
+</script></body></html>

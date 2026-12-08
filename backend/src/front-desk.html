@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Client accounts · APG staff</title>
+<style>
+:root{color-scheme:dark;--ink:#11110f;--paper:#ece6dc;--muted:#b9b1a6;--accent:#ff782f;--border:#48433d;--surface:#1b1a18}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 Arial,Helvetica,sans-serif}main,.claim-slip{width:min(1190px,100%);margin:auto;padding:30px clamp(16px,4vw,55px) 60px}nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px 25px;margin-bottom:30px;font-size:14px}a{color:#ff9c69;text-underline-offset:.18em}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(40px,6vw,68px);margin:0 0 12px}h2{font-size:clamp(27px,3vw,36px);margin:0 0 20px}h3{font-size:22px;margin:0}.intro{max-width:650px;margin:0;color:var(--muted)}.panel-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(295px,.82fr);gap:clamp(20px,3vw,46px);align-items:start;margin-top:28px}.panel-grid>section{min-width:0}.intake{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:clamp(18px,2.5vw,28px)}.tools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:end}.pair{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px}label{display:block;font-size:13px;color:var(--paper)}label input,label select{display:block;width:100%;margin-top:6px}.intake label{margin-bottom:14px}input,select,button{min-height:44px;padding:9px 12px;border:1px solid #655e54;border-radius:4px;background:#25231f;color:var(--paper);font:inherit}button{cursor:pointer;line-height:1.3}button:disabled{opacity:.54;cursor:default}.primary{background:#ff6a1a;color:#17110b;font-weight:700;border-color:#ff6a1a}.primary:hover:enabled{background:#ff8443}.secondary:hover:enabled{background:#343029;border-color:#b9aa99}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input::placeholder{color:#aba396}.feedback{font-size:14px;margin:12px 0;overflow-wrap:anywhere}.feedback:empty{display:none}.hint{font-size:13px;color:var(--muted);margin:0 0 16px}.state{font-size:12px;color:#d1c1b1}.client-list{list-style:none;padding:0;margin:16px 0 12px;border-top:1px solid var(--border)}.client-list li{border-bottom:1px solid var(--border);padding:18px 0}.entry-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.client-name,.contact-data,.vehicle-line,.claim-slip{overflow-wrap:anywhere}.contact-data,.vehicle-line{margin:5px 0 0;font-size:14px;color:var(--muted)}.entry-action{margin-top:12px}.paging,.claim-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.claim-slip{padding-top:0}.slip-body{border:1px solid #875738;border-radius:8px;background:var(--surface);padding:clamp(18px,3vw,32px);max-width:650px}.slip-body h2{margin-bottom:8px}.slip-body p{margin:12px 0}.code{display:block;letter-spacing:.08em;font:bold clamp(19px,3vw,28px)/1.4 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}.claim-url{display:block;overflow-wrap:anywhere;user-select:all;font-size:14px}.claim-actions{margin-top:20px}.claim-slip:focus{outline:none}[hidden]{display:none!important}
+@media(max-width:820px){.panel-grid{grid-template-columns:minmax(0,1fr)}}@media(max-width:580px){.tools{grid-template-columns:minmax(0,1fr) auto}.tools label:first-child{grid-column:1/-1}main{padding-top:22px}.panel-grid{gap:28px}.entry-head{align-items:start}.pair{grid-template-columns:minmax(0,1fr) 84px}}
+@media print{@page{margin:.65in}html,body{background:white!important;color:black!important;min-height:0!important}body>:not(#claim-slip),#claim-slip .claim-actions,#claim-slip [role=status]{display:none!important}#claim-slip[hidden]{display:none!important}#claim-slip{background:white!important;color:black!important;width:100%;margin:0;padding:0}.slip-body{max-width:100%;border:1px solid #444;border-radius:0;background:white!important;color:black!important;padding:20px}.slip-body .hint,.slip-body code{color:#222}.slip-body p{margin:10px 0}}
+.client-file{margin-top:12px}
+.client-file-actions{display:flex;flex-wrap:wrap;gap:8px 16px}
+.client-file-actions a{display:inline-flex;align-items:center;min-height:36px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Staff navigation"><a href="/manage">Shop editor</a><a href="/staff">Customer records</a><a href="/inquiries">Inquiry inbox</a></nav>
+  <h1>Client accounts</h1><p class="intro">Save customer and vehicle details when a car arrives. Customers create their own Garage login.</p>
+  <p id="access-message" class="feedback" role="status">Checking staff access…</p>
+  <p id="sign-in" hidden><a href="/account?next=/front-desk">Sign in to APG</a></p>
+  <div id="desk" class="panel-grid" hidden>
+    <section aria-labelledby="directory-title">
+      <h2 id="directory-title">Directory</h2>
+      <form id="search-form" class="tools" role="search">
+        <label>Search clients<input id="search" type="search" maxlength="160" autocomplete="off" placeholder="Name, email, phone or vehicle"></label>
+        <label>Account status<select id="filter"><option value="all">All accounts</option><option value="active">Active</option><option value="pending">Shop record</option><option value="legacy">Earlier records</option></select></label>
+        <button class="secondary" type="submit">Search</button>
+      </form>
+      <p id="list-message" class="feedback" role="status"></p>
+      <ul id="clients" class="client-list" aria-label="Client accounts"></ul>
+      <div class="paging" id="paging" aria-label="Directory pages" hidden><button type="button" class="secondary" id="previous">Previous</button><button type="button" class="secondary" id="next">Next</button></div>
+    </section>
+    <section class="intake" aria-labelledby="intake-title">
+      <h2 id="intake-title">Walk-in intake</h2>
+      <form id="client-form" autocomplete="off">
+        <fieldset id="intake-fields" style="padding:0;margin:0;border:0;background:transparent">
+          <div class="pair"><label>First name<input id="first-name" name="firstName" required maxlength="60" autocapitalize="words"></label><label>Last initial<input id="last-initial" name="lastInitial" required maxlength="2" autocapitalize="characters"></label></div>
+          <label>Email<input id="email" name="email" type="email" required maxlength="254" autocapitalize="none" spellcheck="false"></label>
+          <label>Phone<input id="phone" name="phone" type="tel" required maxlength="40"></label>
+          <label>Vehicle <span class="state">(optional)</span><input id="vehicle" name="vehicle" maxlength="160" placeholder="Year, make and model"></label>
+          <p class="hint">No printout or code needed. Customers sign up at /account?mode=register with their own email and password. To view existing service history, they request it from their Garage for APG owner review.</p>
+          <button type="submit" class="primary" id="create-account">Save customer record</button>
+        </fieldset>
+      </form>
+      <p id="intake-message" class="feedback" role="status"></p>
+    </section>
+  </div>
+  <noscript><p>Turn on JavaScript to open the staff directory.</p></noscript>
+</main>
+<section id="claim-slip" class="claim-slip" aria-labelledby="claim-title" tabindex="-1" hidden>
+  <div class="slip-body">
+    <h2 id="claim-title">Claim your APG Garage</h2><p id="claim-name"></p>
+    <p>Open this link to activate your Garage or link this visit using your existing APG password.</p><code id="claim-url" class="claim-url"></code>
+    <p>Or visit <strong id="claim-origin"></strong> and enter this code.</p><code id="claim-code" class="code"></code>
+    <p id="claim-expiry" class="hint"></p>
+    <div class="claim-actions"><button type="button" id="print" class="primary">Print claim slip</button><button type="button" id="copy" class="secondary">Copy link</button><button type="button" id="dismiss" class="secondary">Close slip</button></div>
+    <p id="claim-feedback" class="feedback" role="status"></p>
+  </div>
+</section>
+<script>
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const statusNames = {active: 'Active', pending: 'Shop record', legacy: 'Earlier record'};
+  const fieldNames = ['firstName','lastInitial','email','phone','vehicle'];
+  let authorized = false;
+  let pendingCreate = false;
+  let requestKey = null;
+  let requestFields = null;
+  let sequence = 0;
+  let pageOffsets = [0];
+  let pageIndex = 0;
+  let nextOffset = null;
+  let activeQuery = '';
+  let activeState = 'all';
+  let slipTrigger = null;
+  let slipRevision = 0;
+
+  function node(tag, className, content) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (content) element.textContent = content;
+    return element;
+  }
+  function displayName(account) {
+    const first = account?.firstName || '';
+    const initial = account?.lastInitial || '';
+    return account?.displayName || [first, initial ? initial.replace(/\.$/,'') + '.' : ''].filter(Boolean).join(' ') || 'Client account';
+  }
+  function dismissSlip(returnFocus = false) {
+    slipRevision++;
+    el('claim-slip').hidden = true;
+    for (const id of ['claim-name','claim-url','claim-origin','claim-code','claim-expiry','claim-feedback']) el(id).textContent = '';
+    if (returnFocus && authorized) (slipTrigger?.isConnected ? slipTrigger : el('search')).focus();
+    slipTrigger = null;
+  }
+  function restrict(status) {
+    authorized = false;
+    sequence++;
+    el('clients').replaceChildren();
+    el('desk').hidden = true;
+    el('client-form').reset();
+    el('search-form').reset();
+    for (const id of ['list-message','intake-message']) el(id).textContent = '';
+    requestFields = requestKey = null;
+    dismissSlip();
+    el('sign-in').hidden = status !== 401;
+    el('access-message').textContent = status === 401 ? 'Sign in with your APG staff account to open the directory.' : 'This account needs front-desk access from the shop owner.';
+  }
+  async function api(path, options = {}) {
+    const response = await fetch(path, {cache:'no-store', credentials:'same-origin', ...options});
+    if (response.status === 401 || response.status === 403) {
+      restrict(response.status);
+      throw Object.assign(new Error('Staff access required.'), {status:response.status});
+    }
+    let data;
+    try { data = await response.json(); }
+    catch { throw new Error('APG could not confirm the result. Please try again.'); }
+    if (!response.ok) throw new Error(data.error || 'APG could not complete the request.');
+    return data;
+  }
+  function post(path, values) {
+    return api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(values)});
+  }
+  function showSlip(result, account, trigger) {
+    if (!authorized || typeof result.claimCode !== 'string' || !result.claimCode) return false;
+    dismissSlip();
+    slipTrigger = trigger;
+    const claim = new URL('/account', location.origin);
+    el('claim-origin').textContent = claim.host + claim.pathname;
+    claim.hash=new URLSearchParams({claim:result.claimCode}).toString();
+    el('claim-url').textContent = claim.href;
+    el('claim-code').textContent = result.claimCode;
+    el('claim-name').textContent = displayName(account);
+    const expires = new Date(result.claimExpires || '');
+    if (!Number.isNaN(expires.getTime())) el('claim-expiry').textContent = 'Valid until ' + expires.toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Los_Angeles'}) + ' Los Angeles time.';
+    el('claim-slip').hidden = false;
+    el('claim-slip').focus();
+    return true;
+  }
+  function accountRow(account) {
+    const row = node('li');
+    const head = node('div','entry-head');
+    head.append(node('h3','client-name',displayName(account)), node('span','state',statusNames[account.state] || ''));
+    row.append(head);
+    const contact = [account.email, account.phone].filter(Boolean).join(' · ');
+    if (contact) row.append(node('p','contact-data',contact));
+    if (Array.isArray(account.vehicles) && account.vehicles.length) row.append(node('p','vehicle-line',account.vehicles.join(' · ')));
+    for (const file of account.files || []) {
+      const group = node('div','client-file');
+      if (account.files.length > 1) {
+        group.append(node('p','vehicle-line',[file.name,...file.vehicles].join(' · ')));
+      }
+      const actions = node('div','client-file-actions');
+      const search = new URLSearchParams({customer:file.id});
+      for (const [path,label] of [['/staff','Service history'],['/paperwork','Repair paperwork']]) {
+        const link = node('a','',label);
+        link.href = path + '?' + search;
+        actions.append(link);
+      }
+      group.append(actions);
+      row.append(group);
+    }
+    if (account.state === 'pending') {
+      const button = node('button','secondary entry-action','Issue replacement claim code');
+      button.type = 'button';
+      button.addEventListener('click', async () => {
+        if (!authorized || button.disabled) return;
+        button.disabled = true;
+        dismissSlip();
+        const revision = slipRevision;
+        const resultMsg = node('p','feedback');
+        resultMsg.setAttribute('role','status');
+        row.querySelector('.feedback')?.remove();
+        row.append(resultMsg);
+        try {
+          const data = await post('/api/desk/accounts/' + encodeURIComponent(account.id) + '/claim', {});
+          if (revision !== slipRevision) return;
+          if (!showSlip(data,data.account || account,button)) throw new Error('APG did not return a claim code. Refresh the directory before issuing another.');
+          resultMsg.textContent = 'A new claim code is ready for this client.';
+        } catch (error) { if (authorized) resultMsg.textContent = error.message; }
+        finally { button.disabled = false; }
+      });
+      row.append(button);
+    }
+    return row;
+  }
+  async function loadPage(offset, index) {
+    const current = ++sequence;
+    if (authorized) el('list-message').textContent = 'Searching…';
+    el('previous').disabled = el('next').disabled = true;
+    const query = new URLSearchParams({q:activeQuery,state:activeState,offset:String(offset)});
+    try {
+      const data = await api('/api/desk/accounts?' + query);
+      if (sequence !== current) return;
+      if (!Array.isArray(data.accounts)) throw new Error('The account directory could not be read.');
+      authorized = true;
+      el('desk').hidden = false;
+      el('sign-in').hidden = true;
+      el('access-message').textContent = '';
+      el('clients').replaceChildren(...data.accounts.map(accountRow));
+      pageIndex = index;
+      pageOffsets[index] = offset;
+      nextOffset = Number.isSafeInteger(data.nextOffset) && data.nextOffset > offset ? data.nextOffset : null;
+      el('list-message').textContent = data.accounts.length ? `Showing ${offset + 1}–${offset + data.accounts.length}.` : activeQuery || activeState !== 'all' ? 'No accounts match this search.' : 'No client accounts yet.';
+      el('paging').hidden = pageIndex === 0 && nextOffset === null;
+    } catch (error) {
+      if (sequence !== current) return;
+      if (authorized) {
+        el('clients').replaceChildren();
+        nextOffset = null;
+        el('paging').hidden = true;
+        el('list-message').textContent = error.message + ' Select Search to retry.';
+      } else {
+        el('access-message').textContent = error.message + ' Reload to try again.';
+      }
+    } finally {
+      if (sequence === current) {
+        el('previous').disabled = pageIndex === 0;
+        el('next').disabled = nextOffset === null;
+      }
+    }
+  }
+  function search(keepSlip = false) {
+    if (!keepSlip) dismissSlip();
+    activeQuery = el('search').value.trim();
+    activeState = el('filter').value;
+    pageOffsets = [0];
+    pageIndex = 0;
+    nextOffset = null;
+    return loadPage(0,0);
+  }
+  el('search-form').addEventListener('submit', event => { event.preventDefault(); search(); });
+  el('filter').addEventListener('change', () => search());
+  el('next').addEventListener('click', () => { if (nextOffset !== null) { dismissSlip(); loadPage(nextOffset,pageIndex + 1); } });
+  el('previous').addEventListener('click', () => { if (pageIndex) { dismissSlip(); loadPage(pageOffsets[pageIndex - 1],pageIndex - 1); } });
+  el('last-initial').addEventListener('input', () => el('last-initial').setCustomValidity(''));
+  el('client-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!authorized || pendingCreate) return;
+    const form = el('client-form');
+    const fields = Object.fromEntries(fieldNames.map(name => [name,form.elements.namedItem(name).value.trim()]));
+    if (!/^\p{L}$/u.test(fields.lastInitial)) {
+      el('last-initial').setCustomValidity('Enter one letter for the last initial.');
+      el('last-initial').reportValidity();
+      return;
+    }
+    const signature = JSON.stringify(fields);
+    if (signature !== requestFields) { requestKey = crypto.randomUUID(); requestFields = signature; }
+    pendingCreate = true;
+    el('intake-fields').disabled = true;
+    el('intake-message').textContent = 'Saving client account…';
+    dismissSlip();
+    const revision = slipRevision;
+    try {
+      const data = await post('/api/desk/accounts',{...fields,requestId:requestKey,recordOnly:true});
+      if (!authorized) return;
+      if (!data.account) throw new Error('APG did not confirm the account. Retry with these same details.');
+      requestFields = requestKey = null;
+      form.reset();
+      let message;
+      if(data.recordOnly)message='Customer record saved. No login or code was created. The customer can create their own account and request existing history from their Garage.';
+      else if(data.needsLink)message='Walk-in saved. Give the client this slip to link the visit with their existing APG password.';
+      else if (data.alreadyExists) message = 'This email already has an APG account. Its existing details were kept.';
+      else message = 'Account saved for ' + displayName(data.account) + '.';
+      if (revision === slipRevision && showSlip(data,data.account,el('create-account'))) message += ' The claim slip is ready.';
+      else if (!data.recordOnly && data.account.state === 'pending') message += ' Open the directory entry to issue a claim code.';
+      el('intake-message').textContent = message;
+      el('search').value = data.account.email || fields.email;
+      el('filter').value = 'all';
+      await search(true);
+    } catch (error) { if (authorized) el('intake-message').textContent = error.message; }
+    finally { pendingCreate = false; el('intake-fields').disabled = false; }
+  });
+  el('print').addEventListener('click', () => { if (authorized && !el('claim-slip').hidden) window.print(); });
+  el('copy').addEventListener('click', async () => {
+    if (!authorized || el('claim-slip').hidden) return;
+    try { await navigator.clipboard.writeText(el('claim-url').textContent); el('claim-feedback').textContent = 'Claim link copied.'; }
+    catch { el('claim-feedback').textContent = 'Select the claim link above to copy it.'; }
+  });
+  el('dismiss').addEventListener('click', () => dismissSlip(true));
+  window.addEventListener('pagehide', () => { restrict(401); });
+  window.addEventListener('pageshow', event => { if (event.persisted) { el('access-message').textContent = 'Checking staff access…'; el('sign-in').hidden = true; search(); } });
+  loadPage(0,0);
+})();
+</script>
+</body>
+</html>
