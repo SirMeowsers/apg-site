@@ -1,0 +1,29 @@
+{
+  // Worker name must match the Workers Builds project name in Cloudflare.
+  "name": "apg-site",
+  // The build script bundles every page and asset into this single Worker file.
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-12-01",
+  // Wrangler runs this before each deploy, so dist/ is built fresh from source.
+  "build": {
+    "command": "node backend/build-release.mjs"
+  },
+  // Binding names are the ones the Worker code expects (env.DB and env.BUCKET).
+  // No ids are given, so Wrangler creates these resources on first deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "apg-db",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "apg-bucket"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
